@@ -1,6 +1,6 @@
 # Portfolio Site
 
-Live at https://www.iswain.dev (apex; CNAME is apex since 16 Oct 2026, www has no certificate) — GitHub Pages, repo: IASC-00/IASC-00.github.io
+Live at https://www.iswain.dev — served from the Hetzner VPS since 1 Nov 2026 (Caddy; cron */5 pulls GitHub master via /opt/apps/iswain-deploy.sh). Repo: IASC-00/IASC-00.github.io. Deploy = push to master.
 
 ## Deploy
 ```bash
