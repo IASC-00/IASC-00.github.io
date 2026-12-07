@@ -121,11 +121,11 @@
       <div class="step-label">Step 02 / 05</div>
       <p class="question">What are you looking for?</p>
       <div class="options">
-        <div class="option" onclick="selectOption(this, 'tier', 'discovery')">
+        <div class="option" onclick="selectOption(this, 'tier', 'site-care')">
           <div class="option-dot"></div>
           <div>
-            <div class="opt-title">Discovery Sprint</div>
-            <div class="opt-sub">Feasibility audit + 5-page automation roadmap, quoted for your business</div>
+            <div class="opt-title">Site care</div>
+            <div class="opt-sub">Hosting, updates, backups, uptime checks and small fixes for your website, quoted to your setup</div>
           </div>
         </div>
         <div class="option" onclick="selectOption(this, 'tier', 'implementation')">
@@ -285,7 +285,8 @@
   // Pre-select from homepage hand-off (?tier=... &track=...)
   (function () {
     const params = new URLSearchParams(window.location.search);
-    const tier = params.get('tier');
+    let tier = params.get('tier');
+    if (tier === 'discovery') tier = 'site-care'; // old links
     const track = params.get('track');
     if (track) { const t = document.getElementById('track-value'); if (t) t.value = track; }
     if (tier) {

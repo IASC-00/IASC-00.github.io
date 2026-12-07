@@ -156,7 +156,7 @@ nav { position: sticky; top: 0; z-index: 100; background: rgba(14,14,16,0.86);
 
 /* ── Hero ── */
 .hero { padding: clamp(56px, 8vw, 104px) var(--pad-x) clamp(64px, 8vw, 96px); border-bottom: 1px solid var(--line); }
-.hero-inner { max-width: var(--wrap); margin: 0 auto; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+.hero-inner { max-width: var(--wrap); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 860px); gap: clamp(32px, 5vw, 72px); align-items: center; }
 .hero-eyebrow { margin-bottom: 26px; }
 .hero h1 { font-size: clamp(38px, 6vw, 78px); font-weight: 600; color: #fff; max-width: 15ch; margin-bottom: 26px; }
 .hero h1 .hl { color: var(--accent); }
@@ -166,22 +166,6 @@ nav { position: sticky; top: 0; z-index: 100; background: rgba(14,14,16,0.86);
 .hero-trust span { display: inline-flex; align-items: center; gap: 8px; }
 .hero-trust span::before { content: '✓'; color: var(--accent); }
 
-/* ── Hand-off console (hero signature) ── */
-.console { background: linear-gradient(180deg, #101214 0%, #0c0d0f 100%); border: 1px solid var(--line-2); border-radius: 14px; overflow: hidden; box-shadow: 0 30px 80px -30px rgba(0,0,0,0.8); }
-.console-bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,0.02); }
-.console-dot { width: 10px; height: 10px; border-radius: 50%; }
-.console-title { font-family: var(--mono); font-size: 12px; color: var(--tx-dim2); margin-left: 8px; letter-spacing: 0.03em; }
-.console-body { padding: 20px 18px 22px; font-family: var(--mono); font-size: 12.5px; line-height: 1.5; }
-.log-line { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.05); opacity: 0; transform: translateY(6px); animation: log-in 0.5s ease forwards; }
-.log-line:nth-child(1){animation-delay:.2s} .log-line:nth-child(2){animation-delay:.5s}
-.log-line:nth-child(3){animation-delay:.8s} .log-line:nth-child(4){animation-delay:1.1s}
-@keyframes log-in { to { opacity: 1; transform: none; } }
-.log-time { color: var(--tx-dim2); font-size: 12px; }
-.log-task { color: rgba(255,255,255,0.78); }
-.log-res { color: var(--accent); white-space: nowrap; font-size: 12px; }
-.log-res::before { content: '→ '; color: var(--tx-dim2); }
-.console-foot { padding: 16px 18px 4px; font-family: var(--mono); font-size: 12px; color: var(--tx-dim); opacity: 0; animation: log-in 0.5s ease forwards 1.4s; }
-.console-foot b { color: var(--accent); font-weight: 400; }
 
 /* ── Credibility strip ── */
 .credstrip { border-top: 1px solid var(--line); background: var(--ink-2); }
@@ -325,7 +309,6 @@ footer .f-brand { font-family: var(--mono); font-size: 12px; color: var(--tx-dim
 /* ── Responsive ── */
 @media (max-width: 940px) {
   .hero-inner { grid-template-columns: 1fr; gap: 44px; }
-  .console { max-width: 460px; }
   .tracks { grid-template-columns: 1fr; }
   .about-grid, .contact-grid { grid-template-columns: 1fr; }
   .steps { grid-template-columns: 1fr; }
@@ -346,13 +329,12 @@ footer .f-brand { font-family: var(--mono); font-size: 12px; color: var(--tx-dim
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
-  .log-line, .console-foot { opacity: 1; transform: none; }
   .js .reveal { opacity: 1; transform: none; }
 }
 
 /* ── Intro (10 Oct): screens of running work arrive, settle, then the page. intro/intro.js.
    iw-cover hides the page until the overlay exists; iw-lock stops scrolling and holds the
-   hero console until the intro is over. ── */
+   hero until the intro is over. ── */
 html.iw-lock, html.iw-lock body { overflow: hidden; }
 html.iw-cover body::before { content: ''; position: fixed; inset: 0; background: var(--ink); z-index: 998; }
 html.iw-lock .hero *, html.iw-lock .hero *::before, html.iw-lock .hero *::after { animation-play-state: paused; }
@@ -456,21 +438,6 @@ html.iw-lock .hero *, html.iw-lock .hero *::before, html.iw-lock .hero *::after 
         <span>One point of contact</span>
         <span>Source code stays yours</span>
         <span>No long contracts</span>
-      </div>
-    </div>
-    <div class="console" aria-hidden="true">
-      <div class="console-bar">
-        <span class="console-dot" style="background:#ff5f57"></span>
-        <span class="console-dot" style="background:#febc2e"></span>
-        <span class="console-dot" style="background:#28c840"></span>
-        <span class="console-title">handoff.log · live</span>
-      </div>
-      <div class="console-body">
-        <div class="log-line"><span class="log-time">09:02</span><span class="log-task">new lead from the website</span><span class="log-res">captured &amp; tagged</span></div>
-        <div class="log-line"><span class="log-time">11:20</span><span class="log-task">invoice #1042</span><span class="log-res">sent &amp; logged</span></div>
-        <div class="log-line"><span class="log-time">14:05</span><span class="log-task">nightly backup + security scan</span><span class="log-res">passed</span></div>
-        <div class="log-line"><span class="log-time">17:00</span><span class="log-task">weekly traffic report</span><span class="log-res">in your inbox</span></div>
-        <div class="console-foot">Nobody on your team touched any of these. <b>That's the point.</b></div>
       </div>
     </div>
   </div>
@@ -587,11 +554,11 @@ html.iw-lock .hero *, html.iw-lock .hero *::before, html.iw-lock .hero *::after 
       <div class="demo-grid">
         <a href="https://iammajorkey.com" class="demo-card" target="_blank" rel="noopener" data-goatcounter-click="site-iammajorkey">
           <div class="demo-shot"><img src="/images/sites/iammajorkey.webp" alt="Home page of the I AM MAJOR KEY artist site, with a large gold title over a dark portrait" width="960" height="600" loading="lazy"></div>
-          <div class="demo-info"><h3>I AM MAJOR KEY</h3><p>Artist site for a Philadelphia musician and event host, built on a custom theme.</p><span class="open">iammajorkey.com</span></div>
+          <div class="demo-info"><h3>I AM MAJOR KEY</h3><p>Artist site for a Philadelphia musician and event host. Built and maintained for the client on a custom theme.</p><span class="open">iammajorkey.com</span></div>
         </a>
         <a href="https://exoneratedmovers.com" class="demo-card" target="_blank" rel="noopener" data-goatcounter-click="site-exoneratedmovers">
           <div class="demo-shot"><img src="/images/sites/exoneratedmovers.webp" alt="Home page of the Exonerated Movers site, showing a crew member beside a branded moving van" width="960" height="600" loading="lazy"></div>
-          <div class="demo-info"><h3>Exonerated Movers</h3><p>Moving and logistics company in Philadelphia. Customers request a quote from the site.</p><span class="open">exoneratedmovers.com</span></div>
+          <div class="demo-info"><h3>Exonerated Movers</h3><p>Website and brand for a Philadelphia moving and logistics company, with a quote request form. Built and maintained for the client.</p><span class="open">exoneratedmovers.com</span></div>
         </a>
         <a href="https://upwield.com" class="demo-card" target="_blank" rel="noopener" data-goatcounter-click="site-upwield">
           <div class="demo-shot"><img src="/images/sites/upwield.webp" alt="Home page of the Upwield studio site, dark blue with a large headline and two buttons" width="960" height="600" loading="lazy"></div>

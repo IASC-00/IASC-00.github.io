@@ -24,7 +24,7 @@ This came to me through a business partner rather than a cold inquiry: he brough
 
 ## Result
 
-Live and public. It is the artist's own site on their own domain, and it is the first thing that shows up when someone goes looking for them.
+Live and public on the artist's own domain. Built and maintained for the client.
 
 ## Stack & implementation
 

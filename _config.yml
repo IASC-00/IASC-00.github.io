@@ -9,7 +9,6 @@ exclude:
   - work-templates/
   - art/
   - build_work.py
-  - build_resume.py
   - requirements.txt
   - ruff.toml
   - work/*.md

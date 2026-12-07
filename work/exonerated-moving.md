@@ -26,7 +26,7 @@ There is still an open list of things I am waiting on them for — real hours, c
 
 ## Result
 
-Live and public since June 2026. The company has a brand it owns, a site that explains what it does and who it hires, and a place to send customers.
+Live and public since June 2026. Built and maintained for the client: a brand the company owns, a site that explains what it does and who it hires, and a quote request form.
 
 ## Stack & implementation
 
