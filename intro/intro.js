@@ -29,8 +29,6 @@
   var PANELS = [
     ['/images/intro/app-decipher.webp', 'decipher.iswain.dev'],
     ['/images/intro/app-audit.webp', 'audit.iswain.dev'],
-    ['/images/sites/iammajorkey.webp', 'iammajorkey.com'],
-    ['/images/sites/exoneratedmovers.webp', 'exoneratedmovers.com'],
     ['/images/sites/operarihq.webp', 'operarihq.com'],
     ['/images/sites/upwield.webp', 'upwield.com'],
     ['/images/intro/app-rag.webp', 'rag.iswain.dev'],

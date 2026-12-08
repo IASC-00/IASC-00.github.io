@@ -233,3 +233,17 @@ def test_redirect_to_another_host_is_not_live(monkeypatch):
 
     assert _same_host("https://mysite.com/x", "https://www.mysite.com/y")
     assert not _same_host("https://mysite.com", "https://buy-this-domain.example")
+
+
+def test_confidential_study_has_no_url_and_no_link(tmp_path):
+    from build_work import render_page, render_print, verify_urls
+
+    path = _md(tmp_path)
+    path.write_text(path.read_text().replace("url: https://example.com\n", ""))
+    cs = parse_case_study(path)
+    assert cs.url == ""
+    page = render_page(cs, "{url_links}")
+    assert "kept confidential" in page and "href" not in page
+    sheet = render_print([cs], "{studies}")
+    assert " · " not in sheet.split('class="work-meta">')[1].split("</p>")[0]
+    assert verify_urls([cs]) == []

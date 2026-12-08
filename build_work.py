@@ -64,7 +64,7 @@ SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 def parse_case_study(path: Path) -> CaseStudy:
     meta, body = _parse_frontmatter(path.read_text())
 
-    for key in ("slug", "title", "one_line", "url"):
+    for key in ("slug", "title", "one_line"):
         if not meta.get(key):
             raise ValueError(f"{path.name}: missing required frontmatter key {key!r}")
 
@@ -105,7 +105,7 @@ def parse_case_study(path: Path) -> CaseStudy:
         slug=slug,
         title=meta["title"],
         one_line=meta["one_line"],
-        url=meta["url"],
+        url=meta.get("url", ""),
         status=status,
         role=meta.get("role", ""),
         stack=meta.get("stack", []),
@@ -148,11 +148,14 @@ def render_page(cs: CaseStudy, template: str) -> str:
         f"{cs.sections.get(TECH_SECTION, '')}"
         "</div>"
     )
+    # A client study with no url is confidential: the client's name and
+    # domain stay off the site, so there is nothing to link.
     url_links = " ".join(
         f'<a class="txt-link" href="{_esc(u)}" target="_blank" '
         f'rel="noopener noreferrer">{_esc(u)}</a>'
         for u in [cs.url, *cs.extra_urls]
-    )
+        if u
+    ) or '<span class="work-private">Client site, kept confidential</span>'
     if cs.repo:
         source_html = (
             f'<a class="txt-link" href="{_esc(cs.repo)}" target="_blank" '
@@ -196,7 +199,7 @@ ALSO_BUILT = [
         "Browser card game with a nine-mission campaign, an ability engine, "
         "and an opponent AI. Pre-launch.",
     ),
-    ("Futuristamantes", "Site build for a creative venture."),
+    ("Creative venture site", "Site build for a creative venture."),
     ("CRM demo", "Contact and pipeline tracker, live at crm.iswain.dev."),
 ]
 
@@ -235,7 +238,9 @@ def render_print(items: list[CaseStudy], template: str) -> str:
             f'<article class="work-study">'
             f"<h2>{_esc(cs.title)}</h2>"
             f'<p class="work-oneline">{_esc(cs.one_line)}</p>'
-            f'<p class="work-meta">{STATUS_LABELS[cs.status]} · {_esc(cs.url)}</p>'
+            f'<p class="work-meta">{STATUS_LABELS[cs.status]}'
+            + (f' · {_esc(cs.url)}' if cs.url else '')
+            + '</p>'
             f"{body}</article>"
         )
     return template.replace("{studies}", "".join(studies)).replace(
@@ -299,7 +304,7 @@ def verify_urls(items: list[CaseStudy], timeout: int = 15) -> list[tuple[str, in
     seen: set[str] = set()
     for cs in items:
         for url in [cs.url, *cs.extra_urls, *([cs.repo] if cs.repo else [])]:
-            if url in seen:
+            if not url or url in seen:
                 continue
             seen.add(url)
             code = _head_status(url, timeout)

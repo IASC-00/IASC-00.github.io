@@ -1,8 +1,7 @@
 ---
-slug: i-am-major-key
-title: I AM MAJOR KEY
+slug: client-artist-site
+title: Artist website
 one_line: A Philadelphia recording artist had no website. Now they own one.
-url: https://iammajorkey.com
 dates: Built June 2026 · live since June 2026
 status: live
 role: Design, build, deploy
@@ -20,11 +19,11 @@ I designed and built a one-page site around the music: a full-screen opening, th
 
 I did the whole thing — design, build, and deploy onto the artist's own hosting — and locked down the parts of the platform that are exposed by default. I keep a versioned copy of the site and a written restore runbook, so it can be rebuilt from scratch if the host ever loses it.
 
-This came to me through a business partner rather than a cold inquiry: he brought the client and handled the relationship, I did the build and the handover. That is how most of my client work arrives, and it means the brief usually reaches me secondhand — so the first thing I do is write down what I think was asked for and get it confirmed before building anything.
+The brief reached me secondhand, so the first thing I did was write down what I thought was asked for and get it confirmed before building anything.
 
 ## Result
 
-Live and public on the artist's own domain. Built and maintained for the client.
+Live on the artist's own domain. Built and maintained for the client. The client's name and site stay confidential here.
 
 ## Stack & implementation
 
