@@ -250,7 +250,7 @@ def test_resume_front_door(page):
         lambda: "Open to full-time marketing and operations roles in Philadelphia" in body,
     )
     check("email shown", lambda: "iswaindev@proton.me" in body)
-    check("phone shown", lambda: "(215) 868-1192" in body)
+    check("phone kept off the public page (PDF only)", lambda: "868-1192" not in body and "tel:" not in body)
 
     def resume_button_above_fold():
         btn = page.locator('.hero a[href="/resume.html"]').first
