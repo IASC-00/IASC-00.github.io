@@ -254,28 +254,23 @@
 </footer>
 <script src="/site.js?v=20261214b" defer></script><!-- look-ok: mobile menu; the page works without it -->
 
-<!-- Contact form: Formspree (notifies Ian) + EmailJS (auto-reply once delivered) -->
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js" integrity="sha384-SALc35EccAf6RzGw4iNsyj7kTPr33K7RoGzYu+7heZhT8s0GZouafRiCg1qy44AS" crossorigin="anonymous" referrerpolicy="no-referrer"></script><!-- look-ok: auto-reply to the sender -->
+<!-- Contact form: Formspree (notifies Ian). No browser-side auto-reply: it could be used to send mail to any address. -->
 <script>
   (function () {
     var form = document.querySelector('.form');
     if (!form) return;
-    if (window.emailjs) emailjs.init('0gqwG4ADip17Q2LRg');
     var status = form.querySelector('.form-status');
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (window.goatcounter && window.goatcounter.count) {
         window.goatcounter.count({ path: 'event-contact-submit', title: 'Contact form submit', event: true });
       }
-      var val = function (n) { var el = form.querySelector('[name="' + n + '"]'); return el ? el.value : ''; };
-      var data = { from_name: val('name'), reply_to: val('email'), service: val('service'), timeline: val('timeline'), message: val('message') };
       var btn = form.querySelector('.form-submit');
       btn.disabled = true; btn.textContent = 'Sending';
       fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
         .then(function (res) {
           // Formspree answers 4xx (spam flag, quota) without throwing; only a 2xx counts as sent.
           if (!res.ok) throw new Error('formspree ' + res.status);
-          if (window.emailjs) emailjs.send('service_sq9pa4c', 'template_ri4lgfr', data).catch(function () {});
           form.reset();
           status.textContent = 'Sent. Thanks, I will reply by email.';
           btn.disabled = false; btn.textContent = 'Send message';
