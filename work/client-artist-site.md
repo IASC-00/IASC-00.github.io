@@ -1,7 +1,7 @@
 ---
 slug: client-artist-site
-title: Artist website
-one_line: A Philadelphia recording artist had no website. Now they own one.
+title: Website for a local artist
+one_line: A local artist had no website. Now they own one.
 dates: Built June 2026 · live since June 2026
 status: live
 role: Design, build, deploy
@@ -11,7 +11,7 @@ order: 1
 
 ## The problem
 
-A working recording artist in Philadelphia had no website. Everything lived on social platforms — no single place that was theirs, nothing that would survive a platform changing its rules or an account going away. Booking inquiries had nowhere to land.
+A working local artist had no website. Everything lived on social platforms — no single place that was theirs, nothing that would survive a platform changing its rules or an account going away. Booking inquiries had nowhere to land.
 
 ## What I built
 

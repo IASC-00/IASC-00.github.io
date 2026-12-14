@@ -1,0 +1,89 @@
+/* resume.css: the résumé page. Screen = editorial two-column; print = two Letter pages. */
+
+.cv { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: clamp(32px, 5vw, 88px);
+  padding-top: clamp(40px, 6vw, 88px); padding-bottom: clamp(72px, 9vw, 128px); }
+
+/* Rail */
+.cv-rail { align-self: start; position: sticky; top: 92px; }
+.cv-name { font-size: clamp(4rem, 8.2vw, 8.4rem); font-stretch: 75%; font-weight: 700; letter-spacing: -0.035em; line-height: 0.84; animation: cvrise 0.8s cubic-bezier(0.2, 0.7, 0.1, 1) both; }
+@keyframes cvrise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.cv-title { font-family: var(--disp); font-size: 1.15rem; line-height: 1.3; letter-spacing: -0.01em; margin-top: 20px; max-width: 24ch; }
+.cv-open { font-family: var(--disp); font-weight: 600; font-size: 1.05rem; line-height: 1.3; margin-top: 22px; padding-top: 18px; border-top: 2px solid var(--ink); max-width: 26ch; }
+.dot { display: inline-block; width: 0.55em; height: 0.55em; border-radius: 50%; background: var(--green); margin-right: 0.45em; vertical-align: 0.06em; box-shadow: 0 0 0 4px rgba(44,102,70,0.16); }
+.cv-contact { list-style: none; margin-top: 18px; font-family: var(--disp); font-size: 1rem; line-height: 1.8; overflow-wrap: anywhere; }
+.cv-contact a { text-decoration: none; border-bottom: 1px solid var(--rule); }
+.cv-contact a:hover { border-color: var(--green); }
+.cv-print-only { display: none; }
+.cv-downloads { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 26px; }
+
+/* Body */
+.cv-lede { font-family: var(--disp); font-size: clamp(1.4rem, 2.3vw, 2.05rem); line-height: 1.22; letter-spacing: -0.018em; max-width: 34ch; }
+.cv-glance { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--col-gap); margin-top: clamp(32px, 4vw, 52px); border-top: 2px solid var(--ink); padding-top: 16px; }
+.cv-glance dt { font-family: var(--disp); font-weight: 700; font-stretch: 78%; font-size: clamp(2.2rem, 4.2vw, 3.6rem); letter-spacing: -0.03em; line-height: 0.95; }
+.cv-glance dt small { font-size: 0.4em; font-weight: 600; font-stretch: 100%; letter-spacing: 0; vertical-align: 0.9em; margin-right: 0.2em; color: var(--graphite); }
+.cv-glance dd { color: var(--graphite); font-size: 1rem; line-height: 1.4; margin-top: 8px; max-width: 24ch; }
+
+.cv-sec { margin-top: clamp(56px, 7vw, 96px); }
+.cv-sec > h2, .cv-split h2 { font-size: clamp(1.7rem, 2.6vw, 2.3rem); font-stretch: 85%; letter-spacing: -0.02em; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
+.cv-item { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: var(--col-gap); padding: 20px 0 22px; border-bottom: 1px solid var(--rule); }
+.cv-when { font-family: var(--disp); font-size: 0.95rem; color: var(--graphite); padding-top: 4px; }
+.cv-what h3 { font-size: 1.3rem; font-weight: 600; letter-spacing: -0.012em; line-height: 1.2; }
+.cv-org { display: block; font-family: var(--text); font-weight: 400; font-style: italic; font-size: 1.05rem; color: var(--graphite); letter-spacing: 0; margin-top: 3px; }
+.cv-org a { color: var(--green); }
+.cv-what p { margin-top: 10px; max-width: 64ch; }
+
+.cv-skills > div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: var(--col-gap); padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.cv-skills dt { font-family: var(--disp); font-weight: 600; font-size: 0.98rem; line-height: 1.35; padding-top: 3px; }
+.cv-skills dd { color: var(--ink); }
+
+.cv-split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--col-gap); }
+.cv-list { list-style: none; }
+.cv-list li { padding: 14px 0; border-bottom: 1px solid var(--rule); line-height: 1.4; }
+.cv-list span { display: block; color: var(--graphite); font-style: italic; margin-top: 2px; }
+
+@media (max-width: 960px) {
+  .cv { grid-template-columns: 1fr; }
+  .cv-rail { position: static; margin-bottom: 48px; }
+  .cv-name { font-size: clamp(4rem, 19vw, 7rem); }
+  .cv-title, .cv-open { max-width: none; }
+  .cv-downloads { flex-direction: row; flex-wrap: wrap; }
+}
+@media (max-width: 640px) {
+  .cv-glance { grid-template-columns: 1fr; gap: 18px; }
+  .cv-item, .cv-skills > div { grid-template-columns: 1fr; gap: 4px; }
+  .cv-split { grid-template-columns: 1fr; gap: 48px; }
+}
+
+/* ── Print: two Letter pages, ink only ── */
+@media print {
+  @page { size: Letter; margin: 0.5in 0.55in; }
+  html, body { background: #fff; }
+  body { font-size: 9.4pt; line-height: 1.36; color: #000; }
+  .nav, .nav-mobile, .foot, .skip, .cv-downloads { display: none !important; }
+  .cv { display: block; padding: 0; max-width: none; }
+  .cv-rail { position: static; display: grid; grid-template-columns: auto 1fr; column-gap: 0.3in; align-items: end; border-bottom: 1.5pt solid #000; padding-bottom: 8pt; margin: 0; }
+  .cv-name { font-size: 40pt; animation: none; grid-row: span 2; }
+  .cv-title { font-size: 11pt; margin: 0; max-width: none; }
+  .cv-open { display: none; }
+  .cv-contact { display: flex; flex-wrap: wrap; gap: 0 12pt; margin: 3pt 0 0; font-size: 8.8pt; line-height: 1.3; }
+  .cv-contact a { border: 0; text-decoration: none; }
+  .cv-print-only { display: list-item; }
+  .cv-lede { font-size: 11.4pt; line-height: 1.3; max-width: none; margin-top: 9pt; }
+  .cv-glance { margin-top: 8pt; padding-top: 6pt; border-top-width: 1pt; }
+  .cv-glance dt { font-size: 19pt; }
+  .cv-glance dd { font-size: 8.4pt; margin-top: 2pt; max-width: none; }
+  .cv-sec { margin-top: 11pt; }
+  .cv-sec > h2, .cv-split h2 { font-size: 12.5pt; padding-bottom: 3pt; border-bottom-width: 1pt; break-after: avoid; }
+  .cv-item { grid-template-columns: 1.15in 1fr; gap: 0.18in; padding: 6pt 0 7pt; break-inside: avoid; }
+  .cv-when { font-size: 8.4pt; padding-top: 1pt; }
+  .cv-what h3 { font-size: 10.4pt; }
+  .cv-org { display: inline; font-size: 9.4pt; margin: 0 0 0 4pt; }
+  .cv-what p { margin-top: 3pt; max-width: none; }
+  .cv-skills > div { grid-template-columns: 1.15in 1fr; gap: 0.18in; padding: 4pt 0; break-inside: avoid; }
+  .cv-skills dt { font-size: 8.8pt; }
+  .cv-list li { padding: 4pt 0; }
+  .cv-split { gap: 0.3in; }
+  a { color: #000 !important; text-decoration: none; }
+  .cv-org a::after { content: ''; }
+  .dot { box-shadow: none; }
+}

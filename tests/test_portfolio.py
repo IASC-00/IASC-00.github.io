@@ -233,38 +233,89 @@ def test_images_have_alt_text(page):
     )
 
 
-def test_sticky_cta(page):
-    """Sticky CTA appears after scrolling past hero, hides at contact section."""
+def test_resume_front_door(page):
+    """An employer landing from the résumé link finds the role line, contact and résumé."""
     page.set_viewport_size({"width": 1280, "height": 900})
     page.goto(BASE)
     page.wait_for_load_state("networkidle")
+    body = page.locator("body").inner_text()
 
-    cta = page.locator("#sticky-cta")
+    check(
+        "open-to-roles line is on the homepage",
+        lambda: "Open to full-time marketing and operations roles in Philadelphia" in body,
+    )
+    check("email shown", lambda: "iswaindev@proton.me" in body)
+    check("phone shown", lambda: "(215) 868-1192" in body)
 
-    check("sticky CTA element exists", lambda: cta.count() == 1)
+    def resume_button_above_fold():
+        btn = page.locator('.hero a[href="/resume.html"]').first
+        box = btn.bounding_box()
+        assert box and box["y"] + box["height"] <= 900, f"résumé button not above the fold: {box}"
 
-    def not_visible_at_top():
-        page.evaluate("window.scrollTo(0, 0)")
-        page.wait_for_timeout(200)
-        classes = cta.get_attribute("class") or ""
-        assert "visible" not in classes, "sticky CTA visible before scrolling"
+    check("résumé button is above the fold", resume_button_above_fold)
 
-    check("sticky CTA not visible at page top", not_visible_at_top)
+    def pdfs_served():
+        for path in ("/resume.pdf", "/resume-operations.pdf"):
+            r = page.request.get(BASE + path)
+            assert r.status == 200, f"{path} -> {r.status}"
+            assert r.headers.get("content-type", "").startswith("application/pdf"), path
 
-    def visible_after_hero():
-        # Scroll well past the hero (hero is ~94vh)
-        page.evaluate("window.scrollTo(0, window.innerHeight * 2)")
-        page.wait_for_timeout(300)
-        classes = cta.get_attribute("class") or ""
-        assert "visible" in classes, "sticky CTA not visible after scrolling past hero"
+    check("both résumé PDFs are served", pdfs_served)
 
-    check("sticky CTA appears after scrolling past hero", visible_after_hero)
 
-    def links_to_intake():
-        href = cta.get_attribute("href") or ""
-        assert "/intake.html" in href, f"sticky CTA href unexpected: {href}"
+def test_banned_content(page):
+    """Known Fossils stays off the site; old freelance-only lines stay cut."""
+    banned = ["Known Fossils", "knownfossils", "Business cybersecurity", "so you don't have to", "GitHub Pages"]
+    for path in ("/", "/resume.html", "/work/", "/work/iswain-dev.html"):
+        page.goto(BASE + path)
+        page.wait_for_load_state("networkidle")
+        html = page.content()
 
-    check("sticky CTA links to /intake.html", links_to_intake)
+        def none_banned(html=html, path=path):
+            hits = [b for b in banned if b.lower() in html.lower()]
+            assert not hits, f"{path}: {hits}"
+
+        check(f"no banned phrases on {path}", none_banned)
+
+
+def test_no_sideways_scroll_on_phone(page):
+    """Nothing scrolls sideways at 375px (footer links used to overflow)."""
+    page.set_viewport_size({"width": 375, "height": 812})
+    for path in ("/", "/resume.html", "/work/", "/work/operari.html", "/notes/"):
+        page.goto(BASE + path)
+        page.wait_for_load_state("networkidle")
+
+        def fits(path=path):
+            sw = page.evaluate("document.documentElement.scrollWidth")
+            assert sw <= 375, f"{path} scrollWidth {sw}"
+
+        check(f"{path} fits a 375px screen", fits)
+
+
+def test_internal_links_resolve(page):
+    """Every same-site link on the main pages returns 200."""
+    page.set_viewport_size({"width": 1280, "height": 900})
+    seen = set()
+    for path in ("/", "/resume.html", "/work/"):
+        page.goto(BASE + path)
+        page.wait_for_load_state("networkidle")
+        hrefs = page.eval_on_selector_all(
+            "a[href]", "els => els.map(e => e.getAttribute('href'))"
+        )
+        for h in hrefs:
+            if h.startswith(("/", "#")) and not h.startswith("//"):
+                seen.add(h.split("#")[0] or None)
+    seen.discard(None)
+
+    def all_ok():
+        bad = []
+        for h in sorted(seen):
+            r = page.request.get(BASE + h)
+            if r.status != 200:
+                bad.append(f"{h} -> {r.status}")
+        assert not bad, bad
+
+    check(f"{len(seen)} internal links return 200", all_ok)
 
 
 def test_nav_links_visible_desktop(page):
@@ -292,8 +343,6 @@ if __name__ == "__main__":
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
         page = browser.new_page()
-        # The first-visit intro covers the page for up to 9s; these tests are about the page.
-        page.add_init_script("try { sessionStorage.setItem('iswainIntroPlayed', '1') } catch (e) {}")
 
         print("── Hamburger Nav ─────────────────────────────")
         test_hamburger_nav(page)
@@ -307,8 +356,17 @@ if __name__ == "__main__":
         print("\n── Image Alt Text ────────────────────────────")
         test_images_have_alt_text(page)
 
-        print("\n── Sticky CTA ────────────────────────────────")
-        test_sticky_cta(page)
+        print("\n── Résumé front door ─────────────────────────")
+        test_resume_front_door(page)
+
+        print("\n── Banned content ────────────────────────────")
+        test_banned_content(page)
+
+        print("\n── Phone width ───────────────────────────────")
+        test_no_sideways_scroll_on_phone(page)
+
+        print("\n── Internal links ────────────────────────────")
+        test_internal_links_resolve(page)
 
         print("\n── Desktop Nav ───────────────────────────────")
         test_nav_links_visible_desktop(page)

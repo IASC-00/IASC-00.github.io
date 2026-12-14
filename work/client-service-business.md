@@ -1,7 +1,7 @@
 ---
-slug: client-moving-company
-title: Moving company website
-one_line: Brand, imagery, and website for a new Philadelphia moving company.
+slug: client-service-business
+title: Website for a local service business
+one_line: Brand, imagery and website for a new local service business.
 dates: Built June 2026 · updated through July
 status: live
 role: Brand, imagery, build, deploy
@@ -11,11 +11,11 @@ order: 2
 
 ## The problem
 
-A new Philadelphia moving and logistics company was starting from nothing: no name treatment, no colors, no photography, no website. It also had a mission it wanted to come across as serious and dignified, to customers who mostly care whether their furniture arrives intact.
+A new local service business was starting from nothing: no name treatment, no colors, no photography, no website. It also had a mission it wanted to come across as serious and dignified, to customers who mostly care whether the job gets done right.
 
 ## What I built
 
-I built the brand first, because the site could not be designed until the company knew what it looked like. That meant a color direction, typefaces, and a full set of imagery produced in-house rather than bought from a stock library, so the company did not look like every other moving company using the same three photos.
+I built the brand first, because the site could not be designed until the company knew what it looked like. That meant a color direction, typefaces, and a full set of imagery produced in-house rather than bought from a stock library, so the company did not look like every competitor using the same three photos.
 
 Then I designed and built the site and deployed it. The company's story runs on its own page, with the homepage leading into it, so the mission gets room to be told properly.
 

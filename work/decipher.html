@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="A browser puzzle game that teaches programming, with four rounds, accounts, a leaderboard, and a duel mode. Playable now. — a build by Ian Swain, Philadelphia.">
-<title>Decipher — Work | Ian Swain</title>
+<meta name="description" content="A browser puzzle game that teaches programming, with four rounds, accounts, a leaderboard, and a duel mode. Playable now., a build by Ian Swain, Philadelphia.">
+<title>Decipher | Work | Ian Swain</title>
 
 <link rel="canonical" href="https://www.iswain.dev/work/decipher.html">
 
@@ -14,43 +14,42 @@
 
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://www.iswain.dev/work/decipher.html">
-<meta property="og:title" content="Decipher — Ian Swain">
+<meta property="og:title" content="Decipher | Ian Swain">
 <meta property="og:description" content="A browser puzzle game that teaches programming, with four rounds, accounts, a leaderboard, and a duel mode. Playable now.">
 <meta property="og:image" content="https://www.iswain.dev/images/og-image.png?v=20261011">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Decipher — Ian Swain">
+<meta name="twitter:title" content="Decipher | Ian Swain">
 <meta name="twitter:description" content="A browser puzzle game that teaches programming, with four rounds, accounts, a leaderboard, and a duel mode. Playable now.">
 <meta name="twitter:image" content="https://www.iswain.dev/images/og-image.png?v=20261011">
 
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/work.css">
-<link rel="stylesheet" href="/touch.css">
-<script data-goatcounter="https://stats.iswain.dev/count" async src="//stats.iswain.dev/count.js"></script>
+<link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=20261214">
+<link rel="stylesheet" href="/work.css?v=20261214">
+<script data-goatcounter="https://stats.iswain.dev/count" async src="//stats.iswain.dev/count.js"></script><!-- look-ok: cookie-free page counts -->
 </head>
 <body>
 
-<nav>
-  <a href="/" class="nav-logo" aria-label="iswain.dev home">
-    <span class="nav-logo-mark" aria-hidden="true"></span>
-    <span>iswain.dev</span>
-  </a>
-  <ul class="nav-links">
-    <li><a href="/work/">Work</a></li>
-    <li><a href="/#services">Services</a></li>
-    <li><a href="/#approach">Approach</a></li>
-    <li><a href="/#about">About</a></li>
-    <li><a href="/#contact">Contact</a></li>
-  </ul>
-  <a href="/intake.html" class="nav-cta">Start a project</a>
-</nav>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="frame nav-inner">
+    <a href="/" class="nav-logo" aria-label="iswain.dev home"><span>Ian Swain</span></a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="/work/">Work</a></li>
+        <li><a href="/#experience">Experience</a></li>
+        <li><a href="/#services">Services</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right"><a href="/resume.html" class="nav-cta">Résumé</a></div>
+  </div>
+</header>
 
 <header class="work-hero">
-  <div class="wrap">
-    <span class="eyebrow">Case study</span>
+  <div class="frame">
+    <p class="kicker">Case study</p>
     <h1>Decipher</h1>
     <p class="work-oneline">A browser puzzle game that teaches programming, with four rounds, accounts, a leaderboard, and a duel mode. Playable now.</p>
     <dl class="work-meta">
@@ -63,8 +62,8 @@
   </div>
 </header>
 
-<main class="work-body">
-  <div class="wrap">
+<main class="work-body" id="main">
+  <div class="frame">
     <h2 class="section-title">The problem</h2><p>Most people who try to learn programming quit during setup. Installing a language, picking an editor, and configuring a toolchain all happen before anyone writes a line that does something — and that is where the motivation goes.</p><h2 class="section-title">What I built</h2><p>A puzzle game that runs in a browser. Four rounds cover Python, JavaScript, HTML and CSS, and finding a bug in code that looks correct. The bug-finding round is the one I care about most, because reading broken code is the skill people actually need and almost nothing teaches it directly.</p>
 <p>Players work through puzzles in sequence with their progress saved. Around that sits the reason people come back: accounts, a ranked leaderboard, achievements, and a duel mode where two players race the same puzzle. Six tables carry it — puzzles, sessions, answers, high scores, players, achievements.</p>
 <p>I built this one alone, start to finish, including the server it runs on.</p><h2 class="section-title">Result</h2><p>Live and playable. It runs continuously on infrastructure I control, after two earlier hosted versions went offline when their free tiers expired.</p>
@@ -75,17 +74,21 @@
 <p><strong>The seeder is idempotent and self-heals on cold start.</strong> It checks what content already exists and inserts only what is missing, so a fresh deploy comes up fully populated with no manual migration step, and a database that loses rows repairs itself on the next boot. Adding puzzles means extending a list and raising a threshold, not writing a migration.</p>
 <p><strong>Connections close on every request, including failed ones.</strong> The teardown handler runs on the error path too, which is where connection leaks usually come from.</p>
 <p>Six tests cover the health endpoint, the pages a logged-out visitor must be able to load, and that <code>/play</code> refuses an unauthenticated request. That is thin, and it is the first thing I would grow.</p></div>
-    <a class="txt-link work-back" href="/work/">← All work</a>
+    <a class="txt-link work-back" href="/work/">All case studies</a>
   </div>
 </main>
 
-<footer>
-  <span class="f-brand">Ian Swain · iswain.dev · Philadelphia, PA</span>
-  <div class="footer-links">
-    <a href="/privacy-policy.html">Privacy</a>
-    <a href="/terms.html">Terms</a>
-    <a href="https://github.com/IASC-00" target="_blank" rel="noopener noreferrer">GitHub</a>
-    <a href="https://linkedin.com/in/ian-swain-978326101" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+<footer class="foot">
+  <div class="frame">
+    <span>Ian Swain, Philadelphia</span>
+    <div class="footer-links">
+      <a href="/resume.html">Résumé</a>
+      <a href="/work/">Work</a>
+      <a href="/privacy-policy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+      <a href="https://github.com/IASC-00" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/ian-swain-978326101" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
   </div>
 </footer>
 

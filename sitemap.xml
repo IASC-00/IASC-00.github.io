@@ -4,9 +4,15 @@
   <!-- Primary pages — indexable -->
   <url>
     <loc>https://www.iswain.dev/</loc>
-    <lastmod>2026-04-08</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.iswain.dev/resume.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.iswain.dev/intake.html</loc>
@@ -41,7 +47,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.iswain.dev/work/client-moving-company.html</loc>
+    <loc>https://www.iswain.dev/work/client-service-business.html</loc>
     <lastmod>2026-07-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

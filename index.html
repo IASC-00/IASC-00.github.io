@@ -2,915 +2,386 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script>document.documentElement.classList.add('js');</script>
-<script src="/intro/intro.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Ian Swain runs the tech and operations side of your business, from websites and custom software to analytics and security, so you don't have to hire a team. Philadelphia-based; the source code is yours.">
-<script data-goatcounter="https://stats.iswain.dev/count" async src="//stats.iswain.dev/count.js"></script>
-<title>Ian Swain | Fractional Tech &amp; Ops Partner for Small Business | iswain.dev</title>
-
-<!-- Canonical -->
+<title>Ian Swain | Marketing and operations in Philadelphia</title>
+<meta name="description" content="Ian Swain: marketing and operations in Philadelphia, open to full-time roles. Résumé, portfolio and services, with Known Orbits as the flagship case.">
 <link rel="canonical" href="https://www.iswain.dev/">
 
-<!-- Favicon -->
 <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/images/swan-logo.png">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 
-<!-- Open Graph -->
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://www.iswain.dev">
-<meta property="og:title" content="Ian Swain | Fractional Tech &amp; Ops Partner, iswain.dev">
-<meta property="og:description" content="One person for your whole technical side: websites, custom software, analytics, and security. Philadelphia-based; source code yours.">
-<meta property="og:image" content="https://www.iswain.dev/images/og-image.png?v=20261011">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://www.iswain.dev/">
+<meta property="og:title" content="Ian Swain | Marketing and operations in Philadelphia">
+<meta property="og:description" content="Résumé, portfolio and services. Open to full-time marketing and operations roles in Philadelphia.">
+<meta property="og:image" content="https://www.iswain.dev/images/og-image.png?v=20261214">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Ian Swain | iswain.dev">
-<meta name="twitter:description" content="One person for your whole technical side: websites, custom software, analytics, and security. Philadelphia-based; source code yours.">
-<meta name="twitter:image" content="https://www.iswain.dev/images/og-image.png?v=20261011">
-
-<!-- Security -->
+<meta name="twitter:title" content="Ian Swain | Marketing and operations in Philadelphia">
+<meta name="twitter:description" content="Résumé, portfolio and services. Open to full-time marketing and operations roles in Philadelphia.">
+<meta name="twitter:image" content="https://www.iswain.dev/images/og-image.png?v=20261214">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<!-- Note: GitHub Pages does not serve custom security headers (CSP/HSTS/X-Frame-Options). To add them, front the domain with Cloudflare (proxy on) or move hosting to Netlify/Cloudflare Pages. -->
 
-<!-- Fonts: Space Grotesk (display) + Inter (body) + Space Mono (data/labels) -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-
-<style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-
-:root {
-  --ink:        #0E0E10;
-  --ink-2:      #161719;
-  --ink-3:      #1E2023;
-  --paper:      #F5F4EF;
-  --accent:     #A3CF9B;
-  --accent-2:   #BCDDB5;
-    --tx:         #ECECEA;
-  --tx-dim:     rgba(255,255,255,0.56);
-  --tx-dim2:    rgba(255,255,255,0.55);
-  --line:       rgba(255,255,255,0.09);
-  --line-2:     rgba(255,255,255,0.15);
-
-  --sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --disp: 'Space Grotesk', 'Inter', sans-serif;
-  --mono: 'Space Mono', 'SF Mono', ui-monospace, monospace;
-
-  --pad-x: clamp(24px, 5vw, 60px);
-  --pad-y: clamp(80px, 11vw, 132px);
-  --wrap: 1180px;
-}
-
-body {
-  font-family: var(--sans);
-  background: var(--ink);
-  color: var(--tx);
-  line-height: 1.7;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-}
-
-a { color: inherit; }
-img, video { max-width: 100%; display: block; }
-
-/* ── Type primitives ── */
-.eyebrow {
-  font-family: var(--mono);
-  font-size: 12px; font-weight: 400;
-  letter-spacing: 0.16em; text-transform: uppercase;
-  color: var(--accent);
-  display: inline-flex; align-items: center; gap: 10px;
-}
-.eyebrow::before {
-  content: ''; width: 22px; height: 1px; background: var(--accent); opacity: 0.7;
-}
-.eyebrow.solo::before { display: none; }
-
-h1, h2, h3 { font-family: var(--disp); font-weight: 600; letter-spacing: -0.025em; line-height: 1.04; }
-.h2 { font-size: clamp(30px, 4.4vw, 54px); color: #fff; }
-.lead { font-size: clamp(16px, 1.4vw, 19px); color: var(--tx-dim); max-width: 56ch; line-height: 1.65; }
-
-/* ── Layout ── */
-.wrap { max-width: var(--wrap); margin: 0 auto; padding-left: var(--pad-x); padding-right: var(--pad-x); }
-.section { padding-top: var(--pad-y); padding-bottom: var(--pad-y); border-top: 1px solid var(--line); }
-.section--ink2 { background: var(--ink-2); }
-.section-head { margin-bottom: clamp(40px, 5vw, 64px); }
-.section-head .h2 { margin-top: 16px; }
-.section-head .lead { margin-top: 18px; }
-
-/* ── Buttons ── */
-.btn { display: inline-flex; align-items: center; gap: 8px; font-family: var(--sans);
-  font-size: 14px; font-weight: 600; text-decoration: none; border-radius: 9px;
-  padding: 14px 24px; transition: transform .15s ease, background .15s ease, border-color .15s ease, box-shadow .15s ease; cursor: pointer; border: 1px solid transparent; white-space: nowrap; }
-.btn-primary { background: var(--accent); color: #10220F; }
-.btn-primary:hover { background: var(--accent-2); transform: translateY(-2px); box-shadow: 0 10px 24px -10px rgba(0,0,0,0.6); }
-.btn-ghost { background: transparent; color: #fff; border-color: var(--line-2); }
-.btn-ghost:hover { border-color: rgba(255,255,255,0.55); transform: translateY(-2px); }
-.btn-arrow::after { content: '→'; font-family: var(--mono); transition: transform .15s ease; }
-.btn:hover .btn-arrow::after, .btn-arrow:hover::after { transform: translateX(3px); }
-.txt-link { font-family: var(--mono); font-size: 12.5px; color: var(--accent); text-decoration: none; letter-spacing: 0.02em; border-bottom: 1px solid rgba(163,207,155,0.35); padding-bottom: 2px; transition: border-color .15s; }
-.txt-link:hover { border-color: var(--accent); }
-
-/* ── Nav ── */
-nav { position: sticky; top: 0; z-index: 100; background: rgba(14,14,16,0.86);
-  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--line); height: 60px;
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 0 var(--pad-x); gap: 24px; }
-.nav-logo { display: flex; align-items: center; gap: 11px; text-decoration: none; white-space: nowrap; }
-.nav-logo span { font-family: var(--disp); font-size: 14px; font-weight: 700; letter-spacing: -0.01em; color: #fff; }
-.logo-pond { position: relative; width: 26px; height: 26px; flex-shrink: 0; }
-.logo-pond::before, .logo-pond::after { content: ''; position: absolute; top: 50%; left: 50%; width: 0; height: 0; border-radius: 50%; border: 1.5px solid rgba(163,207,155,0.7); transform: translate(-50%,-50%); opacity: 0; pointer-events: none; z-index: 2; }
-.nav-logo:hover .logo-pond::before { animation: pond-ripple 1.4s ease-out infinite; }
-.nav-logo:hover .logo-pond::after  { animation: pond-ripple 1.4s ease-out 0.5s infinite; }
-.logo-part { position: absolute; inset: 0; background: url('/images/swan-logo.png') center/contain no-repeat; }
-.logo-part-tl { clip-path: polygon(0 0, 50% 0, 50% 50%, 0 50%);   animation: asm-tl 11s cubic-bezier(0.4,0,0.2,1) infinite; }
-.logo-part-tr { clip-path: polygon(50% 0, 100% 0, 100% 50%, 50% 50%); animation: asm-tr 11s cubic-bezier(0.4,0,0.2,1) infinite; }
-.logo-part-bl { clip-path: polygon(0 50%, 50% 50%, 50% 100%, 0 100%); animation: asm-bl 11s cubic-bezier(0.4,0,0.2,1) infinite; }
-.logo-part-br { clip-path: polygon(50% 50%, 100% 50%, 100% 100%, 50% 100%); animation: asm-br 11s cubic-bezier(0.4,0,0.2,1) infinite; }
-@keyframes asm-tl { 0%,10%{transform:translate(-20px,-20px);opacity:0} 32%,58%{transform:translate(0,0);opacity:1} 84%,100%{transform:translate(-20px,-20px);opacity:0} }
-@keyframes asm-tr { 0%,10%{transform:translate(20px,-20px);opacity:0} 32%,58%{transform:translate(0,0);opacity:1} 84%,100%{transform:translate(20px,-20px);opacity:0} }
-@keyframes asm-bl { 0%,10%{transform:translate(-20px,20px);opacity:0} 32%,58%{transform:translate(0,0);opacity:1} 84%,100%{transform:translate(-20px,20px);opacity:0} }
-@keyframes asm-br { 0%,10%{transform:translate(20px,20px);opacity:0} 32%,58%{transform:translate(0,0);opacity:1} 84%,100%{transform:translate(20px,20px);opacity:0} }
-@keyframes pond-ripple { 0%{width:0;height:0;opacity:0.8} 100%{width:52px;height:52px;opacity:0} }
-.nav-links { display: flex; gap: 26px; list-style: none; }
-.nav-links a { font-family: var(--mono); font-size: 12px; letter-spacing: 0.03em; color: var(--tx-dim); text-decoration: none; transition: color .15s; }
-.nav-links a:hover { color: #fff; }
-.nav-right { display: flex; align-items: center; gap: 16px; flex-shrink: 0; }
-.nav-time { font-family: var(--mono); font-size: 12px; color: var(--tx-dim2); letter-spacing: 0.02em; }
-.nav-cta { font-size: 12.5px; font-weight: 600; background: var(--accent); color: #10220F; padding: 8px 16px; border-radius: 7px; text-decoration: none; transition: background .15s; white-space: nowrap; }
-.nav-cta:hover { background: var(--accent-2); }
-.nav-hamburger { display: none; flex-direction: column; justify-content: space-between; width: 22px; height: 15px; background: none; border: none; cursor: pointer; padding: 0; }
-.nav-hamburger span { display: block; height: 2px; background: rgba(255,255,255,0.7); border-radius: 2px; transition: transform .2s, opacity .2s; }
-.nav-hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
-.nav-hamburger.open span:nth-child(2) { opacity: 0; }
-.nav-hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
-.nav-mobile { display: none; position: fixed; top: 60px; left: 0; right: 0; background: rgba(12,12,14,0.98); border-bottom: 1px solid var(--line); padding: 12px var(--pad-x) 20px; z-index: 99; backdrop-filter: blur(14px); }
-.nav-mobile.open { display: flex; flex-direction: column; }
-.nav-mobile a { font-family: var(--mono); font-size: 14px; color: var(--tx-dim); text-decoration: none; padding: 13px 0; border-bottom: 1px solid var(--line); }
-.nav-mobile a:last-child { border-bottom: none; color: var(--accent); }
-
-/* ── Hero ── */
-.hero { padding: clamp(56px, 8vw, 104px) var(--pad-x) clamp(64px, 8vw, 96px); border-bottom: 1px solid var(--line); }
-.hero-inner { max-width: var(--wrap); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 860px); gap: clamp(32px, 5vw, 72px); align-items: center; }
-.hero-eyebrow { margin-bottom: 26px; }
-.hero h1 { font-size: clamp(38px, 6vw, 78px); font-weight: 600; color: #fff; max-width: 15ch; margin-bottom: 26px; }
-.hero h1 .hl { color: var(--accent); }
-.hero-sub { font-size: clamp(16px, 1.5vw, 19px); color: var(--tx-dim); max-width: 48ch; line-height: 1.62; margin-bottom: 34px; }
-.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 26px; }
-.hero-trust { font-family: var(--mono); font-size: 12px; color: var(--tx-dim2); letter-spacing: 0.02em; display: flex; flex-wrap: wrap; gap: 8px 16px; }
-.hero-trust span { display: inline-flex; align-items: center; gap: 8px; }
-.hero-trust span::before { content: '✓'; color: var(--accent); }
-
-
-/* ── Credibility strip ── */
-.credstrip { border-top: 1px solid var(--line); background: var(--ink-2); }
-.credstrip-inner { max-width: var(--wrap); margin: 0 auto; padding: 22px var(--pad-x); display: flex; flex-wrap: wrap; gap: 14px 40px; }
-.credstrip-item { font-family: var(--mono); font-size: 12px; color: var(--tx-dim); letter-spacing: 0.02em; display: inline-flex; align-items: center; gap: 10px; }
-.credstrip-item b { color: #fff; font-weight: 400; }
-.credstrip-item::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
-
-/* ── Two-track chooser ── */
-.tracks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-@media (max-width: 900px) { .tracks { grid-template-columns: 1fr; } }
-.track { background: var(--ink-2); border: 1px solid var(--line); border-radius: 16px; padding: clamp(28px, 3.4vw, 40px); display: flex; flex-direction: column; transition: border-color .2s, transform .2s, background .2s; }
-.track:hover { border-color: rgba(163,207,155,0.35); transform: translateY(-4px); }
-.track-tag { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
-.track h3 { font-size: clamp(22px, 2.4vw, 28px); color: #fff; margin-bottom: 14px; }
-.track p { font-size: 15px; color: var(--tx-dim); line-height: 1.65; margin-bottom: 24px; flex: 1; }
-.track .btn { align-self: flex-start; }
-.tracks-note { margin-top: 26px; font-size: 14.5px; color: var(--tx-dim); }
-.tracks-note .txt-link { margin-left: 4px; }
-
-/* ── Proof ── */
-.proof-video-wrap { margin-bottom: 40px; border: 1px solid var(--line-2); border-radius: 16px; overflow: hidden; background: #000; position: relative; }
-.proof-video-wrap video { width: 100%; height: auto; display: block; aspect-ratio: 16 / 10; object-fit: cover; background: #0c0d0f; }
-.proof-caption { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: baseline; margin-bottom: 44px; }
-.proof-caption .badge { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #10220F; background: var(--accent); padding: 3px 10px; border-radius: 20px; }
-.proof-caption p { font-size: 14.5px; color: var(--tx-dim); }
-.proof-caption p b { color: #fff; font-weight: 500; }
-.demo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 18px; }
-.demo-card { background: var(--ink-2); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; text-decoration: none; display: flex; flex-direction: column; transition: border-color .2s, transform .2s; }
-.demo-card:hover { border-color: rgba(163,207,155,0.35); transform: translateY(-4px); }
-.demo-shot { aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--line); background: var(--ink-3); }
-.demo-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.demo-info { padding: 16px 18px 18px; }
-.demo-info .k { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tx-dim2); margin-bottom: 8px; }
-.demo-info h3 { font-family: var(--disp); font-size: 16px; font-weight: 600; color: #fff; margin-bottom: 6px; letter-spacing: -0.01em; }
-.demo-info p { font-size: 13px; color: var(--tx-dim); line-height: 1.55; }
-.demo-info .open { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-top: 12px; display: inline-block; }
-.demo-info .open::after { content: ' →'; }
-.section-cta { margin-top: 48px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
-
-/* ── Under the hood (engineering strip) ── */
-.uth { margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--line); }
-.uth-label { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tx-dim2); margin-bottom: 16px; }
-.uth-items { display: flex; flex-wrap: wrap; gap: 10px; }
-.uth-item { font-family: var(--mono); font-size: 12.5px; color: var(--tx-dim); background: rgba(255,255,255,0.03); border: 1px solid var(--line); padding: 7px 14px; border-radius: 8px; text-decoration: none; transition: border-color .15s, color .15s; }
-.uth-item:hover { border-color: rgba(163,207,155,0.4); color: var(--accent); }
-.uth-item .st { color: var(--tx-dim2); }
-
-/* ── Live apps (running software — the headline proof) ── */
-.row-label { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tx-dim2); margin-bottom: 16px; }
-.live-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 18px; }
-.live-card { background: var(--ink-2); border: 1px solid var(--line); border-radius: 14px; padding: 20px 20px 18px; text-decoration: none; display: flex; flex-direction: column; gap: 9px; transition: border-color .2s, transform .2s; }
-.live-card:hover { border-color: rgba(163,207,155,0.35); transform: translateY(-4px); }
-.live-card .host { font-family: var(--mono); font-size: 12px; letter-spacing: 0.03em; color: var(--accent); }
-.live-card h3 { font-family: var(--disp); font-size: 16.5px; font-weight: 600; color: #fff; letter-spacing: -0.01em; }
-.live-card p { font-size: 13px; color: var(--tx-dim); line-height: 1.55; flex: 1; }
-.live-card .open { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-top: 2px; }
-.live-card .open::after { content: ' →'; }
-.demo-block { margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--line); }
-
-/* ── Services ── */
-.svc-list { border-top: 1px solid var(--line); }
-.svc-row { display: grid; grid-template-columns: 1fr 260px; gap: clamp(24px, 4vw, 56px); align-items: start; padding: clamp(30px, 3.4vw, 44px) 0; border-bottom: 1px solid var(--line); }
-.svc-lead-col { display: flex; align-items: baseline; gap: 18px; }
-.svc-idx { font-family: var(--mono); font-size: 12px; color: var(--accent); padding-top: 6px; flex-shrink: 0; }
-.svc-tag-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
-.svc-tag { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); background: rgba(163,207,155,0.09); padding: 3px 10px; border-radius: 20px; }
-.svc-flag { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #10220F; background: var(--accent); padding: 3px 10px; border-radius: 20px; }
-.svc-main h3 { font-size: clamp(20px, 2.2vw, 26px); color: #fff; margin-bottom: 10px; }
-.svc-main p { font-size: 15px; color: var(--tx-dim); line-height: 1.65; max-width: 52ch; }
-.svc-ship { text-align: right; }
-.svc-ship .k { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tx-dim2); margin-bottom: 6px; }
-.svc-ship .v { font-family: var(--disp); font-size: 17px; font-weight: 600; color: var(--accent); }
-
-/* ── Approach ── */
-.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
-.step { padding: clamp(28px, 3.2vw, 42px); border-right: 1px solid var(--line); }
-.step:last-child { border-right: none; }
-.step-n { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-bottom: 22px; }
-.step h3 { font-size: 20px; color: #fff; margin-bottom: 12px; }
-.step p { font-size: 14.5px; color: var(--tx-dim); line-height: 1.65; }
-.compare { display: grid; grid-template-columns: 1fr 1fr; margin-top: 20px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
-.compare-col { padding: clamp(26px, 3vw, 38px); }
-.compare-col.bad { border-right: 1px solid var(--line); background: rgba(255,255,255,0.015); }
-.compare-col.good { background: rgba(163,207,155,0.035); }
-.compare-label { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 20px; }
-.compare-col.bad .compare-label { color: #F08A8A; }
-.compare-col.good .compare-label { color: var(--accent); }
-.compare-col ul { list-style: none; }
-.compare-col li { font-size: 14px; color: var(--tx-dim); padding: 11px 0; border-bottom: 1px solid var(--line); display: flex; gap: 12px; line-height: 1.5; }
-.compare-col li:last-child { border-bottom: none; }
-.compare-col.bad li::before { content: '✕'; color: #D97878; flex-shrink: 0; }
-.compare-col.good li { color: rgba(255,255,255,0.78); }
-.compare-col.good li::before { content: '✓'; color: var(--accent); flex-shrink: 0; }
-
-/* ── About ── */
-.about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(36px, 6vw, 88px); align-items: start; }
-.about-body p { font-size: 16px; color: var(--tx-dim); line-height: 1.8; margin-bottom: 18px; }
-.about-body p b { color: #fff; font-weight: 500; }
-.about-btns { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
-.stack { background: var(--ink-2); border: 1px solid var(--line); border-radius: 16px; padding: clamp(26px, 3vw, 36px); }
-.stack-label { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tx-dim2); margin-bottom: 20px; }
-.stack-items { display: flex; flex-wrap: wrap; gap: 8px; }
-.stack-items span { font-family: var(--mono); font-size: 12.5px; color: var(--tx-dim); background: rgba(255,255,255,0.03); border: 1px solid var(--line); padding: 6px 13px; border-radius: 8px; }
-.stack-note { margin-top: 18px; font-size: 13.5px; color: var(--tx-dim); line-height: 1.6; }
-.stack-note b { color: var(--accent); font-weight: 500; }
-
-/* ── Contact ── */
-.contact-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(36px, 6vw, 80px); align-items: start; }
-.contact-email { display: inline-block; font-family: var(--disp); font-size: clamp(20px, 2.6vw, 30px); font-weight: 600; color: #fff; text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 3px; margin: 22px 0 30px; letter-spacing: -0.02em; }
-.contact-email:hover { color: var(--accent); }
-.contact-meta { font-family: var(--mono); font-size: 12px; color: var(--tx-dim2); line-height: 1.8; }
-.form { display: flex; flex-direction: column; gap: 15px; }
-.form-field label { display: block; font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tx-dim); margin-bottom: 8px; }
-.form input, .form textarea, .form select { width: 100%; background: var(--ink-2); border: 1px solid var(--line-2); border-radius: 9px; padding: 13px 15px; font-size: 14px; font-family: var(--sans); color: #fff; outline: none; transition: border-color .15s; }
-.form input:focus, .form textarea:focus, .form select:focus { border-color: var(--accent); }
-.form input:focus-visible, .form textarea:focus-visible, .form select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.form textarea { resize: vertical; min-height: 120px; }
-.form select { appearance: none; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='rgba(255,255,255,0.35)' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
-.form select option { background: var(--ink-2); color: #fff; }
-.form-submit { align-self: flex-start; background: var(--accent); color: #10220F; padding: 14px 30px; border-radius: 9px; font-size: 14px; font-weight: 600; border: none; cursor: pointer; font-family: var(--sans); transition: background .15s; }
-.form-submit:hover { background: var(--accent-2); }
-.form-disclaimer { font-size: 12px; color: var(--tx-dim2); margin-top: 8px; }
-
-/* ── Footer ── */
-footer { background: #090909; padding: 30px var(--pad-x); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; border-top: 1px solid var(--line); }
-footer .f-brand { font-family: var(--mono); font-size: 12px; color: var(--tx-dim); }
-.footer-links { display: flex; gap: 22px; }
-.footer-links a { font-family: var(--mono); font-size: 12px; color: var(--tx-dim); text-decoration: none; transition: color .15s; }
-.footer-links a:hover { color: #fff; }
-
-/* ── Sticky CTA ── */
-.sticky-cta { position: fixed; bottom: 24px; right: 24px; z-index: 200; background: var(--accent); color: #10220F; font-size: 13.5px; font-weight: 600; padding: 13px 22px; border-radius: 10px; text-decoration: none; box-shadow: 0 10px 28px -10px rgba(0,0,0,0.6); opacity: 0; transform: translateY(12px); transition: opacity .3s, transform .3s; pointer-events: none; white-space: nowrap; }
-.sticky-cta.visible { opacity: 1; transform: none; pointer-events: auto; }
-.sticky-cta:hover { background: var(--accent-2); }
-
-/* ── Scroll reveal (progressive enhancement — sections stay visible if JS is off/slow) ── */
-.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
-.js .reveal.in { opacity: 1; transform: none; }
-
-/* ── Responsive ── */
-@media (max-width: 940px) {
-  .hero-inner { grid-template-columns: 1fr; gap: 44px; }
-  .tracks { grid-template-columns: 1fr; }
-  .about-grid, .contact-grid { grid-template-columns: 1fr; }
-  .steps { grid-template-columns: 1fr; }
-  .step { border-right: none; border-bottom: 1px solid var(--line); }
-  .step:last-child { border-bottom: none; }
-  .compare { grid-template-columns: 1fr; }
-  .compare-col.bad { border-right: none; border-bottom: 1px solid var(--line); }
-  .svc-row { grid-template-columns: 1fr; gap: 16px; }
-  .svc-ship { text-align: left; }
-}
-@media (max-width: 640px) {
-  .nav-links, .nav-time { display: none; }
-  .nav-hamburger { display: flex; }
-  .hero-actions .btn { flex: 1; justify-content: center; }
-  footer { flex-direction: column; align-items: flex-start; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
-  .js .reveal { opacity: 1; transform: none; }
-}
-
-/* ── Intro (10 Oct): screens of running work arrive, settle, then the page. intro/intro.js.
-   iw-cover hides the page until the overlay exists; iw-lock stops scrolling and holds the
-   hero until the intro is over. ── */
-html.iw-lock, html.iw-lock body { overflow: hidden; }
-html.iw-cover body::before { content: ''; position: fixed; inset: 0; background: var(--ink); z-index: 998; }
-html.iw-lock .hero *, html.iw-lock .hero *::before, html.iw-lock .hero *::after { animation-play-state: paused; }
-.iw { position: fixed; inset: 0; z-index: 999; background: var(--ink); overflow: hidden; }
-.iw-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.iw-stage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; perspective: 1100px; perspective-origin: 50% 45%; }
-.iw-grid { display: grid; transform-style: preserve-3d; }
-.iw-card { margin: 0; transform-style: preserve-3d; backface-visibility: hidden; }
-.iw-card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: 6px; border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 18px 40px -18px rgba(0,0,0,0.9); background: var(--ink-3); }
-.iw-card figcaption { font-family: var(--mono); font-size: 12px; letter-spacing: 0.03em; color: var(--accent); margin-top: 8px; display: flex; align-items: center; gap: 8px; white-space: nowrap; overflow: hidden; }
-.iw-card figcaption::before { content: ''; width: 14px; height: 1px; background: var(--accent); opacity: 0.8; flex-shrink: 0; }
-.iw-skip { position: absolute; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 2;
-  min-height: 44px; min-width: 44px; padding: 0 18px; font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.03em; color: var(--paper);
-  background: rgba(14,14,16,0.72); border: 1px solid rgba(255,255,255,0.28); border-radius: 8px; cursor: pointer; }
-.iw-skip:hover { border-color: var(--accent); color: var(--accent); }
-.iw-skip:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) { .iw { display: none; } html.iw-cover body::before { display: none; } html.iw-lock, html.iw-lock body { overflow: auto; } }
-</style>
+<link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=20261214">
+<link rel="stylesheet" href="/home.css?v=20261214">
+<script data-goatcounter="https://stats.iswain.dev/count" async src="//stats.iswain.dev/count.js"></script><!-- look-ok: cookie-free page counts -->
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "ISDev | Ian Swain",
-  "url": "https://www.iswain.dev",
-  "email": "contact@iswain.dev",
-  "description": "Ian Swain runs the tech and operations side of small businesses: websites, custom software and automation, analytics, and cybersecurity. Philadelphia-based; source code delivered.",
-  "founder": { "@type": "Person", "name": "Ian Swain" },
-  "areaServed": [
-    { "@type": "City", "name": "Philadelphia", "addressRegion": "PA" },
-    { "@type": "State", "name": "Pennsylvania" },
-    { "@type": "Country", "name": "United States" }
-  ],
-  "serviceType": [
-    "Web Design and Development",
-    "Website Maintenance and Hosting",
-    "Business Software and Automation",
-    "Analytics and Reporting",
-    "Business Cybersecurity"
-  ],
-  "priceRange": "$$",
+  "@type": "Person",
+  "name": "Ian Swain",
+  "url": "https://www.iswain.dev/",
+  "email": "mailto:iswaindev@proton.me",
+  "telephone": "+1-215-868-1192",
+  "jobTitle": "Marketing and operations",
+  "address": { "@type": "PostalAddress", "addressLocality": "Philadelphia", "addressRegion": "PA", "addressCountry": "US" },
   "sameAs": [
+    "https://www.linkedin.com/in/ian-swain-978326101",
     "https://github.com/IASC-00",
-    "https://www.linkedin.com/in/ian-swain-978326101"
+    "https://knownorbits.com",
+    "https://upwield.com"
   ]
 }
-</script>
-<link rel="stylesheet" href="/touch.css">
+</script><!-- look-ok: structured data, not code -->
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<!-- ── Nav ── -->
-<nav>
-  <a href="/" class="nav-logo" aria-label="iswain.dev home">
-    <div class="logo-pond">
-      <div class="logo-part logo-part-tl"></div>
-      <div class="logo-part logo-part-tr"></div>
-      <div class="logo-part logo-part-bl"></div>
-      <div class="logo-part logo-part-br"></div>
+<header class="nav">
+  <div class="frame nav-inner">
+    <a href="/" class="nav-logo" aria-label="iswain.dev home">
+      <span>Ian Swain</span>
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <a href="/resume.html" class="nav-cta" data-goatcounter-click="nav-resume">Résumé</a>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-mobile">
+        <span></span><span></span><span></span>
+      </button>
     </div>
-    <span>iswain.dev</span>
-  </a>
-  <ul class="nav-links">
-    <li><a href="#work">Work</a></li>
-    <li><a href="#services">Services</a></li>
-    <li><a href="#approach">Approach</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <div class="nav-right">
-    <span class="nav-time" id="nav-time"></span>
-    <a href="/intake.html" class="nav-cta" data-goatcounter-click="cta-nav-start-project">Start a project</a>
-    <button class="nav-hamburger" id="nav-hamburger" aria-label="Open navigation menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
   </div>
-</nav>
+</header>
 <div class="nav-mobile" id="nav-mobile">
   <a href="#work">Work</a>
+  <a href="#experience">Experience</a>
   <a href="#services">Services</a>
-  <a href="#approach">Approach</a>
-  <a href="#about">About</a>
   <a href="#contact">Contact</a>
-  <a href="/intake.html">Start a project →</a>
+  <a href="/resume.html">Résumé</a>
 </div>
 
 <main id="main">
 
-<!-- ── Hero ── -->
-<section class="hero">
-  <div class="hero-inner">
-    <div>
-      <div class="eyebrow hero-eyebrow">Ian Swain · fractional tech &amp; ops partner · Philadelphia</div>
-      <h1>I run the tech and operations side of your business, <span class="hl">so you don't have to.</span></h1>
-      <p class="hero-sub">One person handles your website, data, tools, and security, instead of a team you can't afford or five vendors you have to chase. I worked in operations for 14 years before I started building the systems. Now I do both, for businesses without someone in-house.</p>
+<!-- Hero: the name is the image -->
+<section class="hero frame" aria-labelledby="hero-name">
+  <p class="hero-role">Marketing and operations, Philadelphia</p>
+  <h1 class="hero-name" id="hero-name"><span class="hn-line"><span>Ian</span></span> <span class="hn-line"><span>Swain</span></span></h1>
+  <div class="hero-cols grid">
+    <p class="hero-intro">I build the channel, then I keep it fed: social, short-form video, email and the website behind them. Fourteen years across retail management, event promotion and operations taught me to plan around deadlines and budgets, not just posts.</p>
+    <div class="hero-open">
+      <p class="open-line"><span class="dot" aria-hidden="true"></span>Open to full-time marketing and operations roles in Philadelphia.</p>
       <div class="hero-actions">
-        <a href="/intake.html" class="btn btn-primary btn-arrow" data-goatcounter-click="cta-hero-start-project"><span>Start a project</span></a>
-        <a href="https://calendly.com/iswain-dev" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" data-goatcounter-click="cta-hero-book-call">Book a call</a>
+        <a href="/resume.html" class="btn btn-solid" data-goatcounter-click="hero-resume">Résumé</a>
+        <a href="/resume.pdf" class="btn btn-line" download data-goatcounter-click="hero-resume-pdf">Download PDF</a>
       </div>
-      <div class="hero-trust">
-        <span>One point of contact</span>
-        <span>Source code stays yours</span>
-        <span>No long contracts</span>
-      </div>
+    </div>
+    <ul class="hero-contact">
+      <li><a href="mailto:iswaindev@proton.me">iswaindev@proton.me</a></li>
+      <li><a href="tel:+12158681192">(215) 868-1192</a></li>
+      <li><a href="https://www.linkedin.com/in/ian-swain-978326101" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- Flagship: Known Orbits -->
+<section class="ko" id="work" aria-labelledby="ko-title">
+  <figure class="ko-figure">
+    <picture>
+      <source media="(max-width: 640px)" type="image/avif" srcset="/images/known-orbits/solar-system-tall-640.avif">
+      <source media="(max-width: 640px)" type="image/webp" srcset="/images/known-orbits/solar-system-tall-640.webp">
+      <source type="image/avif" srcset="/images/known-orbits/solar-system-1280.avif 1280w, /images/known-orbits/solar-system-1920.avif 1920w" sizes="100vw">
+      <source type="image/webp" srcset="/images/known-orbits/solar-system-1280.webp 1280w, /images/known-orbits/solar-system-1920.webp 1920w" sizes="100vw">
+      <img src="/images/known-orbits/solar-system-1280.jpg" width="1280" height="720" loading="lazy" decoding="async"
+        alt="The Known Orbits Solar System wallpaper: the Sun and planets on their orbits, framed by Webb telescope images of the Pillars of Creation and the Cosmic Cliffs, with labeled exoplanet systems around the edges.">
+    </picture>
+    <figcaption class="frame">The Solar System live wallpaper, one of the Known Orbits products. Nebula imagery: NASA, ESA, CSA, STScI, CC BY 4.0. Full credits at <a href="https://knownorbits.com/credits/" target="_blank" rel="noopener">knownorbits.com/credits</a>.</figcaption>
+  </figure>
+
+  <div class="frame grid ko-body">
+    <div class="ko-text">
+      <p class="ko-kicker">Selected work, the flagship</p>
+      <h2 id="ko-title">Known Orbits</h2>
+      <p class="ko-lede">A space-science brand I launched on 20 November 2026 and run on my own.</p>
+      <p>Every video is built from real space imagery and data. The schedule is two YouTube Shorts a day, one long video a week, a live radio stream that runs around the clock, and one post a day on Instagram, Facebook, TikTok, Pinterest and Bluesky, planned two weeks ahead.</p>
+      <p>I built a daily analytics report to pick the next topics. A supermoon Short on 24 November beat every other post. Each Short carries a tracked short link back to the website.</p>
+      <p class="ko-link"><a href="https://knownorbits.com" target="_blank" rel="noopener" data-goatcounter-click="work-knownorbits">Visit knownorbits.com</a></p>
+    </div>
+    <div class="ko-ledger">
+      <table class="ledger">
+        <caption>Results so far, as of December 2026</caption>
+        <tbody>
+          <tr><th scope="row" class="num">66</th><td>public videos since launch</td></tr>
+          <tr><th scope="row" class="num">36,600</th><td>YouTube views in the last 28 days</td></tr>
+          <tr><th scope="row" class="num">116</th><td>YouTube watch hours in the last 28 days</td></tr>
+          <tr><th scope="row" class="num">15,000</th><td>Facebook views in the last 30 days</td></tr>
+          <tr><th scope="row" class="num">583</th><td>Instagram followers</td></tr>
+          <tr><th scope="row" class="num">6</th><td>platforms posting daily</td></tr>
+          <tr><th scope="row" class="num">6</th><td>music singles on Spotify and Apple Music</td></tr>
+          <tr><th scope="row" class="num">22</th><td>Etsy listings</td></tr>
+          <tr><th scope="row" class="num">24/7</th><td>live radio stream</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
 </section>
 
-<!-- ── Credibility strip ── -->
-<div class="credstrip">
-  <div class="credstrip-inner">
-    <span class="credstrip-item"><b>14 years</b> running operations</span>
-    <span class="credstrip-item"><b>Full source code</b> is yours to keep</span>
-    <span class="credstrip-item"><b>Live in days</b></span>
-    <span class="credstrip-item">Based in <b>Philadelphia</b></span>
-  </div>
-</div>
-
-<!-- ── Two-track chooser ── -->
-<section class="section section--ink2" id="start">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">Options</span>
-      <h2 class="h2">Three ways to work with me. Priced to your job.</h2>
-      <p class="lead">No packages to squeeze into. I look at what you actually need and give you the number up front. You say yes before I start.</p>
+<!-- Festival promotion -->
+<section class="sec festival" aria-labelledby="fest-title">
+  <div class="frame grid">
+    <div class="sec-head">
+      <p class="kicker">2012 to 2015</p>
+      <h2 id="fest-title">Food truck festival promotion</h2>
+      <p>Taste of Two Cities, then Taste of Three Cities.</p>
     </div>
-    <div class="tracks reveal">
-      <div class="track">
-        <div class="track-tag">Every month</div>
-        <h3>I handle your technology, every month.</h3>
-        <p>Site care: hosting, updates, backups, uptime checks and the small fixes, plus your email and security. Something breaks, you text me. Something needs changing, it's done. Quoted to your setup, month to month.</p>
-        <a href="/intake.html?track=partner&amp;tier=retainer" class="btn btn-primary btn-arrow" data-goatcounter-click="cta-tier-partner"><span>See what it would cost</span></a>
-      </div>
-      <div class="track">
-        <div class="track-tag">One job</div>
-        <h3>I'll build the thing you need.</h3>
-        <p>A new website. A tool that does the job you're doing by hand. One thing that's broken, fixed properly. I build it and put it live, then hand you the keys. You own it outright. Usually done in a week or two.</p>
-        <a href="/intake.html?track=local&amp;tier=implementation" class="btn btn-primary btn-arrow" data-goatcounter-click="cta-tier-single"><span>Get a price</span></a>
-      </div>
-      <div class="track">
-        <div class="track-tag">Bigger job</div>
-        <h3>I'll build the system that runs your business.</h3>
-        <p>Your customers, your jobs, your quotes and your paperwork in one place instead of five, with the repetitive parts done automatically. Built around how you actually work, tested on your real information, and yours to keep.</p>
-        <a href="/intake.html?track=studio&amp;tier=implementation" class="btn btn-primary btn-arrow" data-goatcounter-click="cta-tier-system"><span>Get a price</span></a>
-      </div>
-    </div>
-    <p class="tracks-note reveal">Not sure which one you need? <b>Get a free automation audit.</b> Answer a few questions and get back a written report on what's costing you time and what to fix first. No call required, nothing to pay.<a href="https://audit.iswain.dev" class="txt-link" data-goatcounter-click="cta-audit-frontdoor">Run the free audit</a></p>
-  </div>
-</section>
-
-<!-- ── Proof / Work ── -->
-<section class="section" id="work">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">Proof</span>
-      <h2 class="h2">Working builds you can open right now.</h2>
-      <p class="lead">Every link here loads, with no cold starts and no “coming soon” pages. Four applications I built and host, running right now, plus demos you can open and real sites in production.</p>
-    </div>
-
-    <div class="reveal">
-      <div class="row-label">Applications I built and host. Open any of them.</div>
-      <div class="live-grid">
-        <a href="https://decipher.iswain.dev" class="live-card" target="_blank" rel="noopener" data-goatcounter-click="live-decipher">
-          <span class="host">decipher.iswain.dev</span>
-          <h3>Decipher</h3>
-          <p>A timed code-reading game. I built, deployed and host it end to end. Play a round in the browser.</p>
-          <span class="open">Open it</span>
-        </a>
-        <a href="https://crm.iswain.dev" class="live-card" target="_blank" rel="noopener" data-goatcounter-click="live-crm">
-          <span class="host">crm.iswain.dev</span>
-          <h3>Contact manager</h3>
-          <p>People, companies and follow-up notes in one working app. Press Try the demo and you get your own copy to click through.</p>
-          <span class="open">Open it</span>
-        </a>
-        <a href="https://rag.iswain.dev" class="live-card" target="_blank" rel="noopener" data-goatcounter-click="live-rag">
-          <span class="host">rag.iswain.dev</span>
-          <h3>Ask your documents</h3>
-          <p>Ask a made-up bakery's handbook and policies a question and get an answer from what they actually say, with the source.</p>
-          <span class="open">Open it</span>
-        </a>
-        <a href="https://audit.iswain.dev" class="live-card" target="_blank" rel="noopener" data-goatcounter-click="live-audit">
-          <span class="host">audit.iswain.dev</span>
-          <h3>Free automation audit: start here</h3>
-          <p>Answer a few questions about how your business runs and get a written report on what's costing you time and what to fix first. Free, no call needed.</p>
-          <span class="open">Open it</span>
-        </a>
-      </div>
-    </div>
-
-    <div class="demo-block reveal">
-      <div class="row-label">A build in motion, and demos you can try</div>
-      <div class="proof-video-wrap">
-        <video controls preload="none" poster="/images/demo-chatbot-2.png" playsinline>
-          <source src="/videos/due-sorelle-demo.mp4" type="video/mp4">
-          Your browser can't play this video. <a href="/videos/due-sorelle-demo.mp4">Download it here.</a>
-        </video>
-      </div>
-      <div class="proof-caption">
-        <span class="badge">Recorded demo</span>
-        <p><b>AI guest chatbot for a made-up restaurant.</b> A recording of a build that answers questions about hours, the menu and reservations, day or night. Press play.</p>
-      </div>
-    </div>
-
-    <div class="demo-grid reveal">
-      <a href="/demos/audit-sample.html" class="demo-card" target="_blank" rel="noopener" data-goatcounter-click="demo-audit">
-        <div class="demo-shot"><img src="/images/demo-audit.png" alt="Sample automation audit report" loading="lazy"></div>
-        <div class="demo-info"><div class="k">Audit</div><h3>Sample audit report</h3><p>What the free audit sends back: a written, scored report on what to fix first.</p><span class="open">Open the demo</span></div>
-      </a>
-      <a href="/demos/appointment-booking.html" class="demo-card" target="_blank" rel="noopener" data-goatcounter-click="demo-appointment">
-        <div class="demo-shot"><img src="/images/demo-appointment-booking.png" alt="Appointment booking chatbot demo" loading="lazy"></div>
-        <div class="demo-info"><div class="k">Booking</div><h3>Appointment booking chat</h3><p>A scripted walkthrough: ask for a time in plain words and it books you in, no back-and-forth.</p><span class="open">Open the demo</span></div>
-      </a>
-    </div>
-
-    <div class="uth reveal">
-      <div class="uth-label">Live sites I designed &amp; built</div>
-      <div class="demo-grid">
-        <a href="/work/client-artist-site.html" class="demo-card" data-goatcounter-click="site-client-artist">
-          <div class="demo-info"><div class="k">Client site</div><h3>Artist website</h3><p>One-page site for a Philadelphia musician. Built and maintained for the client on a custom theme. The client's name stays confidential.</p><span class="open">Read how it was built</span></div>
-        </a>
-        <a href="/work/client-moving-company.html" class="demo-card" data-goatcounter-click="site-client-moving">
-          <div class="demo-info"><div class="k">Client site</div><h3>Moving company website</h3><p>Brand and website for a Philadelphia moving company, with a quote request form. Built and maintained for the client. The client's name stays confidential.</p><span class="open">Read how it was built</span></div>
-        </a>
-        <a href="https://upwield.com" class="demo-card" target="_blank" rel="noopener" data-goatcounter-click="site-upwield">
-          <div class="demo-shot"><img src="/images/sites/upwield.webp" alt="Home page of the Upwield studio site, dark blue with a large headline and two buttons" width="960" height="600" loading="lazy"></div>
-          <div class="demo-info"><h3>Upwield</h3><p>Site for my design and automation studio for small businesses.</p><span class="open">upwield.com</span></div>
-        </a>
-        <div class="demo-card">
-          <div class="demo-info"><div class="k">Client site</div><h3>Media studio website</h3><p>Single-page site for a media studio that makes concept films of places and products. The client's name stays confidential.</p></div>
-        </div>
-        <a href="https://operarihq.com" class="demo-card" target="_blank" rel="noopener" data-goatcounter-click="site-operarihq">
-          <div class="demo-shot"><img src="/images/sites/operarihq.webp" alt="Front page of OPERARI, a large white headline over a purple mountain scene" width="960" height="600" loading="lazy"></div>
-          <div class="demo-info"><h3>OPERARI</h3><p>Public front page for an invitation-only operations hub I built and run.</p><span class="open">operarihq.com</span></div>
-        </a>
-      </div>
-    </div>
-
-    <div class="uth reveal">
-      <div class="uth-label">Demo builds</div>
-      <div class="demo-grid">
-        <a href="/demos/maintenance-intake.html" class="demo-card" target="_blank" rel="noopener" data-goatcounter-click="build-maintenance-intake">
-          <div class="demo-shot"><img src="/images/sites/demo-maintenance-intake.webp" alt="Maintenance request form for tenants with fields for name, unit and issue type" width="960" height="600" loading="lazy"></div>
-          <div class="demo-info"><div class="k">Demo</div><h3>Maintenance requests</h3><p>Tenants file a repair request and the manager sees it sorted by type and urgency. A scripted walkthrough.</p><span class="open">Try it</span></div>
-        </a>
-        <a href="/demos/rental-generator.html" class="demo-card" target="_blank" rel="noopener" data-goatcounter-click="build-rental-generator">
-          <div class="demo-shot"><img src="/images/sites/demo-rental-generator.webp" alt="Rental listing generator form with fields for address, neighborhood and unit type" width="960" height="600" loading="lazy"></div>
-          <div class="demo-info"><div class="k">Demo</div><h3>Listing writer</h3><p>Fill in a unit's details and get a listing ready to post. A scripted walkthrough of what a real build does.</p><span class="open">Try it</span></div>
-        </a>
-        <a href="/demos/security-lab.html" class="demo-card" target="_blank" rel="noopener" data-goatcounter-click="build-security-lab">
-          <div class="demo-shot"><img src="/images/sites/demo-security-lab.webp" alt="Security self-check demo with a password hygiene checklist" width="960" height="600" loading="lazy"></div>
-          <div class="demo-info"><div class="k">Demo</div><h3>Security self-check</h3><p>A checklist that scores your personal security habits and suggests the next steps.</p><span class="open">Try it</span></div>
-        </a>
-      </div>
-    </div>
-
-    <div class="uth reveal">
-      <div class="uth-label">How they were built</div>
-      <div class="uth-items">
-        <a href="/work/operari.html" class="uth-item">OPERARI operations platform <span class="st">· case study</span></a>
-        <a href="/work/decipher.html" class="uth-item">Decipher <span class="st">· case study</span></a>
-        <a href="/work/rag-assistant.html" class="uth-item">Knowledge-base chat <span class="st">· case study</span></a>
-        <a href="/work/automation-audit.html" class="uth-item">Automation audit <span class="st">· case study</span></a>
-        <a href="/work/demo-infrastructure.html" class="uth-item">Hosting the four apps <span class="st">· case study</span></a>
-        <a href="https://github.com/IASC-00" class="uth-item" target="_blank" rel="noopener">More on GitHub <span class="st">· ↗</span></a>
-      </div>
-    </div>
-
-    <div class="section-cta reveal">
-      <a href="/intake.html" class="btn btn-primary btn-arrow" data-goatcounter-click="cta-work-start-project"><span>Start a project</span></a>
-      <a href="/work/" class="btn btn-ghost btn-arrow" data-goatcounter-click="cta-work-all-work"><span>See all work</span></a>
-      <span class="txt-link-wrap"><a href="#services" class="txt-link">See what I build</a></span>
+    <div class="sec-body fest-body">
+      <p class="fest-lede">I ran promotion for a food truck festival series from its first event in 2012 through 2015. It grew from two cities to three, and from 40 trucks to 60 per event.</p>
+      <p>The social channel reached 21,000 followers, with over a million in campaign audience across Facebook, Twitter and Instagram. I also negotiated sponsorships, managed more than 50 vendor relationships and ran event logistics in Baltimore, Washington DC and Philadelphia.</p>
+      <dl class="fest-figs">
+        <div><dt>Attendees</dt><dd class="num">up to 200,000</dd></div>
+        <div><dt>Trucks per event</dt><dd class="num">40 to 60</dd></div>
+        <div><dt>Social followers</dt><dd class="num">21,000</dd></div>
+        <div><dt>Vendor relationships</dt><dd class="num">50+</dd></div>
+      </dl>
     </div>
   </div>
 </section>
 
-<!-- ── Services ── -->
-<section class="section section--ink2" id="services">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">What I handle</span>
-      <h2 class="h2">Everything on the technical side. One person.</h2>
-      <p class="lead">I build and run the digital and operational side of your business, and I connect the pieces. Take one piece, or hand me all of it.</p>
+<!-- Everything else, as an index -->
+<section class="sec" aria-labelledby="index-title">
+  <div class="frame grid">
+    <div class="sec-head">
+      <h2 id="index-title">More of what I've made</h2>
+      <p>Operations tools, sites and live demos. Client work is shown without names.</p>
     </div>
-    <div class="svc-list reveal">
-
-      <div class="svc-row">
-        <div class="svc-lead-col">
-          <span class="svc-idx">01</span>
-          <div class="svc-main">
-            <h3>Websites</h3>
-            <p>Designed and coded from scratch, without a page builder or theme. Fast, mobile-first, and built to turn visitors into customers. A new site, or a rebuild of the one that looks like it was made in 2015. The code is yours.</p>
+    <div class="sec-body">
+      <ol class="windex">
+        <li>
+          <span class="wi-kind">Platform</span>
+          <div class="wi-main">
+            <h3>OPERARI</h3>
+            <p>The operations hub a three-person team works out of: projects, tasks, contacts, invoices, calendar feeds and document storage, with access set per project. I built it, run it and support the people using it.</p>
           </div>
-        </div>
-        <div class="svc-ship"><div class="k">Scope</div><div class="v">One-off build</div></div>
-      </div>
-
-      <div class="svc-row">
-        <div class="svc-lead-col">
-          <span class="svc-idx">02</span>
-          <div class="svc-main">
-            <div class="svc-tag-row"><span class="svc-tag">upkeep</span><span class="svc-flag">Ongoing</span></div>
-            <h3>Site care &amp; changes</h3>
-            <p>Hosting, updates, backups, uptime checks and the small fixes a live site always needs, without you filing a ticket and waiting a week. Your site stays fast and up to date, and you can forget about it.</p>
+          <span class="wi-links"><a href="/work/operari.html">Case study</a><a href="https://operarihq.com" target="_blank" rel="noopener">operarihq.com</a></span>
+        </li>
+        <li>
+          <span class="wi-kind">Reporting</span>
+          <div class="wi-main">
+            <h3>Weekly reporting pipeline</h3>
+            <p>A manual weekly reporting cycle turned into one that runs itself. A single work log now produces the invoice, the progress one-sheet and the daily update.</p>
           </div>
-        </div>
-        <div class="svc-ship"><div class="k">Scope</div><div class="v">Monthly</div></div>
-      </div>
-
-      <div class="svc-row">
-        <div class="svc-lead-col">
-          <span class="svc-idx">03</span>
-          <div class="svc-main">
-            <h3>Business software &amp; automation</h3>
-            <p>Custom tools built around how you actually work: a customer database, a booking system, an invoicing or reporting dashboard, or a full operations hub. I also set up the automation that moves data between them. I built one to run my own business (OPERARI); I can build yours.</p>
+          <span class="wi-links"></span>
+        </li>
+        <li>
+          <span class="wi-kind">Tool</span>
+          <div class="wi-main">
+            <h3>Automation audit</h3>
+            <p>A web tool that scores how a business runs across sets of questions and returns recommendations in priority order.</p>
           </div>
-        </div>
-        <div class="svc-ship"><div class="k">Scope</div><div class="v">Built to spec</div></div>
-      </div>
-
-      <div class="svc-row">
-        <div class="svc-lead-col">
-          <span class="svc-idx">04</span>
-          <div class="svc-main">
-            <h3>Analytics &amp; reporting</h3>
-            <p>I set up tracking properly and turn it into a plain-English report you'll actually read. It covers what's working and what to change next, so the numbers drive decisions instead of sitting in a dashboard nobody opens.</p>
+          <span class="wi-links"><a href="/work/automation-audit.html">Case study</a><a href="https://audit.iswain.dev" target="_blank" rel="noopener">Try it</a></span>
+        </li>
+        <li>
+          <span class="wi-kind">Studio</span>
+          <div class="wi-main">
+            <h3>Upwield</h3>
+            <p>My independent studio for websites and brand design.</p>
           </div>
-        </div>
-        <div class="svc-ship"><div class="k">Scope</div><div class="v">Setup + monthly</div></div>
-      </div>
-
-      <div class="svc-row">
-        <div class="svc-lead-col">
-          <span class="svc-idx">05</span>
-          <div class="svc-main">
-            <h3>Business cybersecurity</h3>
-            <p>The basics done right for a small operation: hardened sites and accounts, backups that actually restore, and monitoring that flags trouble early. Protection sized for a small business, without big-company tools you'll never use.</p>
+          <span class="wi-links"><a href="https://upwield.com" target="_blank" rel="noopener">upwield.com</a></span>
+        </li>
+        <li>
+          <span class="wi-kind">Client site</span>
+          <div class="wi-main">
+            <h3>Website for a local artist</h3>
+            <p>A one-page site, designed, built and maintained for the client.</p>
           </div>
-        </div>
-        <div class="svc-ship"><div class="k">Scope</div><div class="v">Audit + monitoring</div></div>
-      </div>
-
-    </div>
-    <div class="section-cta reveal">
-      <a href="/intake.html" class="btn btn-primary btn-arrow" data-goatcounter-click="cta-services-start-project"><span>Start a project</span></a>
-      <a href="https://calendly.com/iswain-dev" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" data-goatcounter-click="cta-services-book-call">Book a call</a>
+          <span class="wi-links"><a href="/work/client-artist-site.html">How it was built</a></span>
+        </li>
+        <li>
+          <span class="wi-kind">Client site</span>
+          <div class="wi-main">
+            <h3>Brand and website for a local service business</h3>
+            <p>A new brand and site with a quote request form, built and maintained for the client.</p>
+          </div>
+          <span class="wi-links"><a href="/work/client-service-business.html">How it was built</a></span>
+        </li>
+        <li>
+          <span class="wi-kind">Live demos</span>
+          <div class="wi-main">
+            <h3>Apps you can open</h3>
+            <p>A timed code-reading game, a contact manager and a tool that answers questions from a sample company's own documents. I built and host all three.</p>
+          </div>
+          <span class="wi-links"><a href="https://decipher.iswain.dev" target="_blank" rel="noopener">Game</a><a href="https://crm.iswain.dev" target="_blank" rel="noopener">Contacts</a><a href="https://rag.iswain.dev" target="_blank" rel="noopener">Documents</a></span>
+        </li>
+        <li>
+          <span class="wi-kind">Walkthroughs</span>
+          <div class="wi-main">
+            <h3>Small business demos</h3>
+            <p>Scripted walkthroughs of an appointment booking chat, a maintenance request form and a rental listing writer.</p>
+          </div>
+          <span class="wi-links"><a href="/demos/appointment-booking.html">Booking</a><a href="/demos/maintenance-intake.html">Requests</a><a href="/demos/rental-generator.html">Listings</a></span>
+        </li>
+      </ol>
+      <p class="more"><a href="/work/">All case studies</a></p>
     </div>
   </div>
 </section>
 
-<!-- ── Approach ── -->
-<section class="section" id="approach">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">How it works</span>
-      <h2 class="h2">Three steps. No mystery.</h2>
+<!-- Experience -->
+<section class="sec" id="experience" aria-labelledby="exp-title">
+  <div class="frame grid">
+    <div class="sec-head">
+      <h2 id="exp-title">Experience</h2>
+      <p>The short version. The full résumé has the detail.</p>
     </div>
-    <div class="steps reveal">
-      <div class="step">
-        <div class="step-n">01</div>
-        <h3>You describe the problem</h3>
-        <p>Plain language. What's eating the time, and what it should look like once it's fixed. No jargon needed on your end.</p>
-      </div>
-      <div class="step">
-        <div class="step-n">02</div>
-        <h3>I build it and show you</h3>
-        <p>Once it's live, you watch it run before the final invoice, so there's no scope creep and no surprise bill.</p>
-      </div>
-      <div class="step">
-        <div class="step-n">03</div>
-        <h3>You own it</h3>
-        <p>Full source code and documentation at handover. Keep me on for ongoing care if you want it. You're never locked in.</p>
-      </div>
-    </div>
-    <div class="compare reveal">
-      <div class="compare-col bad">
-        <div class="compare-label">The usual dev shop</div>
-        <ul>
-          <li>Long contracts with no exit and fees forever</li>
-          <li>They keep the code; you can't leave</li>
-          <li>Weeks of discovery before you see anything</li>
-        </ul>
-      </div>
-      <div class="compare-col good">
-        <div class="compare-label">Working with me</div>
-        <ul>
-          <li>Own the build outright or keep me on. Your call.</li>
-          <li>Source code delivered; yours to keep or move</li>
-          <li>Running live within days</li>
-        </ul>
-      </div>
-    </div>
-    <div class="section-cta reveal">
-      <a href="/intake.html" class="btn btn-primary btn-arrow" data-goatcounter-click="cta-approach-start-project"><span>Start a project</span></a>
-    </div>
-  </div>
-</section>
-
-<!-- ── About ── -->
-<section class="section section--ink2" id="about">
-  <div class="wrap">
-    <div class="about-grid">
-      <div class="about-body reveal">
-        <span class="eyebrow">About</span>
-        <h2 class="h2" style="margin:16px 0 28px;">14 years running operations.<br>Now I build the systems.</h2>
-        <p>I spent 14 years in operations across retail, multi-channel, and front-of-house work. I watched good teams lose hours a day to work a decent system handles in seconds. So I learned to build the systems.</p>
-        <p>You pick how we work: I build something and <b>hand you the code to own outright</b>, or I stay on as the person who runs your whole technical side. No lock-in either way.</p>
-        <p>I work with small businesses that need their whole technical side handled but aren't ready to hire someone in-house for it.</p>
-        <div class="about-btns">
-          <a href="https://github.com/IASC-00" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://linkedin.com/in/ian-swain-978326101" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        </div>
-      </div>
-      <div class="stack reveal">
-        <div class="stack-label">What I build with</div>
-        <div class="stack-items">
-          <span>Python</span><span>JavaScript / Node</span><span>Flask / FastAPI</span><span>Hand-coded front-ends</span><span>Local AI (Ollama, Whisper, ComfyUI)</span><span>PostgreSQL / SQLite</span><span>Tested &amp; security-audited</span><span>n8n automation</span><span>My own hardened server</span>
-        </div>
-        <p class="stack-note"><b>I run the AI locally.</b> Models, voice, and image generation all run on my own hardware. A build can skip the per-seat SaaS fees and keep your data in-house.</p>
+    <div class="sec-body">
+      <ol class="xp">
+        <li><span class="xp-yr num">2026 to now</span><span class="xp-role">Director of AI Systems &amp; Innovation</span><span class="xp-org">A Philadelphia partnership practice</span></li>
+        <li><span class="xp-yr num">2025 to now</span><span class="xp-role">Independent Developer &amp; Operations Consultant</span><span class="xp-org">ISDev, Philadelphia</span></li>
+        <li><span class="xp-yr num">2024 to 2025</span><span class="xp-role">Certified Sales Representative</span><span class="xp-org">GreenLabs, Baltimore</span></li>
+        <li><span class="xp-yr num">2024</span><span class="xp-role">Model &amp; Brand Representative</span><span class="xp-org">Greg Gorman / LA Eyeworks, Los Angeles</span></li>
+        <li><span class="xp-yr num">2022 to 2023</span><span class="xp-role">Team Manager, three retail locations</span><span class="xp-org">Charm City Hemp, Baltimore</span></li>
+        <li><span class="xp-yr num">2017 to 2020</span><span class="xp-role">General Manager</span><span class="xp-org">Harbor Vapor, Fells Point</span></li>
+        <li><span class="xp-yr num">2012 to 2015</span><span class="xp-role">Social Marketing Director &amp; Sales Manager</span><span class="xp-org">The Gathering / Baltimore Food Truck Festivals</span></li>
+      </ol>
+      <div class="xp-actions">
+        <a href="/resume.html" class="btn btn-solid">Read the résumé</a>
+        <a href="/resume.pdf" class="btn btn-line" download>Marketing résumé (PDF)</a>
+        <a href="/resume-operations.pdf" class="btn btn-line" download>Operations résumé (PDF)</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ── Contact ── -->
-<section class="section" id="contact">
-  <div class="wrap">
-    <div class="contact-grid">
-      <div class="reveal">
-        <span class="eyebrow">Start</span>
-        <h2 class="h2" style="margin:16px 0 0;">Tell me what's<br>eating your time.</h2>
-        <a href="mailto:contact@iswain.dev" class="contact-email" data-goatcounter-click="cta-email">contact@iswain.dev</a>
-        <p class="contact-meta">Describe the task and I'll tell you if it can be automated,<br>and what it'd take. Usually a same-day reply.<br><br>Available Mon–Sat · 9am–9pm ET</p>
-        <div class="hero-actions" style="margin-top:28px;">
-          <a href="/intake.html" class="btn btn-primary btn-arrow" data-goatcounter-click="cta-contact-start-project"><span>Start a project</span></a>
-          <a href="https://calendly.com/iswain-dev" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" data-goatcounter-click="cta-contact-book-call">Book a call</a>
-        </div>
-      </div>
-      <form class="form reveal" action="https://formspree.io/f/mzdaldva" method="POST">
-        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
-        <div class="form-field"><label for="n">Name</label><input id="n" type="text" name="name" placeholder="Your name" required autocomplete="name"></div>
-        <div class="form-field"><label for="e">Email</label><input id="e" type="email" name="email" placeholder="your@email.com" required autocomplete="email"></div>
-        <div class="form-field">
-          <label for="svc">What do you need?</label>
-          <select id="svc" name="service">
-            <option value="">Select one</option>
-            <option value="ai-automation">AI tools &amp; automation</option>
-            <option value="business-software">Business software &amp; dashboards</option>
-            <option value="website-brand">Website &amp; brand</option>
-            <option value="site-care">Site care (hosting, updates, backups)</option>
-            <option value="not-sure">Not sure yet, let's talk</option>
-          </select>
-        </div>
-        <div class="form-field">
-          <label for="timeline">Timeline</label>
-          <select id="timeline" name="timeline">
-            <option value="">How soon?</option>
-            <option value="asap">ASAP (within a week)</option>
-            <option value="2-4-weeks">2–4 weeks</option>
-            <option value="flexible">Flexible / no rush</option>
-          </select>
-        </div>
-        <div class="form-field"><label for="m">What's eating your time?</label><textarea id="m" name="message" placeholder="What does the task look like now, and what should it look like once it's fixed?" required></textarea></div>
-        <button type="submit" class="form-submit">Send message</button>
-      </form>
+<!-- Services, below the portfolio -->
+<section class="sec" id="services" aria-labelledby="svc-title">
+  <div class="frame grid">
+    <div class="sec-head">
+      <h2 id="svc-title">Services</h2>
+      <p>I also take on independent projects for small businesses. Every quote is custom.</p>
     </div>
+    <div class="sec-body">
+      <dl class="svc">
+        <div><dt>Social media and content</dt><dd>Content calendars, short-form video, scheduling across platforms, captions, and a plain report on what worked.</dd></div>
+        <div><dt>Websites and site care</dt><dd>New sites and rebuilds, then hosting, updates, site backups and security basics.</dd></div>
+        <div><dt>Email and newsletters</dt><dd>Newsletter setup, campaigns and the landing pages they point to.</dd></div>
+        <div><dt>Analytics and reporting</dt><dd>Tracking set up properly, and a short report that says what to do next.</dd></div>
+        <div><dt>Operations tools</dt><dd>Dashboards, records and automated reporting built around how your team already works.</dd></div>
+      </dl>
+      <div class="xp-actions">
+        <a href="/intake.html" class="btn btn-line" data-goatcounter-click="services-start-project">Start a project</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="sec contact" id="contact" aria-labelledby="contact-title">
+  <div class="frame grid">
+    <div class="sec-head">
+      <h2 id="contact-title">Get in touch</h2>
+      <p>For a role, a project or a question. I usually reply the same day.</p>
+      <ul class="contact-list">
+        <li><a href="mailto:iswaindev@proton.me" data-goatcounter-click="contact-email">iswaindev@proton.me</a></li>
+        <li><a href="tel:+12158681192">(215) 868-1192</a></li>
+        <li><a href="https://www.linkedin.com/in/ian-swain-978326101" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      </ul>
+    </div>
+    <form class="sec-body form" action="https://formspree.io/f/mzdaldva" method="POST">
+      <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="form-row">
+        <div class="form-field"><label for="n">Name</label><input id="n" type="text" name="name" required autocomplete="name"></div>
+        <div class="form-field"><label for="e">Email</label><input id="e" type="email" name="email" required autocomplete="email"></div>
+      </div>
+      <div class="form-field">
+        <label for="svc">About</label>
+        <select id="svc" name="service">
+          <option value="role">A full-time role</option>
+          <option value="project">A project</option>
+          <option value="other">Something else</option>
+        </select>
+      </div>
+      <div class="form-field"><label for="m">Message</label><textarea id="m" name="message" rows="5" required></textarea></div>
+      <div><button type="submit" class="btn btn-solid form-submit">Send message</button></div>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
   </div>
 </section>
 
 </main>
 
-<footer>
-  <span class="f-brand">Ian Swain · iswain.dev · Philadelphia, PA</span>
-  <div class="footer-links">
-    <a href="/privacy-policy.html">Privacy</a>
-    <a href="/terms.html">Terms</a>
-    <a href="https://github.com/IASC-00" target="_blank" rel="noopener noreferrer">GitHub</a>
-    <a href="https://linkedin.com/in/ian-swain-978326101" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-    <a href="https://www.facebook.com/profile.php?id=61595008333202" target="_blank" rel="noopener noreferrer">Facebook</a>
-    <a href="https://www.instagram.com/iswain.dev/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<footer class="foot">
+  <div class="frame">
+    <span>Ian Swain, Philadelphia</span>
+    <div class="footer-links">
+      <a href="/resume.html">Résumé</a>
+      <a href="/work/">Work</a>
+      <a href="/privacy-policy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+      <a href="https://github.com/IASC-00" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/ian-swain-978326101" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
   </div>
 </footer>
 
-<a href="/intake.html" class="sticky-cta" id="sticky-cta" data-goatcounter-click="cta-sticky-start-project">Start a project →</a>
-
 <script>
   // Mobile menu
-  const hamburger = document.getElementById('nav-hamburger');
-  const mobileMenu = document.getElementById('nav-mobile');
-  if (hamburger && mobileMenu) {
-    hamburger.addEventListener('click', function () {
-      const open = mobileMenu.classList.toggle('open');
-      hamburger.classList.toggle('open', open);
-      hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    mobileMenu.querySelectorAll('a').forEach(function (a) {
-      a.addEventListener('click', function () {
-        mobileMenu.classList.remove('open');
-        hamburger.classList.remove('open');
-        hamburger.setAttribute('aria-expanded', 'false');
-      });
-    });
-  }
-
-  // Sticky CTA — show after hero, hide over contact
-  const stickyCta = document.getElementById('sticky-cta');
-  const heroEl = document.querySelector('.hero');
-  const contactEl = document.getElementById('contact');
-  function updateSticky() {
-    if (!stickyCta || !heroEl || !contactEl) return;
-    const heroBtm = heroEl.getBoundingClientRect().bottom;
-    const contactTop = contactEl.getBoundingClientRect().top;
-    stickyCta.classList.toggle('visible', heroBtm < 0 && contactTop > window.innerHeight);
-  }
-  window.addEventListener('scroll', updateSticky, { passive: true });
-  updateSticky();
-
-  // Nav clock (ET)
-  function updateTime() {
-    const el = document.getElementById('nav-time');
-    if (!el) return;
-    el.textContent = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', timeZone: 'America/New_York' }) + ' ET';
-  }
-  updateTime();
-  setInterval(updateTime, 15000);
-
-  // Scroll reveal
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const reveals = document.querySelectorAll('.reveal');
-  if (reduce || !('IntersectionObserver' in window)) {
-    reveals.forEach(function (r) { r.classList.add('in'); });
-  } else {
-    const io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    reveals.forEach(function (r) { io.observe(r); });
-  }
-</script>
-
-<!-- Contact form: Formspree (notify) + EmailJS (auto-reply) -->
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js" integrity="sha384-SALc35EccAf6RzGw4iNsyj7kTPr33K7RoGzYu+7heZhT8s0GZouafRiCg1qy44AS" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script>
-  emailjs.init('0gqwG4ADip17Q2LRg');
-  document.querySelector('.form').addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (window.goatcounter && window.goatcounter.count) {
-      window.goatcounter.count({ path: 'event-contact-submit', title: 'Contact form submit', event: true });
+  (function () {
+    var b = document.getElementById('nav-hamburger'), m = document.getElementById('nav-mobile');
+    if (!b || !m) return;
+    function set(open) {
+      m.classList.toggle('open', open); b.classList.toggle('open', open);
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      b.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
     }
-    var form = this;
-    var name = form.querySelector('[name="name"]').value;
-    var email = form.querySelector('[name="email"]').value;
-    var service = form.querySelector('[name="service"]') ? form.querySelector('[name="service"]').value : '';
-    var timeline = form.querySelector('[name="timeline"]') ? form.querySelector('[name="timeline"]').value : '';
-    var message = form.querySelector('[name="message"]').value;
-    var btn = form.querySelector('.form-submit');
-    btn.disabled = true;
-    btn.textContent = 'Sending…';
-    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
-      .then(function (res) {
-        // Formspree answers 4xx (spam flag, quota, disabled form) without throwing.
-        // Only a 2xx is a delivered message; anything else must not read as "Sent!".
-        if (!res.ok) { throw new Error('formspree ' + res.status); }
-        // Auto-reply only once the message is known to have reached Ian.
-        emailjs.send('service_sq9pa4c', 'template_ri4lgfr', {
-          from_name: name, reply_to: email, service: service, timeline: timeline, message: message
-        }).catch(function () {});
-        btn.textContent = 'Sent!';
-        form.reset();
-        setTimeout(function () { btn.disabled = false; btn.textContent = 'Send message'; }, 3000);
-      })
-      .catch(function () {
-        btn.disabled = false;
-        btn.textContent = 'Send message';
-        alert('That did not send. Please email contact@iswain.dev directly.');
-      });
-  });
-</script>
+    b.addEventListener('click', function () { set(!m.classList.contains('open')); });
+    m.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+  })();
 
+  // Contact form: Formspree delivers to Ian; only a 2xx counts as sent.
+  (function () {
+    var form = document.querySelector('.form');
+    if (!form) return;
+    var status = form.querySelector('.form-status');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (window.goatcounter && window.goatcounter.count) {
+        window.goatcounter.count({ path: 'event-contact-submit', title: 'Contact form submit', event: true });
+      }
+      var btn = form.querySelector('.form-submit');
+      btn.disabled = true; btn.textContent = 'Sending';
+      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+        .then(function (res) {
+          if (!res.ok) throw new Error('formspree ' + res.status);
+          form.reset();
+          status.textContent = 'Sent. Thanks, I will reply by email.';
+          btn.disabled = false; btn.textContent = 'Send message';
+        })
+        .catch(function () {
+          btn.disabled = false; btn.textContent = 'Send message';
+          status.textContent = 'That did not send. Please email iswaindev@proton.me directly.';
+        });
+    });
+  })();
+</script><!-- look-ok: cookie-free page counts -->
 </body>
 </html>
