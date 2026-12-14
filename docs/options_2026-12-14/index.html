@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>iswain.dev options: logo, tagline, mission</title>
+<style>
+@font-face { font-family: 'Bricolage Grotesque'; src: url('../../fonts/bricolage.woff2') format('woff2'); font-weight: 200 800; font-stretch: 75% 100%; }
+@font-face { font-family: 'Newsreader'; src: url('../../fonts/newsreader.woff2') format('woff2'); font-weight: 400 600; }
+@font-face { font-family: 'Newsreader'; src: url('../../fonts/newsreader-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; }
+body { margin: 0; background: #F6F7F4; color: #16181D; font: 18px/1.5 'Newsreader', serif; }
+main { max-width: 1180px; margin: 0 auto; padding: 48px 24px 96px; }
+h1 { font: 700 44px/1.05 'Bricolage Grotesque', sans-serif; font-stretch: 85%; margin: 0 0 8px; }
+h2 { font: 700 28px/1.1 'Bricolage Grotesque', sans-serif; margin: 64px 0 8px; border-top: 1px solid #CDD2CB; padding-top: 24px; }
+p.note { color: #545A61; margin: 0 0 24px; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; border-top: 1px solid #CDD2CB; }
+.opt { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid #CDD2CB; }
+.opt:nth-child(odd) { border-right: 1px solid #CDD2CB; }
+.opt .light, .opt .dark { height: 170px; display: flex; align-items: center; justify-content: center; }
+.opt .dark { background: #16181D; }
+.opt .label { grid-column: 1 / -1; padding: 10px 14px 14px; font-size: 15px; color: #545A61; }
+.opt .label b { color: #16181D; font-family: 'Bricolage Grotesque', sans-serif; margin-right: 6px; }
+svg { width: 92%; height: 140px; }
+ol.lines { padding-left: 0; list-style: none; counter-reset: n; }
+ol.lines li { counter-increment: n; border-bottom: 1px solid #CDD2CB; padding: 18px 0 18px 56px; position: relative; }
+ol.lines li::before { content: counter(n, upper-alpha); position: absolute; left: 0; top: 16px; font: 700 26px 'Bricolage Grotesque', sans-serif; color: #2C6646; }
+.tag { font: 700 32px/1.15 'Bricolage Grotesque', sans-serif; font-stretch: 85%; }
+.why { font-size: 15px; color: #545A61; margin-top: 4px; }
+@media (max-width: 800px) { .grid { grid-template-columns: 1fr; } .opt:nth-child(odd) { border-right: 0; } }
+</style>
+</head>
+<body>
+<main>
+<h1>iswain.dev: pick a logo, a tagline and a mission statement</h1>
+<p class="note">Colors and fonts are the ones tonight's rebuild already uses: paper, ink, graphite and one green. Each logo is shown on light and on dark. Tell me a number and two letters, for example "4, B, A". Mix and match is fine, and so is "none of these".</p>
+
+<h2>Logos</h2>
+<div class="grid">
+
+<!-- 1 -->
+<div class="opt">
+ <div class="light"><svg viewBox="0 0 400 140"><rect x="20" y="25" width="90" height="90" fill="#16181D"/><text x="65" y="88" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="50" fill="#F6F7F4">IS</text><text x="130" y="84" font-family="Bricolage Grotesque" font-weight="700" font-size="40" fill="#16181D">Ian Swain</text></svg></div>
+ <div class="dark"><svg viewBox="0 0 400 140"><rect x="20" y="25" width="90" height="90" fill="#F6F7F4"/><text x="65" y="88" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="50" fill="#16181D">IS</text><text x="130" y="84" font-family="Bricolage Grotesque" font-weight="700" font-size="40" fill="#F6F7F4">Ian Swain</text></svg></div>
+ <div class="label"><b>1</b>Square monogram plus name. Plain and sturdy; the square works as the avatar everywhere.</div>
+</div>
+
+<!-- 2 -->
+<div class="opt">
+ <div class="light"><svg viewBox="0 0 400 140"><text x="200" y="92" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="64" font-stretch="75%" fill="#16181D">Ian Swain<tspan fill="#2C6646">.</tspan></text></svg></div>
+ <div class="dark"><svg viewBox="0 0 400 140"><text x="200" y="92" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="64" font-stretch="75%" fill="#F6F7F4">Ian Swain<tspan fill="#A3CF9B">.</tspan></text></svg></div>
+ <div class="label"><b>2</b>Condensed wordmark with a green full stop. Reads like a headline; no separate mark.</div>
+</div>
+
+<!-- 3 -->
+<div class="opt">
+ <div class="light"><svg viewBox="0 0 400 140"><text x="200" y="90" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="700" font-size="58" fill="#16181D">iswain<tspan fill="#2C6646">.dev</tspan></text></svg></div>
+ <div class="dark"><svg viewBox="0 0 400 140"><text x="200" y="90" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="700" font-size="58" fill="#F6F7F4">iswain<tspan fill="#A3CF9B">.dev</tspan></text></svg></div>
+ <div class="label"><b>3</b>The address as the logo. People type what they see.</div>
+</div>
+
+<!-- 4 -->
+<div class="opt">
+ <div class="light"><svg viewBox="0 0 400 140"><circle cx="70" cy="70" r="46" fill="#2C6646"/><text x="70" y="86" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="46" fill="#F6F7F4">is</text><text x="134" y="84" font-family="Bricolage Grotesque" font-weight="700" font-size="40" fill="#16181D">Ian Swain</text></svg></div>
+ <div class="dark"><svg viewBox="0 0 400 140"><circle cx="70" cy="70" r="46" fill="#A3CF9B"/><text x="70" y="86" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="46" fill="#16181D">is</text><text x="134" y="84" font-family="Bricolage Grotesque" font-weight="700" font-size="40" fill="#F6F7F4">Ian Swain</text></svg></div>
+ <div class="label"><b>4</b>Green round "is" mark. Friendlier; crops cleanly into round profile photos.</div>
+</div>
+
+<!-- 5 -->
+<div class="opt">
+ <div class="light"><svg viewBox="0 0 400 140"><path d="M44 112 C 44 80, 92 84, 92 58 C 92 38, 70 30, 58 42 L 50 40 C 62 20, 104 22, 104 58 C 104 92, 58 90, 58 112 Z" fill="#16181D"/><path d="M50 40 L 38 46 L 52 47 Z" fill="#2C6646"/><text x="128" y="84" font-family="Bricolage Grotesque" font-weight="700" font-size="40" fill="#16181D">Ian Swain</text></svg></div>
+ <div class="dark"><svg viewBox="0 0 400 140"><path d="M44 112 C 44 80, 92 84, 92 58 C 92 38, 70 30, 58 42 L 50 40 C 62 20, 104 22, 104 58 C 104 92, 58 90, 58 112 Z" fill="#F6F7F4"/><path d="M50 40 L 38 46 L 52 47 Z" fill="#A3CF9B"/><text x="128" y="84" font-family="Bricolage Grotesque" font-weight="700" font-size="40" fill="#F6F7F4">Ian Swain</text></svg></div>
+ <div class="label"><b>5</b>A flat swan neck shaped like an S, green beak. Keeps the swan from the old favicon, simplified so it works small and on light pages.</div>
+</div>
+
+<!-- 6 -->
+<div class="opt">
+ <div class="light"><svg viewBox="0 0 400 140"><text x="200" y="66" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="50" font-stretch="75%" letter-spacing="2" fill="#16181D">IAN</text><text x="200" y="116" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="50" font-stretch="75%" letter-spacing="2" fill="#2C6646">SWAIN</text></svg></div>
+ <div class="dark"><svg viewBox="0 0 400 140"><text x="200" y="66" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="50" font-stretch="75%" letter-spacing="2" fill="#F6F7F4">IAN</text><text x="200" y="116" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="50" font-stretch="75%" letter-spacing="2" fill="#A3CF9B">SWAIN</text></svg></div>
+ <div class="label"><b>6</b>Stacked capitals, two colors. Poster-like; strongest on banners.</div>
+</div>
+
+<!-- 7 -->
+<div class="opt">
+ <div class="light"><svg viewBox="0 0 400 140"><text x="200" y="90" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="700" font-size="60" fill="#16181D"><tspan fill="#2C6646">[</tspan>is<tspan fill="#2C6646">]</tspan> Ian Swain</text></svg></div>
+ <div class="dark"><svg viewBox="0 0 400 140"><text x="200" y="90" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="700" font-size="60" fill="#F6F7F4"><tspan fill="#A3CF9B">[</tspan>is<tspan fill="#A3CF9B">]</tspan> Ian Swain</text></svg></div>
+ <div class="label"><b>7</b>Bracketed "is". A nod to the building side; the [is] alone is the avatar.</div>
+</div>
+
+<!-- 8 -->
+<div class="opt">
+ <div class="light"><svg viewBox="0 0 400 140"><g fill="#16181D"><rect x="24" y="28" width="24" height="24"/><rect x="54" y="28" width="24" height="24"/><rect x="84" y="28" width="24" height="24"/><rect x="24" y="58" width="24" height="24"/><rect x="54" y="58" width="24" height="24" fill="#2C6646"/><rect x="84" y="58" width="24" height="24"/><rect x="24" y="88" width="24" height="24"/><rect x="54" y="88" width="24" height="24"/><rect x="84" y="88" width="24" height="24"/></g><text x="130" y="84" font-family="Bricolage Grotesque" font-weight="700" font-size="40" fill="#16181D">Ian Swain</text></svg></div>
+ <div class="dark"><svg viewBox="0 0 400 140"><g fill="#F6F7F4"><rect x="24" y="28" width="24" height="24"/><rect x="54" y="28" width="24" height="24"/><rect x="84" y="28" width="24" height="24"/><rect x="24" y="58" width="24" height="24"/><rect x="54" y="58" width="24" height="24" fill="#A3CF9B"/><rect x="84" y="58" width="24" height="24"/><rect x="24" y="88" width="24" height="24"/><rect x="54" y="88" width="24" height="24"/><rect x="84" y="88" width="24" height="24"/></g><text x="130" y="84" font-family="Bricolage Grotesque" font-weight="700" font-size="40" fill="#F6F7F4">Ian Swain</text></svg></div>
+ <div class="label"><b>8</b>A content-calendar grid with today in green. Says "plans the schedule" without words.</div>
+</div>
+
+<!-- 9 -->
+<div class="opt">
+ <div class="light"><svg viewBox="0 0 400 140"><g fill="#16181D"><rect x="26" y="88" width="16" height="24"/><rect x="48" y="72" width="16" height="40"/><rect x="70" y="54" width="16" height="58"/></g><rect x="92" y="30" width="16" height="82" fill="#2C6646"/><text x="130" y="84" font-family="Bricolage Grotesque" font-weight="700" font-size="40" fill="#16181D">Ian Swain</text></svg></div>
+ <div class="dark"><svg viewBox="0 0 400 140"><g fill="#F6F7F4"><rect x="26" y="88" width="16" height="24"/><rect x="48" y="72" width="16" height="40"/><rect x="70" y="54" width="16" height="58"/></g><rect x="92" y="30" width="16" height="82" fill="#A3CF9B"/><text x="130" y="84" font-family="Bricolage Grotesque" font-weight="700" font-size="40" fill="#F6F7F4">Ian Swain</text></svg></div>
+ <div class="label"><b>9</b>Rising bars, last one green. About reading the numbers. Common in marketing logos, so less distinctive.</div>
+</div>
+
+<!-- 10 -->
+<div class="opt">
+ <div class="light"><svg viewBox="0 0 400 140"><text x="200" y="88" text-anchor="middle" font-family="Newsreader" font-style="italic" font-size="62" fill="#16181D">Ian Swain</text><rect x="120" y="104" width="160" height="4" fill="#2C6646"/></svg></div>
+ <div class="dark"><svg viewBox="0 0 400 140"><text x="200" y="88" text-anchor="middle" font-family="Newsreader" font-style="italic" font-size="62" fill="#F6F7F4">Ian Swain</text><rect x="120" y="104" width="160" height="4" fill="#A3CF9B"/></svg></div>
+ <div class="label"><b>10</b>Italic serif name with a green rule. Editorial, like a byline.</div>
+</div>
+
+</div>
+
+<h2>Taglines</h2>
+<p class="note">Short line that sits under the name on the site and banners.</p>
+<ol class="lines">
+ <li><div class="tag">I build the channel, then keep it fed.</div><div class="why">From your résumé profile. Says you launch and you sustain.</div></li>
+ <li><div class="tag">Plan it. Make it. Post it. Read the numbers.</div><div class="why">The whole job in four steps.</div></li>
+ <li><div class="tag">Marketing and operations, run every day.</div><div class="why">Matches the two roles you're applying for.</div></li>
+ <li><div class="tag">Content on schedule, with the numbers behind it.</div><div class="why">Leads with reliability, then results.</div></li>
+ <li><div class="tag">Real work, posted daily.</div><div class="why">Shortest; points straight at Known Orbits as the proof.</div></li>
+</ol>
+
+<h2>Mission statements</h2>
+<p class="note">Two or three sentences for the About line, LinkedIn and the banner's long form.</p>
+<ol class="lines">
+ <li>I help teams show up every day. I plan the content, build the site and the schedule, and read the numbers so the next post does better than the last.</li>
+ <li>Fourteen years of deadlines and budgets taught me that marketing is an operations job. I set up the channels, keep them running on time, and report what worked.</li>
+ <li>I make things people want to watch, then build the system that posts them on time. Real images, real numbers, every day, on every platform.</li>
+</ol>
+
+<h2>After you pick</h2>
+<p class="note">I'll make the final logo files (light, dark, square avatar, favicon), banners for LinkedIn, X, Facebook and the share image, and put the tagline and mission into the site. Then you preview everything before anything goes live.</p>
+</main>
+</body>
+</html>
