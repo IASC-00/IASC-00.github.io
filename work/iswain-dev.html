@@ -8,25 +8,25 @@
 
 <link rel="canonical" href="https://www.iswain.dev/work/iswain-dev.html">
 
-<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/images/swan-logo.png">
-<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="icon" href="/brand/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon-180.png">
 
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://www.iswain.dev/work/iswain-dev.html">
 <meta property="og:title" content="iswain.dev | Ian Swain">
 <meta property="og:description" content="My own site: résumé, portfolio and services, written by hand with no framework.">
-<meta property="og:image" content="https://www.iswain.dev/images/og-image.png?v=20261214">
+<meta property="og:image" content="https://www.iswain.dev/brand/og-image-1200x630.png?v=20261214b">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="iswain.dev | Ian Swain">
 <meta name="twitter:description" content="My own site: résumé, portfolio and services, written by hand with no framework.">
-<meta name="twitter:image" content="https://www.iswain.dev/images/og-image.png?v=20261214">
+<meta name="twitter:image" content="https://www.iswain.dev/brand/og-image-1200x630.png?v=20261214b">
 
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
 <link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css?v=20261214">
-<link rel="stylesheet" href="/work.css?v=20261214">
+<link rel="stylesheet" href="/site.css?v=20261214b">
+<link rel="stylesheet" href="/work.css?v=20261214b">
 <script data-goatcounter="https://stats.iswain.dev/count" async src="//stats.iswain.dev/count.js"></script><!-- look-ok: cookie-free page counts -->
 </head>
 <body>
@@ -34,18 +34,31 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="frame nav-inner">
-    <a href="/" class="nav-logo" aria-label="Ian Swain, home"><span>Ian Swain</span></a>
+    <a href="/" class="nav-logo" aria-label="ISDev, home"><img src="/brand/seal-small.svg" width="38" height="38" alt=""><span>ISDev</span></a>
     <nav aria-label="Main">
       <ul class="nav-links">
-        <li><a href="/work/">Work</a></li>
-        <li><a href="/#experience">Experience</a></li>
         <li><a href="/#services">Services</a></li>
-        <li><a href="/#contact">Contact</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#work">Work</a></li>
+        <li><a href="/career/">Career</a></li>
       </ul>
     </nav>
-    <div class="nav-right"><a href="/resume.html" class="nav-cta">Résumé</a></div>
+    <div class="nav-right">
+      <a href="/#contact" class="nav-cta" data-goatcounter-click="nav-start-project">Start a project</a>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-mobile">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
 </header>
+<div class="nav-mobile" id="nav-mobile">
+  <a href="/#services">Services</a>
+  <a href="/#how">How it works</a>
+  <a href="/#work">Work</a>
+  <a href="/career/">Career</a>
+  <a href="/resume.html">Résumé</a>
+  <a href="/#contact">Start a project</a>
+</div>
 
 <header class="work-hero">
   <div class="frame">
@@ -54,7 +67,7 @@
     <p class="work-oneline">My own site: résumé, portfolio and services, written by hand with no framework.</p>
     <dl class="work-meta">
       <div class="work-meta-item"><dt>Status</dt><dd>Live</dd></div>
-      <div class="work-meta-item"><dt>Timeline</dt><dd>February 2026 – present · 217 commits</dd></div>
+      <div class="work-meta-item"><dt>Timeline</dt><dd>February 2026 to now</dd></div>
       <div class="work-meta-item"><dt>Role</dt><dd>Design, build, deploy</dd></div>
       <div class="work-meta-item"><dt>Live at</dt><dd><a class="txt-link" href="https://www.iswain.dev" target="_blank" rel="noopener noreferrer">https://www.iswain.dev</a></dd></div>
       <div class="work-meta-item"><dt>Source</dt><dd><a class="txt-link" href="https://github.com/IASC-00/IASC-00.github.io" target="_blank" rel="noopener noreferrer">Read the source</a></dd></div>
@@ -64,12 +77,12 @@
 
 <main class="work-body" id="main">
   <div class="frame">
-    <h2 class="section-title">The problem</h2><p>Most small-business sites are slow because of what was used to build them, not because of what they contain. A brochure site with six sections does not need a framework, a bundler, or a hundred requests — but that is what most of them ship, and the owner pays for it in load time and in the cost of every future change.</p>
+    <h2 class="section-title">The problem</h2><p>Most small-business sites are slow because of what was used to build them, not because of what they contain. A brochure site with six sections does not need a framework, a bundler, or a hundred requests, but that is what most of them ship, and the owner pays for it in load time and in the cost of every future change.</p>
 <p>I wanted my own site to be the argument against that, since a prospective client can check it themselves.</p><h2 class="section-title">What I built</h2><p>My résumé, portfolio and services in one place. It shows the work, links the résumé and takes project inquiries through a structured intake form.</p>
-<p>It is hand-written — no framework, no build step, no dependency to update. That is not nostalgia; it is a maintenance decision. A site with no build step still deploys in five years, and changing a headline is editing a line rather than reinstalling a toolchain.</p><h2 class="section-title">Result</h2><p>Live at www.iswain.dev. Every live link a case study claims is checked on each build, and the build fails if one stops loading.</p>
-    <div class="work-tech"><h2 class="section-title">Stack &amp; implementation</h2><div class="work-tags"><span class="work-tag">HTML</span><span class="work-tag">CSS</span><span class="work-tag">JavaScript</span><span class="work-tag">JSON-LD</span></div><p>Hand-written HTML, CSS, and vanilla JavaScript served as static files from my own server, published automatically from the GitHub repository. Structured data through JSON-LD. Forms post to a hosted endpoint, so there is no backend to run or secure.</p>
-<p>Accessibility takes real work: considered alt text on every image, interactive controls that expose their state, keyboard-operable navigation, and contrast ratios chosen against the standard rather than checked afterward. A browser-driven test suite covers the homepage — alt text present, no duplicate ARIA labels, the mobile menu's expanded state correct — so an edit that breaks one of those fails a test rather than quietly shipping. That suite does not yet cover these case-study pages; they are checked by hand for now.</p>
-<p>The case studies on this site are generated rather than hand-written: one Markdown file per project, a Python script that renders them to these pages and to a PDF, and a build that fails if any URL a page claims is live stops returning 200 on its own host. That last part matters more than it sounds — a redirect to a parked domain would otherwise pass as "live" while the page kept saying so.</p>
+<p>It is hand-written, with no framework, no build step, and no dependency to update. That is not nostalgia; it is a maintenance decision. A site with no build step still deploys in five years, and changing a headline is editing a line rather than reinstalling a toolchain.</p><h2 class="section-title">Result</h2><p>Live at www.iswain.dev. Every live link a case study claims is checked on each build, and the build fails if one stops loading.</p>
+    <div class="work-tech"><h2 class="section-title">Stack &amp; implementation</h2><p>Hand-written HTML, CSS, and plain browser code served as static files from my own server, published automatically from the source repository. Structured data for search engines. Forms post to a hosted endpoint, so there is no backend to run or secure.</p>
+<p>Accessibility takes real work: considered alt text on every image, interactive controls that expose their state, keyboard-operable navigation, and contrast ratios chosen against the standard rather than checked afterward. A browser-driven test suite covers the homepage (alt text present, no duplicate ARIA labels, the mobile menu's expanded state correct), so an edit that breaks one of those fails a test rather than quietly shipping. That suite does not yet cover these case-study pages; they are checked by hand for now.</p>
+<p>The case studies on this site are generated rather than hand-written: one Markdown file per project, a script that renders them to these pages and to a PDF, and a build that fails if any URL a page claims is live stops returning 200 on its own host. That last part matters more than it sounds. A redirect to a parked domain would otherwise pass as "live" while the page kept saying so.</p>
 <p>The site is served from my own server, which sends the standard security headers (HSTS, frame and content-type protection, a referrer policy). The one header not set yet is a Content-Security-Policy.</p></div>
     <a class="txt-link work-back" href="/work/">All case studies</a>
   </div>
@@ -77,17 +90,24 @@
 
 <footer class="foot">
   <div class="frame">
-    <span>Ian Swain, Philadelphia</span>
-    <div class="footer-links">
+    <a href="/" class="foot-logo" aria-label="ISDev, home"><img src="/brand/lockup-light.svg" width="230" height="67" alt="ISDev. Websites, social and promotion."></a>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/#services">Services</a>
+      <a href="/work/">Case studies</a>
+      <a href="/career/">Career</a>
       <a href="/resume.html">Résumé</a>
-      <a href="/work/">Work</a>
+      <a href="/notes/">Notes</a>
       <a href="/privacy-policy.html">Privacy</a>
       <a href="/terms.html">Terms</a>
-      <a href="https://github.com/IASC-00" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="https://www.linkedin.com/in/ian-swain-978326101" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-    </div>
+      <a href="https://www.instagram.com/iswain.dev/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://www.facebook.com/profile.php?id=61595008333202" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a href="https://github.com/IASC-00" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+    <p class="foot-line">ISDev is Ian Swain, Philadelphia. <a href="mailto:contact@iswain.dev">contact@iswain.dev</a></p>
   </div>
 </footer>
+<script src="/site.js?v=20261214b" defer></script><!-- look-ok: mobile menu; the page works without it -->
 
 </body>
 </html>

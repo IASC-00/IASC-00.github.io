@@ -8,25 +8,25 @@
 
 <link rel="canonical" href="https://www.iswain.dev/work/rag-assistant.html">
 
-<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/images/swan-logo.png">
-<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="icon" href="/brand/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon-180.png">
 
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://www.iswain.dev/work/rag-assistant.html">
 <meta property="og:title" content="Document assistant | Ian Swain">
 <meta property="og:description" content="Ask questions across a set of documents and get answers grounded in what they actually say.">
-<meta property="og:image" content="https://www.iswain.dev/images/og-image.png?v=20261214">
+<meta property="og:image" content="https://www.iswain.dev/brand/og-image-1200x630.png?v=20261214b">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Document assistant | Ian Swain">
 <meta name="twitter:description" content="Ask questions across a set of documents and get answers grounded in what they actually say.">
-<meta name="twitter:image" content="https://www.iswain.dev/images/og-image.png?v=20261214">
+<meta name="twitter:image" content="https://www.iswain.dev/brand/og-image-1200x630.png?v=20261214b">
 
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
 <link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css?v=20261214">
-<link rel="stylesheet" href="/work.css?v=20261214">
+<link rel="stylesheet" href="/site.css?v=20261214b">
+<link rel="stylesheet" href="/work.css?v=20261214b">
 <script data-goatcounter="https://stats.iswain.dev/count" async src="//stats.iswain.dev/count.js"></script><!-- look-ok: cookie-free page counts -->
 </head>
 <body>
@@ -34,18 +34,31 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="frame nav-inner">
-    <a href="/" class="nav-logo" aria-label="Ian Swain, home"><span>Ian Swain</span></a>
+    <a href="/" class="nav-logo" aria-label="ISDev, home"><img src="/brand/seal-small.svg" width="38" height="38" alt=""><span>ISDev</span></a>
     <nav aria-label="Main">
       <ul class="nav-links">
-        <li><a href="/work/">Work</a></li>
-        <li><a href="/#experience">Experience</a></li>
         <li><a href="/#services">Services</a></li>
-        <li><a href="/#contact">Contact</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#work">Work</a></li>
+        <li><a href="/career/">Career</a></li>
       </ul>
     </nav>
-    <div class="nav-right"><a href="/resume.html" class="nav-cta">Résumé</a></div>
+    <div class="nav-right">
+      <a href="/#contact" class="nav-cta" data-goatcounter-click="nav-start-project">Start a project</a>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-mobile">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
 </header>
+<div class="nav-mobile" id="nav-mobile">
+  <a href="/#services">Services</a>
+  <a href="/#how">How it works</a>
+  <a href="/#work">Work</a>
+  <a href="/career/">Career</a>
+  <a href="/resume.html">Résumé</a>
+  <a href="/#contact">Start a project</a>
+</div>
 
 <header class="work-hero">
   <div class="frame">
@@ -64,26 +77,33 @@
 
 <main class="work-body" id="main">
   <div class="frame">
-    <h2 class="section-title">The problem</h2><p>A business accumulates documents — policies, contracts, manuals, past proposals — and answering a question about them means knowing which file to open. General-purpose chat tools will answer confidently from their own training instead of from your documents, which is worse than no answer, because it sounds right.</p><h2 class="section-title">What I built</h2><p>An assistant that answers only from a supplied set of documents. Documents are processed once into a searchable index. When a question comes in, the system retrieves the passages that actually relate to it and answers from those, so the response is tied to the source material rather than to whatever the model already believed.</p><h2 class="section-title">Result</h2><p>Live with a sample document set, so the behavior can be checked directly: ask something the documents cover and the answer tracks them.</p>
-    <div class="work-tech"><h2 class="section-title">Stack &amp; implementation</h2><div class="work-tags"><span class="work-tag">Flask</span><span class="work-tag">Python</span><span class="work-tag">ChromaDB</span><span class="work-tag">Vector search</span></div><p>Python and Flask. Ingestion (<code>ingest.py</code>) chunks documents and stores embeddings in a ChromaDB vector store; the query path (<code>query.py</code>) embeds the question, retrieves the nearest passages, and passes only those to the language model as context.</p>
-<p>The deliberate constraint is cost: it runs against a free hosted model through a provider-agnostic client, which keeps the running cost at zero. That is also its known fragility — free model endpoints get deprecated with little notice, and this one has already needed swapping once. The client is configured through environment variables specifically so changing models is a config edit and a restart, not a code change. For a client build I would put this on a paid endpoint and treat model choice as a stability decision rather than a cost one.</p></div>
+    <h2 class="section-title">The problem</h2><p>A business accumulates documents (policies, contracts, manuals, past proposals), and answering a question about them means knowing which file to open. General-purpose chat tools will answer confidently from their own training instead of from your documents, which is worse than no answer, because it sounds right.</p><h2 class="section-title">What I built</h2><p>An assistant that answers only from a supplied set of documents. Documents are processed once into a searchable index. When a question comes in, the system retrieves the passages that actually relate to it and answers from those, so the response is tied to the source material rather than to whatever the model already believed.</p><h2 class="section-title">Result</h2><p>Live with a sample document set, so the behavior can be checked directly: ask something the documents cover and the answer tracks them.</p>
+    <div class="work-tech"><h2 class="section-title">Stack &amp; implementation</h2><p>A Python web framework. Ingestion (<code>ingest.py</code>) chunks documents and stores embeddings in a vector search index; the query path (<code>query.py</code>) embeds the question, retrieves the nearest passages, and passes only those to the language model as context.</p>
+<p>The deliberate constraint is cost: it runs against a free hosted model through a provider-agnostic client, which keeps the running cost at zero. That is also its known fragility. Free model endpoints get deprecated with little notice, and this one has already needed swapping once. The client is configured through environment variables specifically so changing models is a config edit and a restart, not a code change. For a client build I would put this on a paid endpoint and treat model choice as a stability decision rather than a cost one.</p></div>
     <a class="txt-link work-back" href="/work/">All case studies</a>
   </div>
 </main>
 
 <footer class="foot">
   <div class="frame">
-    <span>Ian Swain, Philadelphia</span>
-    <div class="footer-links">
+    <a href="/" class="foot-logo" aria-label="ISDev, home"><img src="/brand/lockup-light.svg" width="230" height="67" alt="ISDev. Websites, social and promotion."></a>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/#services">Services</a>
+      <a href="/work/">Case studies</a>
+      <a href="/career/">Career</a>
       <a href="/resume.html">Résumé</a>
-      <a href="/work/">Work</a>
+      <a href="/notes/">Notes</a>
       <a href="/privacy-policy.html">Privacy</a>
       <a href="/terms.html">Terms</a>
-      <a href="https://github.com/IASC-00" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="https://www.linkedin.com/in/ian-swain-978326101" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-    </div>
+      <a href="https://www.instagram.com/iswain.dev/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://www.facebook.com/profile.php?id=61595008333202" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a href="https://github.com/IASC-00" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+    <p class="foot-line">ISDev is Ian Swain, Philadelphia. <a href="mailto:contact@iswain.dev">contact@iswain.dev</a></p>
   </div>
 </footer>
+<script src="/site.js?v=20261214b" defer></script><!-- look-ok: mobile menu; the page works without it -->
 
 </body>
 </html>

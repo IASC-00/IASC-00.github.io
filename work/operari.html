@@ -8,25 +8,25 @@
 
 <link rel="canonical" href="https://www.iswain.dev/work/operari.html">
 
-<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/images/swan-logo.png">
-<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="icon" href="/brand/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon-180.png">
 
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://www.iswain.dev/work/operari.html">
 <meta property="og:title" content="OPERARI | Ian Swain">
 <meta property="og:description" content="The operations hub a three-person team works out of: projects, tasks, contacts, invoices, calendar feeds and document storage.">
-<meta property="og:image" content="https://www.iswain.dev/images/og-image.png?v=20261214">
+<meta property="og:image" content="https://www.iswain.dev/brand/og-image-1200x630.png?v=20261214b">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="OPERARI | Ian Swain">
 <meta name="twitter:description" content="The operations hub a three-person team works out of: projects, tasks, contacts, invoices, calendar feeds and document storage.">
-<meta name="twitter:image" content="https://www.iswain.dev/images/og-image.png?v=20261214">
+<meta name="twitter:image" content="https://www.iswain.dev/brand/og-image-1200x630.png?v=20261214b">
 
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
 <link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css?v=20261214">
-<link rel="stylesheet" href="/work.css?v=20261214">
+<link rel="stylesheet" href="/site.css?v=20261214b">
+<link rel="stylesheet" href="/work.css?v=20261214b">
 <script data-goatcounter="https://stats.iswain.dev/count" async src="//stats.iswain.dev/count.js"></script><!-- look-ok: cookie-free page counts -->
 </head>
 <body>
@@ -34,18 +34,31 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="frame nav-inner">
-    <a href="/" class="nav-logo" aria-label="Ian Swain, home"><span>Ian Swain</span></a>
+    <a href="/" class="nav-logo" aria-label="ISDev, home"><img src="/brand/seal-small.svg" width="38" height="38" alt=""><span>ISDev</span></a>
     <nav aria-label="Main">
       <ul class="nav-links">
-        <li><a href="/work/">Work</a></li>
-        <li><a href="/#experience">Experience</a></li>
         <li><a href="/#services">Services</a></li>
-        <li><a href="/#contact">Contact</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#work">Work</a></li>
+        <li><a href="/career/">Career</a></li>
       </ul>
     </nav>
-    <div class="nav-right"><a href="/resume.html" class="nav-cta">Résumé</a></div>
+    <div class="nav-right">
+      <a href="/#contact" class="nav-cta" data-goatcounter-click="nav-start-project">Start a project</a>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-mobile">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
 </header>
+<div class="nav-mobile" id="nav-mobile">
+  <a href="/#services">Services</a>
+  <a href="/#how">How it works</a>
+  <a href="/#work">Work</a>
+  <a href="/career/">Career</a>
+  <a href="/resume.html">Résumé</a>
+  <a href="/#contact">Start a project</a>
+</div>
 
 <header class="work-hero">
   <div class="frame">
@@ -54,7 +67,7 @@
     <p class="work-oneline">The operations hub a three-person team works out of: projects, tasks, contacts, invoices, calendar feeds and document storage.</p>
     <dl class="work-meta">
       <div class="work-meta-item"><dt>Status</dt><dd>Live · private</dd></div>
-      <div class="work-meta-item"><dt>Timeline</dt><dd>May 2026 – present · 214 commits</dd></div>
+      <div class="work-meta-item"><dt>Timeline</dt><dd>May 2026 to now</dd></div>
       <div class="work-meta-item"><dt>Role</dt><dd>Architecture, build, deploy, ongoing</dd></div>
       <div class="work-meta-item"><dt>Live at</dt><dd><a class="txt-link" href="https://operarihq.com" target="_blank" rel="noopener noreferrer">https://operarihq.com</a></dd></div>
       <div class="work-meta-item"><dt>Source</dt><dd><span class="work-private">Private, walkthrough on request</span></dd></div>
@@ -64,16 +77,16 @@
 
 <main class="work-body" id="main">
   <div class="frame">
-    <h2 class="section-title">The problem</h2><p>A small team was running its work across email, chat threads, and shared drive folders. Nothing was wrong with any one of those tools; the problem was that the work lived in the gaps between them. Decisions were made in a thread nobody could find later, files were attached to messages instead of to projects, and the only person who knew the current state of anything was whoever had most recently touched it.</p><h2 class="section-title">What I built</h2><p>I built the team a single place for the work: projects, tasks with owners and due dates, contacts, invoices, file attachments, comments, an activity log, and a calendar — all attached to the project they belong to rather than scattered.</p>
-<p>Two parts go beyond a tracker. There is an assistant grounded in the team's own workspace, so asking what is outstanding on a project returns an answer from the actual data and can act on it — create tasks, add notes, mark work done. And there is a bulk capture flow: paste a wall of unstructured notes from a meeting, and it comes back sorted into proposed tasks, contacts, and a note for review before anything is saved.</p>
+    <h2 class="section-title">The problem</h2><p>A small team was running its work across email, chat threads, and shared drive folders. Nothing was wrong with any one of those tools; the problem was that the work lived in the gaps between them. Decisions were made in a thread nobody could find later, files were attached to messages instead of to projects, and the only person who knew the current state of anything was whoever had most recently touched it.</p><h2 class="section-title">What I built</h2><p>I built the team a single place for the work: projects, tasks with owners and due dates, contacts, invoices, file attachments, comments, an activity log, and a calendar, all attached to the project they belong to rather than scattered.</p>
+<p>Two parts go beyond a tracker. There is an assistant grounded in the team's own workspace, so asking what is outstanding on a project returns an answer from the actual data and can act on it: create tasks, add notes, mark work done. And there is a bulk capture flow: paste a wall of unstructured notes from a meeting, and it comes back sorted into proposed tasks, contacts, and a note for review before anything is saved.</p>
 <p>Because it holds real business information, I treated access as the first requirement rather than a later hardening pass. Every route requires an authenticated user on an explicit allowlist. The database denies access by default at the row level, and files are private and served through expiring signed links rather than public URLs.</p>
-<p>I did not get the sharing model right the first time. Marking a project "shared" did not actually make it visible to the other two people, because visibility was computed from ownership and membership and quietly ignored the shared flag. Nobody found that in a test — it surfaced because two of them could not see work they had been told was theirs to see. I rewrote the rule so shared genuinely means visible to the whole team, and shipped it. Building something three named people use every day means being wrong in front of them and fixing it quickly, which is a different discipline from building something nobody has opened yet.</p><h2 class="section-title">Result</h2><p>Live and in daily use by its three users. It is the team's actual system of record, not a pilot.</p>
-<p>It is private and has no public sign-up, which is why there is no demo link here — the login is real and the data behind it is real. I can walk through it live on a call.</p>
-    <div class="work-tech"><h2 class="section-title">Stack &amp; implementation</h2><div class="work-tags"><span class="work-tag">FastAPI</span><span class="work-tag">Python</span><span class="work-tag">React</span><span class="work-tag">PostgreSQL</span><span class="work-tag">Cloudflare R2</span><span class="work-tag">Docker</span></div><p>Python and FastAPI on the backend, React and Vite on the front end, PostgreSQL for data, Cloudflare R2 for files, Docker for deploys.</p>
-<p><strong>The storage migration.</strong> File storage sat on a hosted free tier with a 1GB cap and had already blown through it. Rather than a cutover, I made the storage layer dual-read: a persisted path beginning <code>r2:</code> routes to the new object store and returns a presigned URL, anything else falls back to the old store untouched. That shipped and sat inert in production before a single file moved — with no <code>R2_BUCKET</code> configured it behaves exactly as before, so the risky code was exercised by real traffic while doing nothing.</p>
-<p>Then the migration ran with a <code>--limit 1</code> canary first: move one file, open it on the live site, confirm, continue. <strong>233 files, zero failures</strong>, then the old bucket was reclaimed — 391MB down to 0.2MB. No downtime, no big-bang, and the rollback path stayed open the whole way because the old branch of the reader was never deleted.</p>
-<p><strong>Access control lives in one module, not in the routes.</strong> <code>backend/access.py</code> exposes <code>can_view</code>, <code>list_visible_projects</code> and <code>assert_project_access</code>, and the assistant and bulk-capture flows delegate to it rather than reimplementing the check. That consolidation is what made the sharing bug above a one-line class of fix instead of a hunt through every endpoint. An automated review of an earlier version caught an IDOR where the assistant could read a private project it had not been granted; that fix landed in the same shared check, and every caller inherited it.</p>
-<p><strong>Defense in depth on the data.</strong> Row-level security denies by default on all 17 tables — every permissive policy was dropped, so the database itself refuses anonymous reads even if application code has a bug. The backend holds the only key that bypasses it; the frontend key can no longer touch tables or files at all. The storage bucket is private and served through signed URLs with an expiry.</p>
+<p>I did not get the sharing model right the first time. Marking a project "shared" did not actually make it visible to the other two people, because visibility was computed from ownership and membership and quietly ignored the shared flag. Nobody found that in a test. It surfaced because two of them could not see work they had been told was theirs to see. I rewrote the rule so shared genuinely means visible to the whole team, and shipped it. Building something three named people use every day means being wrong in front of them and fixing it quickly, which is a different discipline from building something nobody has opened yet.</p><h2 class="section-title">Result</h2><p>Live and in daily use by its three users. It is the team's actual system of record, not a pilot.</p>
+<p>It is private and has no public sign-up, which is why there is no demo link here: the login is real and the data behind it is real. I can walk through it live on a call.</p>
+    <div class="work-tech"><h2 class="section-title">Stack &amp; implementation</h2><p>A Python web framework on the backend, a component-based JavaScript front end, a relational database for data, an object store for files, and containers for deploys.</p>
+<p><strong>The storage migration.</strong> File storage sat on a hosted free tier with a 1GB cap and had already blown through it. Rather than a cutover, I made the storage layer dual-read: a persisted path with a special prefix routes to the new object store and returns a presigned URL, anything else falls back to the old store untouched. That shipped and sat inert in production before a single file moved. With no storage setting configured it behaves exactly as before, so the risky code was exercised by real traffic while doing nothing.</p>
+<p>Then the migration ran with a single-file canary first: move one file, open it on the live site, confirm, continue. <strong>233 files, zero failures</strong>, then the old bucket was reclaimed, from 391MB down to 0.2MB. No downtime, no big-bang, and the rollback path stayed open the whole way because the old branch of the reader was never deleted.</p>
+<p><strong>Access control lives in one module, not in the routes.</strong> A single access module exposes <code>can_view</code>, <code>list_visible_projects</code> and <code>assert_project_access</code>, and the assistant and bulk-capture flows delegate to it rather than reimplementing the check. That consolidation is what made the sharing bug above a one-line class of fix instead of a hunt through every endpoint. An automated review of an earlier version caught an IDOR where the assistant could read a private project it had not been granted; that fix landed in the same shared check, and every caller inherited it.</p>
+<p><strong>Defense in depth on the data.</strong> Row-level security denies by default on all 17 tables. Every permissive policy was dropped, so the database itself refuses anonymous reads even if application code has a bug. The backend holds the only key that bypasses it; the frontend key can no longer touch tables or files at all. The storage bucket is private and served through signed URLs with an expiry.</p>
 <p><strong>Known gap, stated plainly:</strong> signed URLs are gated on authentication and the allowlist, not per-project ACL. For three trusted users that is a deliberate stopping point rather than an oversight, and it is the first thing I would close before a fourth organization touched it.</p>
 <p>160 tests cover the backend.</p></div>
     <a class="txt-link work-back" href="/work/">All case studies</a>
@@ -82,17 +95,24 @@
 
 <footer class="foot">
   <div class="frame">
-    <span>Ian Swain, Philadelphia</span>
-    <div class="footer-links">
+    <a href="/" class="foot-logo" aria-label="ISDev, home"><img src="/brand/lockup-light.svg" width="230" height="67" alt="ISDev. Websites, social and promotion."></a>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/#services">Services</a>
+      <a href="/work/">Case studies</a>
+      <a href="/career/">Career</a>
       <a href="/resume.html">Résumé</a>
-      <a href="/work/">Work</a>
+      <a href="/notes/">Notes</a>
       <a href="/privacy-policy.html">Privacy</a>
       <a href="/terms.html">Terms</a>
-      <a href="https://github.com/IASC-00" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="https://www.linkedin.com/in/ian-swain-978326101" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-    </div>
+      <a href="https://www.instagram.com/iswain.dev/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://www.facebook.com/profile.php?id=61595008333202" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a href="https://github.com/IASC-00" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+    <p class="foot-line">ISDev is Ian Swain, Philadelphia. <a href="mailto:contact@iswain.dev">contact@iswain.dev</a></p>
   </div>
 </footer>
+<script src="/site.js?v=20261214b" defer></script><!-- look-ok: mobile menu; the page works without it -->
 
 </body>
 </html>

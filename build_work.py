@@ -144,8 +144,8 @@ def render_page(cs: CaseStudy, template: str) -> str:
     tech_html = (
         '<div class="work-tech">'
         f'<h2 class="section-title">{_esc(TECH_SECTION)}</h2>'
-        f'<div class="work-tags">{stack_tags}</div>'
-        f"{cs.sections.get(TECH_SECTION, '')}"
+        + (f'<div class="work-tags">{stack_tags}</div>' if stack_tags else "")
+        + f"{cs.sections.get(TECH_SECTION, '')}"
         "</div>"
     )
     # A client study with no url is confidential: the client's name and
@@ -185,8 +185,8 @@ ALSO_BUILT = [
     (
         "microtools",
         (
-            "22 small AI tools that run entirely on my own hardware, "
-            "with no per-seat fees and nothing leaving the machine."
+            "Small single-purpose tools that run entirely on my own hardware, "
+            "with nothing leaving the machine."
         ),
     ),
     ("Cadence", "Scheduling and habit-tracking web app."),
@@ -210,9 +210,14 @@ def render_index(items: list[CaseStudy], template: str) -> str:
         f'<div class="work-card-head"><h2>{_esc(cs.title)}</h2>'
         f'<span class="work-status">{STATUS_LABELS[cs.status]}</span></div>'
         f"<p>{_esc(cs.one_line)}</p>"
-        '<div class="work-tags">'
-        + "".join(f'<span class="work-tag">{_esc(s)}</span>' for s in cs.stack[:3])
-        + "</div></a>"
+        + (
+            '<div class="work-tags">'
+            + "".join(f'<span class="work-tag">{_esc(s)}</span>' for s in cs.stack[:3])
+            + "</div>"
+            if cs.stack
+            else ""
+        )
+        + "</a>"
         for cs in items
     )
     return template.replace("{cards}", cards).replace(

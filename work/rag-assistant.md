@@ -7,13 +7,13 @@ repo: https://github.com/IASC-00/rag-chatbot
 dates: April 2026
 status: live
 role: Design, build, deploy
-stack: [Flask, Python, ChromaDB, Vector search]
+stack: []
 order: 7
 ---
 
 ## The problem
 
-A business accumulates documents — policies, contracts, manuals, past proposals — and answering a question about them means knowing which file to open. General-purpose chat tools will answer confidently from their own training instead of from your documents, which is worse than no answer, because it sounds right.
+A business accumulates documents (policies, contracts, manuals, past proposals), and answering a question about them means knowing which file to open. General-purpose chat tools will answer confidently from their own training instead of from your documents, which is worse than no answer, because it sounds right.
 
 ## What I built
 
@@ -25,6 +25,6 @@ Live with a sample document set, so the behavior can be checked directly: ask so
 
 ## Stack & implementation
 
-Python and Flask. Ingestion (`ingest.py`) chunks documents and stores embeddings in a ChromaDB vector store; the query path (`query.py`) embeds the question, retrieves the nearest passages, and passes only those to the language model as context.
+A Python web framework. Ingestion (`ingest.py`) chunks documents and stores embeddings in a vector search index; the query path (`query.py`) embeds the question, retrieves the nearest passages, and passes only those to the language model as context.
 
-The deliberate constraint is cost: it runs against a free hosted model through a provider-agnostic client, which keeps the running cost at zero. That is also its known fragility — free model endpoints get deprecated with little notice, and this one has already needed swapping once. The client is configured through environment variables specifically so changing models is a config edit and a restart, not a code change. For a client build I would put this on a paid endpoint and treat model choice as a stability decision rather than a cost one.
+The deliberate constraint is cost: it runs against a free hosted model through a provider-agnostic client, which keeps the running cost at zero. That is also its known fragility. Free model endpoints get deprecated with little notice, and this one has already needed swapping once. The client is configured through environment variables specifically so changing models is a config edit and a restart, not a code change. For a client build I would put this on a paid endpoint and treat model choice as a stability decision rather than a cost one.

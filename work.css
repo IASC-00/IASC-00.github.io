@@ -2,7 +2,7 @@
    The generated markup comes from build_work.py; class names are kept stable. */
 
 .work-intro { padding: clamp(48px, 7vw, 104px) 0 clamp(24px, 3vw, 40px); }
-.work-intro .kicker { font-family: var(--disp); color: var(--green); font-size: 1rem; margin-bottom: 14px; }
+.work-intro .kicker { font-family: var(--disp); color: var(--graphite); font-size: 1rem; margin-bottom: 14px; }
 .work-intro h1 { font-size: clamp(3rem, 7.4vw, 6.6rem); font-stretch: 75%; font-weight: 700; letter-spacing: -0.035em; line-height: 0.9; max-width: 14ch; }
 .work-intro p { color: var(--graphite); font-size: clamp(1.1rem, 1.4vw, 1.25rem); max-width: 58ch; margin-top: 22px; }
 
@@ -10,7 +10,7 @@
 .work-grid { border-top: 2px solid var(--ink); margin: clamp(24px, 3vw, 40px) 0 clamp(56px, 7vw, 96px); }
 .work-card { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) minmax(0, 2fr); gap: var(--col-gap); align-items: baseline;
   padding: 22px 0 24px; border-bottom: 1px solid var(--rule); text-decoration: none; color: var(--ink); }
-.work-card:hover h2 { color: var(--green); }
+.work-card:hover h2 { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
 .work-card-head { display: flex; flex-direction: column; gap: 4px; }
 .work-card h2 { font-size: clamp(1.35rem, 2vw, 1.75rem); font-weight: 600; letter-spacing: -0.015em; line-height: 1.12; }
 .work-card p { color: var(--graphite); font-size: 1.05rem; }
@@ -28,13 +28,13 @@
 
 /* Case-study page */
 .work-hero { padding: clamp(44px, 6vw, 92px) 0 clamp(28px, 3vw, 44px); }
-.work-hero .kicker { font-family: var(--disp); color: var(--green); font-size: 1rem; margin-bottom: 14px; }
+.work-hero .kicker { font-family: var(--disp); color: var(--graphite); font-size: 1rem; margin-bottom: 14px; }
 .work-hero h1 { font-size: clamp(3rem, 7vw, 6.2rem); font-stretch: 75%; font-weight: 700; letter-spacing: -0.035em; line-height: 0.9; }
 .work-hero .work-oneline { font-family: var(--disp); font-size: clamp(1.25rem, 2vw, 1.7rem); line-height: 1.25; letter-spacing: -0.012em; max-width: 34ch; margin-top: 20px; }
 .work-meta { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px var(--col-gap); margin-top: 36px; border-top: 2px solid var(--ink); padding-top: 14px; font-family: var(--disp); font-size: 0.98rem; }
 .work-meta dt { color: var(--graphite); font-size: 0.9rem; }
 .work-meta dd { overflow-wrap: anywhere; }
-.work-meta a { color: var(--green); }
+.work-meta a { color: var(--ink); }
 .work-private { color: var(--graphite); }
 
 .work-body { padding: clamp(32px, 4vw, 56px) 0 clamp(72px, 9vw, 128px); }
@@ -45,11 +45,11 @@
 .work-body ul, .work-body ol { padding-left: 20px; }
 .work-body li { margin-bottom: 8px; }
 .work-body strong { font-weight: 600; }
-.work-body code { font-size: 0.88em; background: #E9ECE6; border-radius: 2px; padding: 1px 5px; }
+.work-body code { font-size: 0.88em; background: var(--tint); border-radius: 2px; padding: 1px 5px; }
 .work-tech { margin-top: 56px; border-top: 2px solid var(--ink); padding-top: 8px; }
 .work-tech .section-title { margin-top: 16px; }
 .work-tech .work-tags { margin-bottom: 18px; }
-.txt-link { color: var(--green); font-family: var(--disp); }
+.txt-link { color: var(--ink); font-family: var(--disp); }
 .work-back { display: inline-block; margin-top: 40px; font-size: 1.05rem; }
 
 @media (max-width: 900px) {
@@ -57,3 +57,5 @@
   .work-card .work-tags { justify-content: flex-start; }
   .work-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+.work-intro .kicker::before, .work-hero .kicker::before { content: ''; display: inline-block; width: 1.6em; height: 2px; background: var(--accent); vertical-align: 0.3em; margin-right: 0.6em; }
+.work-cta-btns { display: flex; flex-wrap: wrap; gap: 10px; }

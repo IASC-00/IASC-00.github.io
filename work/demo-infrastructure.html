@@ -8,25 +8,25 @@
 
 <link rel="canonical" href="https://www.iswain.dev/work/demo-infrastructure.html">
 
-<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/images/swan-logo.png">
-<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="icon" href="/brand/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon-180.png">
 
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://www.iswain.dev/work/demo-infrastructure.html">
 <meta property="og:title" content="Hosting that stays up | Ian Swain">
 <meta property="og:description" content="I run my own hardened production server with automatic HTTPS and four apps that don&#x27;t go down. The same setup I&#x27;d run for a client.">
-<meta property="og:image" content="https://www.iswain.dev/images/og-image.png?v=20261214">
+<meta property="og:image" content="https://www.iswain.dev/brand/og-image-1200x630.png?v=20261214b">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Hosting that stays up | Ian Swain">
 <meta name="twitter:description" content="I run my own hardened production server with automatic HTTPS and four apps that don&#x27;t go down. The same setup I&#x27;d run for a client.">
-<meta name="twitter:image" content="https://www.iswain.dev/images/og-image.png?v=20261214">
+<meta name="twitter:image" content="https://www.iswain.dev/brand/og-image-1200x630.png?v=20261214b">
 
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
 <link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css?v=20261214">
-<link rel="stylesheet" href="/work.css?v=20261214">
+<link rel="stylesheet" href="/site.css?v=20261214b">
+<link rel="stylesheet" href="/work.css?v=20261214b">
 <script data-goatcounter="https://stats.iswain.dev/count" async src="//stats.iswain.dev/count.js"></script><!-- look-ok: cookie-free page counts -->
 </head>
 <body>
@@ -34,18 +34,31 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="frame nav-inner">
-    <a href="/" class="nav-logo" aria-label="Ian Swain, home"><span>Ian Swain</span></a>
+    <a href="/" class="nav-logo" aria-label="ISDev, home"><img src="/brand/seal-small.svg" width="38" height="38" alt=""><span>ISDev</span></a>
     <nav aria-label="Main">
       <ul class="nav-links">
-        <li><a href="/work/">Work</a></li>
-        <li><a href="/#experience">Experience</a></li>
         <li><a href="/#services">Services</a></li>
-        <li><a href="/#contact">Contact</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#work">Work</a></li>
+        <li><a href="/career/">Career</a></li>
       </ul>
     </nav>
-    <div class="nav-right"><a href="/resume.html" class="nav-cta">Résumé</a></div>
+    <div class="nav-right">
+      <a href="/#contact" class="nav-cta" data-goatcounter-click="nav-start-project">Start a project</a>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-mobile">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
 </header>
+<div class="nav-mobile" id="nav-mobile">
+  <a href="/#services">Services</a>
+  <a href="/#how">How it works</a>
+  <a href="/#work">Work</a>
+  <a href="/career/">Career</a>
+  <a href="/resume.html">Résumé</a>
+  <a href="/#contact">Start a project</a>
+</div>
 
 <header class="work-hero">
   <div class="frame">
@@ -65,31 +78,38 @@
 <main class="work-body" id="main">
   <div class="frame">
     <h2 class="section-title">The problem</h2><p>Software that is live is only useful if it stays live, and most cheap hosting quietly fails at exactly that. Platforms reclaim inactive services, credits run out, and free tiers put an application to sleep so the first visitor waits thirty seconds or gives up. You usually find out because someone tells you your site is down.</p>
-<p>I learned this on my own applications — four of them went dark across three different platforms — and it is the same failure a small business hits when the person who set up their site is no longer around and something silently expires.</p><h2 class="section-title">What I built</h2><p>Infrastructure I control, running four applications continuously.</p>
+<p>I learned this on my own applications (four of them went dark across three different platforms), and it is the same failure a small business hits when the person who set up their site is no longer around and something silently expires.</p><h2 class="section-title">What I built</h2><p>Infrastructure I control, running four applications continuously.</p>
 <p>Each one is isolated so a fault in one cannot touch the others. A single entry point handles the domains and renews the HTTPS certificates automatically, with no annual scramble over an expired certificate. Everything restarts by itself after a reboot or a crash, which means recovery does not depend on me being awake.</p>
-<p>The server is closed to everything except the three ports it needs, with automatic security patching and automatic banning of repeated login attempts. Deploying an update is one command, so a change is never postponed because deploying is a chore.</p><h2 class="section-title">Result</h2><p>Four applications running continuously — no sleeping, no cold starts, nothing that expires on a schedule I do not control. The whole thing runs for a fraction of what the equivalent managed platforms charge.</p>
+<p>The server is closed to everything except the three ports it needs, with automatic security patching and automatic banning of repeated login attempts. Deploying an update is one command, so a change is never postponed because deploying is a chore.</p><h2 class="section-title">Result</h2><p>Four applications running continuously, with no sleeping, no cold starts, and nothing that expires on a schedule I do not control. The whole thing runs for a fraction of what the equivalent managed platforms charge.</p>
 <p>This is the part of the work that clients usually pay for after something has already broken. It is also exactly what an ongoing care arrangement covers: the site stays up, the certificates renew, the patches land, and nobody has to remember to check.</p>
-    <div class="work-tech"><h2 class="section-title">Stack &amp; implementation</h2><div class="work-tags"><span class="work-tag">Docker</span><span class="work-tag">Caddy</span><span class="work-tag">Ubuntu</span><span class="work-tag">Let&#x27;s Encrypt</span></div><p>Ubuntu on a small cloud instance. Docker Compose runs one service per application plus Caddy as a reverse proxy, which handles automatic Let's Encrypt certificates and maps each subdomain to its container. Containers are set to restart unless explicitly stopped, so the whole stack survives a reboot without intervention.</p>
-<p>Hardening is ufw limited to ports 22, 80, and 443, fail2ban, unattended upgrades, and key-only SSH with a dedicated deploy key — no password authentication.</p>
-<p>Secrets live in an environment file that Compose substitutes at run time rather than in any image. One application keeps a named volume for its database; the rest are stateless and seed themselves on start, which means a rebuild is never a data-loss risk.</p>
-<p>The honest tradeoff: this is one server with no redundancy, so a host failure takes all four demos down at once. For demo software that is the right trade — the alternative was four services that were already failing independently, and this one is cheaper and predictable.</p></div>
+    <div class="work-tech"><h2 class="section-title">Stack &amp; implementation</h2><p>A Linux server on a small cloud instance. A container orchestration file runs one service per application plus a web server with automatic HTTPS acting as a reverse proxy, which handles free certificates and maps each subdomain to its container. Containers are set to restart unless explicitly stopped, so the whole stack survives a reboot without intervention.</p>
+<p>Hardening is a firewall limited to ports 22, 80, and 443, automatic banning of repeated failed logins, unattended upgrades, and key-only SSH with a dedicated deploy key, with no password authentication.</p>
+<p>Secrets live in an environment file that is substituted at run time rather than in any image. One application keeps a named volume for its database; the rest are stateless and seed themselves on start, which means a rebuild is never a data-loss risk.</p>
+<p>The honest tradeoff: this is one server with no redundancy, so a host failure takes all four demos down at once. For demo software that is the right trade. The alternative was four services that were already failing independently, and this one is cheaper and predictable.</p></div>
     <a class="txt-link work-back" href="/work/">All case studies</a>
   </div>
 </main>
 
 <footer class="foot">
   <div class="frame">
-    <span>Ian Swain, Philadelphia</span>
-    <div class="footer-links">
+    <a href="/" class="foot-logo" aria-label="ISDev, home"><img src="/brand/lockup-light.svg" width="230" height="67" alt="ISDev. Websites, social and promotion."></a>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/#services">Services</a>
+      <a href="/work/">Case studies</a>
+      <a href="/career/">Career</a>
       <a href="/resume.html">Résumé</a>
-      <a href="/work/">Work</a>
+      <a href="/notes/">Notes</a>
       <a href="/privacy-policy.html">Privacy</a>
       <a href="/terms.html">Terms</a>
-      <a href="https://github.com/IASC-00" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="https://www.linkedin.com/in/ian-swain-978326101" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-    </div>
+      <a href="https://www.instagram.com/iswain.dev/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://www.facebook.com/profile.php?id=61595008333202" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a href="https://github.com/IASC-00" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+    <p class="foot-line">ISDev is Ian Swain, Philadelphia. <a href="mailto:contact@iswain.dev">contact@iswain.dev</a></p>
   </div>
 </footer>
+<script src="/site.js?v=20261214b" defer></script><!-- look-ok: mobile menu; the page works without it -->
 
 </body>
 </html>
