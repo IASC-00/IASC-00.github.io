@@ -9,6 +9,7 @@ import time
 import threading
 import http.server
 import functools
+from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
 PORT = 8787
@@ -19,7 +20,7 @@ BASE = f"http://localhost:{PORT}"
 
 def start_server():
     handler = functools.partial(
-        http.server.SimpleHTTPRequestHandler, directory="/home/ias/portfolio"
+        http.server.SimpleHTTPRequestHandler, directory=str(Path(__file__).resolve().parent.parent)
     )
     server = http.server.HTTPServer(("127.0.0.1", PORT), handler)
     thread = threading.Thread(target=server.serve_forever, daemon=True)
@@ -37,7 +38,10 @@ results = []
 
 def check(label, fn):
     try:
-        fn()
+        # A check written as a bare expression (lambda: x in body) used to pass when it
+        # returned False; only exceptions counted. A False result now fails too.
+        if fn() is False:
+            raise AssertionError("check returned False")
         print(f"  {PASS}  {label}")
         results.append((True, label))
     except Exception as e:
@@ -234,14 +238,15 @@ def test_images_have_alt_text(page):
 
 
 def test_resume_front_door(page):
-    """An employer landing from the résumé link finds the role line, contact and résumé."""
+    """An employer landing on /career/ finds the role line, contact and résumé.
+    (Home became the services business on 14 Dec 2026; the résumé front door moved to /career/.)"""
     page.set_viewport_size({"width": 1280, "height": 900})
-    page.goto(BASE)
+    page.goto(BASE + "/career/")
     page.wait_for_load_state("networkidle")
     body = page.locator("body").inner_text()
 
     check(
-        "open-to-roles line is on the homepage",
+        "open-to-roles line is on the career page",
         lambda: "Open to full-time marketing and operations roles in Philadelphia" in body,
     )
     check("email shown", lambda: "iswaindev@proton.me" in body)
@@ -263,10 +268,25 @@ def test_resume_front_door(page):
     check("both résumé PDFs are served", pdfs_served)
 
 
+def test_services_home(page):
+    """Home is the services business: tagline, mission, ways to start, career link."""
+    page.set_viewport_size({"width": 1280, "height": 900})
+    page.goto(BASE)
+    page.wait_for_load_state("networkidle")
+    body = page.locator("body").inner_text()
+    check("tagline is the h1", lambda: "done for you" in page.locator("h1").inner_text())
+    check("mission line shown", lambda: "get found and stay busy" in body)
+    check("business email shown", lambda: "contact@iswain.dev" in body)
+    check("project form linked", lambda: page.locator('a[href="/intake.html"]').count() > 0)
+    check("call booking linked", lambda: page.locator('a[href="https://calendly.com/iswain-dev"]').count() > 0)
+    check("career page linked from the header", lambda: page.locator('.nav a[href="/career/"]').count() == 1)
+    check("form posts to Formspree", lambda: page.locator('form[action="https://formspree.io/f/mzdaldva"]').count() == 1)
+
+
 def test_banned_content(page):
     """Known Fossils stays off the site; old freelance-only lines stay cut."""
     banned = ["Known Fossils", "knownfossils", "Business cybersecurity", "so you don't have to", "GitHub Pages"]
-    for path in ("/", "/resume.html", "/work/", "/work/iswain-dev.html"):
+    for path in ("/", "/career/", "/resume.html", "/work/", "/work/iswain-dev.html", "/notes/"):
         page.goto(BASE + path)
         page.wait_for_load_state("networkidle")
         html = page.content()
@@ -281,7 +301,7 @@ def test_banned_content(page):
 def test_no_sideways_scroll_on_phone(page):
     """Nothing scrolls sideways at 375px (footer links used to overflow)."""
     page.set_viewport_size({"width": 375, "height": 812})
-    for path in ("/", "/resume.html", "/work/", "/work/operari.html", "/notes/"):
+    for path in ("/", "/career/", "/resume.html", "/work/", "/work/operari.html", "/notes/", "/intake.html", "/privacy-policy.html"):
         page.goto(BASE + path)
         page.wait_for_load_state("networkidle")
 
@@ -296,7 +316,7 @@ def test_internal_links_resolve(page):
     """Every same-site link on the main pages returns 200."""
     page.set_viewport_size({"width": 1280, "height": 900})
     seen = set()
-    for path in ("/", "/resume.html", "/work/"):
+    for path in ("/", "/career/", "/resume.html", "/work/", "/notes/"):
         page.goto(BASE + path)
         page.wait_for_load_state("networkidle")
         hrefs = page.eval_on_selector_all(
@@ -358,6 +378,9 @@ if __name__ == "__main__":
 
         print("\n── Résumé front door ─────────────────────────")
         test_resume_front_door(page)
+
+        print("\n── Services home ─────────────────────────────")
+        test_services_home(page)
 
         print("\n── Banned content ────────────────────────────")
         test_banned_content(page)
