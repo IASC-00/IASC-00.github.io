@@ -32,7 +32,7 @@ It is private and has no public sign-up, which is why there is no demo link here
 
 ## Stack & implementation
 
-A Python web framework on the backend, a component-based JavaScript front end, a relational database for data, an object store for files, and containers for deploys.
+A web app on the back end, an interactive front end, a relational database for data, an object store for files, and containers for deploys.
 
 **The storage migration.** File storage sat on a hosted free tier with a 1GB cap and had already blown through it. Rather than a cutover, I made the storage layer dual-read: a persisted path with a special prefix routes to the new object store and returns a presigned URL, anything else falls back to the old store untouched. That shipped and sat inert in production before a single file moved. With no storage setting configured it behaves exactly as before, so the risky code was exercised by real traffic while doing nothing.
 

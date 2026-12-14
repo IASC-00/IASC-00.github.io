@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Start a project with Ian Swain: AI automation and custom tool development for Philadelphia businesses.">
+<meta name="description" content="Start a project with ISDev: websites, social media, newsletters and promotion for Philadelphia businesses and organizations.">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
 <title>Start a Project | Ian Swain | iswain.dev</title>
@@ -146,25 +146,46 @@
       <div class="step-label">Step 02 / 05</div>
       <p class="question">What are you looking for?</p>
       <div class="options">
+        <div class="option" onclick="selectOption(this, 'tier', 'website')">
+          <div class="option-dot"></div>
+          <div>
+            <div class="opt-title">A website</div>
+            <div class="opt-sub">A new site, or a rebuild of the one you have</div>
+          </div>
+        </div>
+        <div class="option" onclick="selectOption(this, 'tier', 'social')">
+          <div class="option-dot"></div>
+          <div>
+            <div class="opt-title">Social media</div>
+            <div class="opt-sub">Accounts set up and kept posting on a schedule</div>
+          </div>
+        </div>
+        <div class="option" onclick="selectOption(this, 'tier', 'newsletter')">
+          <div class="option-dot"></div>
+          <div>
+            <div class="opt-title">Newsletter and email</div>
+            <div class="opt-sub">A list, a sign-up form and regular sends</div>
+          </div>
+        </div>
+        <div class="option" onclick="selectOption(this, 'tier', 'promotion')">
+          <div class="option-dot"></div>
+          <div>
+            <div class="opt-title">Promotion</div>
+            <div class="opt-sub">Getting the word out for an event, launch or opening</div>
+          </div>
+        </div>
         <div class="option" onclick="selectOption(this, 'tier', 'site-care')">
           <div class="option-dot"></div>
           <div>
             <div class="opt-title">Site care</div>
-            <div class="opt-sub">Hosting, updates, backups, uptime checks and small fixes for your website, quoted to your setup</div>
+            <div class="opt-sub">Hosting, updates, backups and small fixes for a site you already have</div>
           </div>
         </div>
-        <div class="option" onclick="selectOption(this, 'tier', 'implementation')">
+        <div class="option" onclick="selectOption(this, 'tier', 'not-sure')">
           <div class="option-dot"></div>
           <div>
-            <div class="opt-title">Build a System</div>
-            <div class="opt-sub">Custom automation, lead capture, or an AI tool, ready to start</div>
-          </div>
-        </div>
-        <div class="option" onclick="selectOption(this, 'tier', 'retainer')">
-          <div class="option-dot"></div>
-          <div>
-            <div class="opt-title">Ongoing Support</div>
-            <div class="opt-sub">Monthly support for monitoring, tuning and improvements</div>
+            <div class="opt-title">Not sure yet</div>
+            <div class="opt-sub">Tell me what you need and we will work it out</div>
           </div>
         </div>
       </div>
@@ -312,6 +333,7 @@
     const params = new URLSearchParams(window.location.search);
     let tier = params.get('tier');
     if (tier === 'discovery') tier = 'site-care'; // old links
+    if (tier === 'implementation' || tier === 'retainer') tier = 'not-sure'; // old links
     const track = params.get('track');
     if (track) { const t = document.getElementById('track-value'); if (t) t.value = track; }
     if (tier) {

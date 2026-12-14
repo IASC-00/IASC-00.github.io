@@ -27,7 +27,7 @@ Live and usable. It turns the opening conversation from an unstructured intervie
 
 ## Stack & implementation
 
-A Python web framework. Request validation through typed models, so malformed input is rejected at the boundary with a useful error rather than failing deeper in. Rate limiting on the routes.
+A small web app. Request validation through typed models, so malformed input is rejected at the boundary with a useful error rather than failing deeper in. Rate limiting on the routes.
 
 The scoring and recommendation logic sits in its own module (`app/engine/`) separate from the routes, which is what makes it testable: the rules can be exercised directly without going through HTTP. Eight tests cover the route layer.
 

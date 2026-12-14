@@ -11,7 +11,7 @@ git add -A && git commit -m "..." && git push
 ## Key files
 - `index.html` — main site (all sections: Hero, Projects, Services, Skills, About, Contact)
 - `style.css` — all styles
-- `script.js` — interactions, EmailJS, Formspree
+- `script.js` — interactions, Formspree
 - `intake.html` — 7-step pre-qual form
 - `full-intake.html` — full intake after pre-qual
 - `privacy-policy.html`, `terms.html` — legal pages
@@ -21,8 +21,8 @@ git add -A && git commit -m "..." && git push
 No Stripe links or deposit text on the public site. Payment handled via invoice or prior agreement only.
 
 ## Forms
-- **Contact form**: Formspree mzdaldva (notifies Ian) + EmailJS auto-reply hybrid
-- **EmailJS**: service_sq9pa4c, template_ri4lgfr, pubkey 0gqwG4ADip17Q2LRg, 200 req/mo
+- **Contact form**: Formspree mzdaldva (notifies Ian). The browser-side EmailJS auto-reply was removed 2026-12-14: anyone could use it to send mail to any address. If a reply is wanted, use Formspree's own autoresponse.
+- **EmailJS**: retired from the site 2026-12-14 (account: service_sq9pa4c, template_ri4lgfr)
 - **Calendly**: calendly.com/iswain-dev
 
 ## Content rules

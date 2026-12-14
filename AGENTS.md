@@ -4,7 +4,7 @@ Read docs/brief_ian_2026-12-14.md first (owner's words and final picks at the bo
 
 ## Structure (14 Dec 2026)
 - `/` (index.html) = the ISDev services business: websites, social, newsletters, promotion.
-  Contact wiring: Formspree mzdaldva + EmailJS auto-reply, Calendly, contact@iswain.dev, /intake.html.
+  Contact wiring: Formspree mzdaldva (no browser auto-reply: removed 2026-12-14 as a mail-relay risk), Calendly, contact@iswain.dev, /intake.html.
 - `/career/` = résumé front door (iswaindev@proton.me), Known Orbits flagship, festival
   promotion, the full portfolio index, experience. Full résumé at /resume.html + resume.pdf,
   resume-operations.pdf. Case studies at /work/ (generated, see below).

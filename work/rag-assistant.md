@@ -25,6 +25,6 @@ Live with a sample document set, so the behavior can be checked directly: ask so
 
 ## Stack & implementation
 
-A Python web framework. Ingestion (`ingest.py`) chunks documents and stores embeddings in a vector search index; the query path (`query.py`) embeds the question, retrieves the nearest passages, and passes only those to the language model as context.
+A small web app. Ingestion chunks documents and stores embeddings in a vector search index; the query path embeds the question, retrieves the nearest passages, and passes only those to the language model as context.
 
 The deliberate constraint is cost: it runs against a free hosted model through a provider-agnostic client, which keeps the running cost at zero. That is also its known fragility. Free model endpoints get deprecated with little notice, and this one has already needed swapping once. The client is configured through environment variables specifically so changing models is a config edit and a restart, not a code change. For a client build I would put this on a paid endpoint and treat model choice as a stability decision rather than a cost one.

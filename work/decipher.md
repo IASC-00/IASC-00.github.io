@@ -29,7 +29,7 @@ Live and playable. It runs continuously on infrastructure I control, after two e
 
 ## Stack & implementation
 
-A Python web framework behind a production application server, rate-limited at the application layer.
+A small web app behind a production server, rate-limited at the application layer.
 
 **One database layer, two databases.** It runs on a file-based database locally and a full server database in production through a single `db_exec` function, so no application code branches on which database it is talking to. That function does three things: rewrites `INSERT OR IGNORE INTO x` into `INSERT INTO x … ON CONFLICT DO NOTHING`, swaps `?` placeholders for `%s`, and returns a cursor from either driver. A companion `_scalar` helper normalizes row access, because one driver hands back a row object and the other hands back a dict, and code that indexed one broke silently on the other.
 
