@@ -9,10 +9,10 @@
 @keyframes cvrise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 .cv-title { font-family: var(--disp); font-size: 1.15rem; line-height: 1.3; letter-spacing: -0.01em; margin-top: 20px; max-width: 24ch; }
 .cv-open { font-family: var(--disp); font-weight: 600; font-size: 1.05rem; line-height: 1.3; margin-top: 22px; padding-top: 18px; border-top: 2px solid var(--ink); max-width: 26ch; }
-.dot { display: inline-block; width: 0.55em; height: 0.55em; border-radius: 50%; background: var(--green); margin-right: 0.45em; vertical-align: 0.06em; }
+.dot { display: inline-block; width: 0.55em; height: 0.55em; border-radius: 50%; background: var(--accent); margin-right: 0.45em; vertical-align: 0.06em; }
 .cv-contact { list-style: none; margin-top: 18px; font-family: var(--disp); font-size: 1rem; line-height: 1.8; overflow-wrap: anywhere; }
-.cv-contact a { text-decoration: none; border-bottom: 1px solid var(--rule); }
-.cv-contact a:hover { border-color: var(--green); }
+.cv-contact a { text-decoration: none; border-bottom: 2px solid var(--accent); }
+.cv-contact a:hover { border-color: var(--ink); }
 .cv-print-only { display: none; }
 .cv-downloads { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 26px; }
 
@@ -29,7 +29,7 @@
 .cv-when { font-family: var(--disp); font-size: 0.95rem; color: var(--graphite); padding-top: 4px; }
 .cv-what h3 { font-size: 1.3rem; font-weight: 600; letter-spacing: -0.012em; line-height: 1.2; }
 .cv-org { display: block; font-family: var(--text); font-weight: 400; font-style: italic; font-size: 1.05rem; color: var(--graphite); letter-spacing: 0; margin-top: 3px; }
-.cv-org a { color: var(--green); }
+.cv-org a { color: var(--ink); }
 .cv-what p { margin-top: 10px; max-width: 64ch; }
 
 .cv-skills > div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: var(--col-gap); padding: 14px 0; border-bottom: 1px solid var(--rule); }

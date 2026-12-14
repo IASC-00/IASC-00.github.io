@@ -1,0 +1,108 @@
+/* career.css: /career/ only (résumé front door, Known Orbits, festival, portfolio, experience).
+   Tokens live in site.css. */
+
+/* ── Hero ── */
+.hero { padding-top: clamp(28px, 4.5vw, 72px); padding-bottom: clamp(56px, 8vw, 120px); }
+.hero-role { font-family: var(--disp); font-size: clamp(1rem, 1.4vw, 1.25rem); color: var(--graphite); letter-spacing: -0.005em; }
+.hero-name {
+  font-size: calc((min(100vw, var(--max)) - 2 * var(--gx)) / 3.15);
+  font-stretch: 80%; font-weight: 700; letter-spacing: -0.012em; line-height: 0.84;
+  margin-left: -0.05em; white-space: nowrap;
+}
+.hn-line { display: inline-block; overflow: hidden; padding-bottom: 0.06em; vertical-align: bottom; }
+.hn-line > span { display: inline-block; animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) both; }
+.hn-line + .hn-line > span { animation-delay: 0.12s; }
+@keyframes rise { from { transform: translateY(102%); } to { transform: none; } }
+
+.hero-top { margin-top: clamp(8px, 1.2vw, 18px); display: grid; grid-template-columns: 1fr; row-gap: 28px; }
+.hero-side { border-top: 2px solid var(--ink); padding-top: 20px; }
+.open-line { font-family: var(--disp); font-weight: 600; font-size: clamp(1.15rem, 1.5vw, 1.35rem); line-height: 1.25; letter-spacing: -0.01em; max-width: 26ch; }
+.dot { display: inline-block; width: 0.55em; height: 0.55em; border-radius: 50%; background: var(--accent); margin-right: 0.45em; vertical-align: 0.06em; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.hero-contact { list-style: none; margin-top: 20px; font-family: var(--disp); font-size: 1.05rem; line-height: 1.85; }
+.hero-contact a { text-decoration: none; border-bottom: 2px solid var(--accent); }
+.hero-contact a:hover { border-color: var(--ink); }
+.hero-intro { margin-top: clamp(32px, 4vw, 56px); padding-top: 18px; border-top: 1px solid var(--rule); font-size: clamp(1.15rem, 1.5vw, 1.35rem); line-height: 1.5; max-width: 52ch; }
+
+/* Wide screens: the name and the role line share the first screen side by side. */
+@media (min-width: 1000px) {
+  .hero-top { grid-template-columns: auto minmax(260px, 1fr); column-gap: var(--col-gap); align-items: end; }
+  .hero-name { font-size: min(calc((min(100vw, var(--max)) - 2 * var(--gx) - 300px) / 3.15), 36vh); }
+  .hero-side { padding-bottom: 0.4em; }
+}
+
+/* ── Known Orbits spread: the one dark moment ── */
+.ko { background: var(--night); color: var(--night-tx); }
+.ko a { color: var(--night-tx); }
+.ko a:hover { color: var(--accent); }
+.ko :focus-visible { outline-color: var(--accent); }
+.ko-head { padding-top: clamp(64px, 9vw, 132px); }
+.ko-shorts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--col-gap); margin-top: clamp(40px, 5vw, 72px); }
+.short img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 10px; outline: 1px solid rgba(233,236,230,0.14); outline-offset: -1px; background: #0b0e16; }
+.short figcaption { font-family: var(--disp); font-size: 0.92rem; line-height: 1.35; color: var(--night-dim); margin-top: 12px; max-width: 30ch; }
+.short:first-child figcaption { color: var(--accent); }
+.ko-shorts-note { font-family: var(--disp); font-size: 0.92rem; color: var(--night-dim); margin-top: clamp(40px, 6vw, 96px); }
+.ko-body { padding-top: clamp(40px, 5vw, 72px); padding-bottom: clamp(64px, 9vw, 136px); row-gap: 48px; }
+.ko-text { grid-column: 1 / span 5; }
+.ko-kicker, .kicker { font-family: var(--disp); font-size: 1rem; color: var(--accent); margin-bottom: 14px; }
+.kicker { color: var(--graphite); }
+.kicker::before { content: ''; display: inline-block; width: 1.6em; height: 2px; background: var(--accent); vertical-align: 0.3em; margin-right: 0.6em; }
+.ko h2 { font-size: clamp(3.6rem, 12vw, 11.5rem); font-stretch: 80%; font-weight: 700; letter-spacing: -0.015em; line-height: 0.88; color: #fff; }
+.ko-lede { font-family: var(--disp); font-size: clamp(1.25rem, 2vw, 1.75rem); line-height: 1.25; letter-spacing: -0.01em; margin-top: 22px; color: #fff; max-width: 30ch; }
+.ko-text p + p { margin-top: 14px; }
+.ko-text p:not(.ko-lede):not(.ko-kicker) { color: var(--night-dim); max-width: 46ch; }
+.ko-text .ko-link { margin-top: 26px !important; font-family: var(--disp); font-size: 1.1rem; }
+.ko-text .ko-link a { color: var(--accent); }
+.ko-ledger { grid-column: 7 / span 6; align-self: end; }
+.ledger { width: 100%; border-collapse: collapse; }
+.ledger caption { text-align: left; font-family: var(--disp); font-size: 0.95rem; color: var(--night-dim); padding-bottom: 12px; }
+.ledger tr { border-top: 1px solid rgba(233,236,230,0.16); }
+.ledger tr:last-child { border-bottom: 1px solid rgba(233,236,230,0.16); }
+.ledger th { font-family: var(--disp); font-weight: 600; font-stretch: 80%; text-align: right; white-space: nowrap;
+  font-size: clamp(1.6rem, 2.8vw, 2.6rem); letter-spacing: -0.02em; line-height: 1; padding: 12px 22px 10px 0; width: 1%; color: #fff; }
+.ledger td { font-size: 1.05rem; color: var(--night-dim); padding: 12px 0 10px; vertical-align: middle; }
+
+/* ── Festival ── */
+.festival { padding-top: clamp(64px, 8vw, 120px); }
+.fest-big { font-family: var(--disp); font-weight: 700; font-stretch: 80%; font-size: clamp(2.6rem, 8.4vw, 8rem); line-height: 0.94; letter-spacing: -0.015em; margin-bottom: clamp(48px, 6vw, 88px); }
+.fest-big span { display: block; }
+.fest-big span + span { color: var(--graphite); padding-left: clamp(0px, 12vw, 180px); }
+.fest-lede { font-family: var(--disp); font-size: clamp(1.35rem, 2.1vw, 1.9rem); line-height: 1.22; letter-spacing: -0.015em; max-width: 30ch; margin-bottom: 20px; }
+.fest-body > p:not(.fest-lede) { max-width: 60ch; color: var(--graphite); }
+
+/* ── Work index: rows, not cards ── */
+.windex { list-style: none; border-top: 2px solid var(--ink); }
+.windex li { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) 11rem; gap: var(--col-gap); padding: 20px 0 22px; border-bottom: 1px solid var(--rule); align-items: baseline; }
+.wi-kind { font-family: var(--disp); font-size: 0.95rem; color: var(--graphite); }
+.wi-main h3 { font-size: clamp(1.3rem, 1.8vw, 1.6rem); font-weight: 600; letter-spacing: -0.015em; line-height: 1.15; }
+.wi-main p { color: var(--graphite); margin-top: 6px; max-width: 58ch; font-size: 1.05rem; }
+.wi-links { display: flex; flex-direction: column; gap: 2px; font-family: var(--disp); font-size: 0.98rem; text-align: right; }
+.wi-links a { color: var(--ink); }
+.more { margin-top: 24px; font-family: var(--disp); font-size: 1.05rem; }
+
+
+/* ── Experience ── */
+.xp { list-style: none; border-top: 2px solid var(--ink); }
+.xp li { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) minmax(0, 0.9fr); gap: var(--col-gap); padding: 14px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+.xp-yr { font-family: var(--disp); font-size: 0.95rem; color: var(--graphite); }
+.xp-role { font-family: var(--disp); font-weight: 600; font-size: 1.1rem; letter-spacing: -0.01em; line-height: 1.25; }
+.xp-org { color: var(--graphite); font-size: 1.02rem; }
+.xp-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+
+
+/* ── Contact strip ── */
+.cv-contact-band { background: var(--tint); padding: clamp(64px, 8vw, 120px) 0; }
+.cv-contact-band h2 { font-family: var(--disp); font-weight: 500; font-size: clamp(1.05rem, 1.4vw, 1.25rem); color: var(--graphite); }
+.cv-contact-band .big { font-family: var(--disp); font-weight: 700; font-stretch: 75%; font-size: clamp(2.4rem, 7vw, 6rem); letter-spacing: -0.035em; line-height: 0.95; margin-top: 14px; overflow-wrap: anywhere; }
+.cv-contact-band ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 22px; font-family: var(--disp); font-size: clamp(1.1rem, 1.6vw, 1.35rem); }
+
+@media (max-width: 900px) {
+  .ko-text, .ko-ledger { grid-column: 1 / -1; }
+}
+@media (max-width: 720px) {
+  .ko-shorts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
+  .windex li { grid-template-columns: 1fr; gap: 4px; }
+  .wi-links { flex-direction: row; flex-wrap: wrap; gap: 4px 18px; text-align: left; margin-top: 6px; }
+  .xp li { grid-template-columns: 1fr; gap: 2px; }
+  .ledger th { padding-right: 14px; }
+}
