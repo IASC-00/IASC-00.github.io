@@ -85,7 +85,7 @@ def svg_doc(w, h, inner, title=None, bg=None):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:.2f} {h:.2f}"{role}>{t}{b}{inner}</svg>\n'
 
 
-def lockup(dark=False, city=False, key='seal_bell'):
+def lockup(dark=False, city=False, key='seal_bell_key'):
     """Seal + ISDev + line (+ iswain.dev when city=True, for banners). Returns (inner svg, w, h); h = 164."""
     k = PAPER if dark else INK
     sub_col = GRAPHITE_DK if dark else GRAPHITE
@@ -116,7 +116,7 @@ for dark in (False, True):
     inner, w, h = lockup(dark)
     write(os.path.join(BRAND, f'lockup-{"dark" if dark else "light"}.svg'),
           svg_doc(w, h, inner, f'ISDev. {LINE}'))
-for key, name in (('seal_bell', 'seal'), ('seal_bell_small', 'seal-small')):
+for key, name in (('seal_bell_key', 'seal'), ('seal_bell_key_small', 'seal-small')):
     for dark in (False, True):
         inner, w = mark(key, dark)
         write(os.path.join(BRAND, f'{name}{"-dark" if dark else ""}.svg'), svg_doc(w, 200, inner, 'ISDev seal'))
@@ -138,12 +138,12 @@ def on_square(key, bg, dark, frac):
     return svg_doc(200, 200, g, bg=bg)
 
 
-png(on_disc('seal_bell_small', 32), os.path.join(BRAND, 'favicon-32.png'), 32, 32)
+png(on_disc('seal_bell_key_small', 32), os.path.join(BRAND, 'favicon-32.png'), 32, 32)
 png(on_disc('seal_bell_tiny', 16), os.path.join(BRAND, 'favicon-16.png'), 16, 16)   # fewer, fatter rays so it holds at 16
-png(on_square('seal_bell_small', PAPER, False, 0.80), os.path.join(BRAND, 'apple-touch-icon-180.png'), 180, 180)
-png(on_square('seal_bell_small', PAPER, False, 0.80), os.path.join(BRAND, 'icon-512.png'), 512, 512)
-png(on_square('seal_bell', INK, True, 0.80), os.path.join(BRAND, 'avatar-1080.png'), 1080, 1080)
-png(on_square('seal_bell', PAPER, False, 0.80), os.path.join(BRAND, 'avatar-1080-paper.png'), 1080, 1080)
+png(on_square('seal_bell_key_small', PAPER, False, 0.80), os.path.join(BRAND, 'apple-touch-icon-180.png'), 180, 180)
+png(on_square('seal_bell_key_small', PAPER, False, 0.80), os.path.join(BRAND, 'icon-512.png'), 512, 512)
+png(on_square('seal_bell_key', INK, True, 0.80), os.path.join(BRAND, 'avatar-1080.png'), 1080, 1080)
+png(on_square('seal_bell_key', PAPER, False, 0.80), os.path.join(BRAND, 'avatar-1080-paper.png'), 1080, 1080)
 i32 = Image.open(os.path.join(BRAND, 'favicon-32.png')).convert('RGBA')
 i16 = Image.open(os.path.join(BRAND, 'favicon-16.png')).convert('RGBA')
 i32.save(os.path.join(BRAND, 'favicon.ico'), format='ICO', sizes=[(32, 32), (16, 16)], append_images=[i16])
@@ -204,7 +204,7 @@ def use(key, box):
 
 rows = [
     ('A', 'seal_bell', 'seal_bell_small', 'Option 1 as picked',
-     'The seal as you chose it: the bell fills the middle and the round clapper hangs under it. It is the cleaner and bolder of the two, and it is what the finished files are made from.'),
+     'The seal as you chose it: the bell fills the middle and the round clapper hangs under it. It is the cleaner and bolder of the two. Not picked.'),
     ('B', 'seal_bell_key', 'seal_bell_key_small', 'Option 1 with the key as the clapper',
      'The same seal with Franklin\'s key hanging where the clapper was. The bell had to shrink by about a seventh to make room, and the key is in ink because in marigold it vanished into the rays; it adds the Franklin story, but at small sizes the key reads as a long clapper more than a key.'),
 ]
@@ -227,7 +227,7 @@ compare = f'''<!DOCTYPE html>
 <body>
 <main>
 <h1>ISDev logo: with or without the key</h1>
-<p class="note">You picked the seal with the ringing bell, in marigold. One last choice before it goes everywhere: keep it as it is (A), or hang Franklin's key where the clapper is (B). Same size in both rows. Under each: the mark at 32 pixels and as a 64 pixel profile picture, light and dark, without the rim words. The finished files on the brand sheet are made from A; B can replace them in a few minutes if you prefer it.</p>
+<p class="note">You picked the seal with the ringing bell, in marigold. One last choice before it goes everywhere: keep it as it is (A), or hang Franklin's key where the clapper is (B). Same size in both rows. Under each: the mark at 32 pixels and as a 64 pixel profile picture, light and dark, without the rim words. You picked B: the finished files on the brand sheet are made from it.</p>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 {chr(10).join(symbol(k) for k in ('seal_bell', 'seal_bell_small', 'seal_bell_key', 'seal_bell_key_small'))}
 </defs></svg>
@@ -277,7 +277,7 @@ code {{ font: 13px ui-monospace, Menlo, Consolas, monospace; color: #16181D; }}
 <body>
 <main>
 <h1>ISDev brand sheet</h1>
-<p class="note">Every finished file, made from the seal with the ringing bell in marigold. All of it is in the <code>brand/</code> folder. The words on the seal rim can still change; if they do, every file here can be rebuilt from one script.</p>
+<p class="note">Every finished file, made from the seal with the ringing bell in marigold and Franklin's key as its clapper. All of it is in the <code>brand/</code> folder. The words on the seal rim can still change; if they do, every file here can be rebuilt from one script.</p>
 
 <h2>Colors</h2>
 <ul class="sw">
