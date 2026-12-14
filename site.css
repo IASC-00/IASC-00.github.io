@@ -104,7 +104,7 @@ h1, h2, h3, h4 { font-family: var(--disp); font-weight: 600; line-height: 1.02; 
 @media (max-width: 720px) {
   .nav-links { display: none; }
   .nav-hamburger { display: block; }
-  .nav-cta { display: none; }
+  .nav-cta { padding: 8px 12px; font-size: 0.9rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
