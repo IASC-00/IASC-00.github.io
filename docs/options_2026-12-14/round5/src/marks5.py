@@ -88,6 +88,20 @@ def seal_bell_small():
     return _seal_bell(small_frame(), 82, 0.76)
 
 
+def seal_bell_tiny(rays_n=12):
+    """For 16 px: heavier ring, bigger bell, fewer and fatter rays (rays_n=0 leaves them out)."""
+    c = (100, 100)
+    frame = diff(circle(100, 100, 98), circle(100, 100, 84))
+    yoke, body = bell_parts()
+    place = lambda p: move(scale(p, 0.8, 0.8, 100, 102.5), 0, -2.5)
+    yoke, body = place(yoke), place(body)
+    if not rays_n:
+        return [('k', union(frame, body)), ('a', yoke)]
+    rays = inter(burst(c, rays_n, 14, 140, frac=0.5, a0=15), circle(*c, 76))
+    rays = drop_small(diff(rays, halo(union(yoke, body), G + 3)), 60)
+    return [('k', union(frame, body)), ('a', union(rays, yoke))]
+
+
 # ---------------------------------------------------------------- 4 the bell, refined
 def bell5():
     yoke, body = bell_parts()
@@ -96,6 +110,36 @@ def bell5():
         arcs.append(leaf_arc(100, 113, r, r, 180 - half, 180 + half, w))
         arcs.append(leaf_arc(100, 113, r, r, -half, half, w))
     return [('a', yoke), ('k', body), ('a', union(*arcs))]
+
+
+# ---------------------------------------------------------------- 1 + key: Franklin's key as the clapper
+def _seal_bell_key(frame, R, s, ks, key_role='a'):
+    c = (100, 100)
+    yoke, _ = bell_parts()
+    body = union(bell_body(), rect(93.5, 50, 13, 18, 3))
+    block = 153 * s + (G - 2) + 62 * ks          # yoke top to key bottom
+    top = 100 - block / 2 - 1
+    place = lambda p: move(scale(p, s, s, 100, 15), 0, top - 15)
+    yoke, body = place(yoke), place(body)
+    lip = top + 153 * s
+    key = move(key_shape(ks), 100, lip + (G - 2) + 16 * ks)
+    disc = circle(*c, R)
+    bc = (100, top + (113 - 15) * s)
+    rays = inter(burst(bc, 20, 14, 160, frac=0.44, a0=9), disc)
+    gap = (G - 1) if R < 70 else G
+    rays = drop_small(diff(rays, halo(union(yoke, body, key), gap)), 30)
+    if key_role == 'a':
+        return [('k', union(frame, body)), ('a', union(rays, yoke, key))]
+    return [('k', union(frame, body, key)), ('a', union(rays, yoke))]
+
+
+# The key is drawn in ink: in marigold it disappears into the rays (tried, see key_role='a').
+def seal_bell_key():
+    return _seal_bell_key(seal_frame(), 61, 0.5, 0.48, 'k')
+
+
+def seal_bell_key_small():
+    return _seal_bell_key(small_frame(), 82, 0.66, 0.64, 'k')
 
 
 # ---------------------------------------------------------------- kite and key pieces
@@ -232,6 +276,8 @@ MARKS = {
     'seal_kite': seal_kite, 'seal_kite_small': seal_kite_small,
     'bell5': bell5, 'kite5': kite5, 'bell_key': bell_key, 'kite_bell': kite_bell,
     'seal_all': seal_all, 'seal_all_small': seal_all_small,
+    'seal_bell_key': seal_bell_key, 'seal_bell_key_small': seal_bell_key_small,
+    'seal_bell_tiny': seal_bell_tiny,
 }
 
 if __name__ == '__main__':

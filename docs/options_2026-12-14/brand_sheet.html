@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ISDev brand sheet</title>
+<style>
+@font-face { font-family: 'Bricolage Grotesque'; src: url('../../fonts/bricolage.woff2') format('woff2'); font-weight: 200 800; font-stretch: 75% 100%; }
+@font-face { font-family: 'Newsreader'; src: url('../../fonts/newsreader.woff2') format('woff2'); font-weight: 400 600; }
+body { margin: 0; background: #F6F7F4; color: #16181D; font: 18px/1.5 'Newsreader', serif; }
+main { max-width: 1180px; margin: 0 auto; padding: 48px 24px 96px; }
+h1 { font: 700 44px/1.05 'Bricolage Grotesque', sans-serif; font-stretch: 85%; margin: 0 0 8px; }
+h2 { font: 700 26px/1.1 'Bricolage Grotesque', sans-serif; font-stretch: 85%; margin: 56px 0 6px; padding-top: 24px; border-top: 1px solid #CDD2CB; }
+p.note { color: #545A61; margin: 0 0 24px; max-width: 760px; }
+figure { margin: 0 0 28px; }
+figure img { display: block; max-width: 100%; height: auto; }
+figcaption { font-size: 14px; line-height: 1.4; color: #545A61; margin-top: 8px; }
+code { font: 13px ui-monospace, Menlo, Consolas, monospace; color: #16181D; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.row { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-end; }
+.pad { padding: 36px; box-sizing: border-box; }
+.onpaper img { background: #F6F7F4; box-shadow: inset 0 0 0 1px #CDD2CB; outline: 1px solid #CDD2CB; }
+.onink img { background: #16181D; }
+.sw { display: flex; flex-wrap: wrap; gap: 16px; margin: 0 0 8px; padding: 0; list-style: none; font-size: 14px; color: #545A61; }
+.sw li span { display: block; width: 120px; height: 64px; margin-bottom: 6px; box-shadow: inset 0 0 0 1px #CDD2CB; }
+@media (max-width: 800px) { .two { grid-template-columns: 1fr; } h1 { font-size: 34px; } .pad { padding: 20px; } }
+</style>
+</head>
+<body>
+<main>
+<h1>ISDev brand sheet</h1>
+<p class="note">Every finished file, made from the seal with the ringing bell in marigold. All of it is in the <code>brand/</code> folder. The words on the seal rim can still change; if they do, every file here can be rebuilt from one script.</p>
+
+<h2>Colors</h2>
+<ul class="sw">
+<li><span style="background:#16181D"></span>Ink #16181D</li>
+<li><span style="background:#F6F7F4"></span>Paper #F6F7F4</li>
+<li><span style="background:#E8A33D"></span>Marigold #E8A33D</li>
+<li><span style="background:#545A61"></span>Graphite #545A61</li>
+</ul>
+
+<h2>Logo with the name</h2>
+<div class="two">
+<figure class="onpaper"><img src="../../brand/lockup-light.svg" alt="" style="padding:36px;box-sizing:border-box;width:100%"><figcaption><code>lockup-light.svg</code> for light backgrounds</figcaption></figure>
+<figure class="onink"><img src="../../brand/lockup-dark.svg" alt="" style="padding:36px;box-sizing:border-box;width:100%"><figcaption><code>lockup-dark.svg</code> for dark backgrounds</figcaption></figure>
+</div>
+
+<h2>Seal</h2>
+<div class="row">
+<figure class=""><img src="../../brand/seal.svg" alt="" style="width:220px"><figcaption><code>seal.svg</code> full seal</figcaption></figure>
+<figure class="onink"><img src="../../brand/seal-dark.svg" alt="" style="width:220px;padding:16px;box-sizing:content-box"><figcaption><code>seal-dark.svg</code> full seal, dark</figcaption></figure>
+<figure class=""><img src="../../brand/seal-small.svg" alt="" style="width:120px"><figcaption><code>seal-small.svg</code> without words, for small sizes</figcaption></figure>
+<figure class="onink"><img src="../../brand/seal-small-dark.svg" alt="" style="width:120px;padding:16px;box-sizing:content-box"><figcaption><code>seal-small-dark.svg</code> without words, dark</figcaption></figure>
+</div>
+
+<h2>Icons</h2>
+<p class="note">Shown at their real size, except the two large ones.</p>
+<div class="row">
+<figure class=""><img src="../../brand/favicon-16.png" alt="" style="width:16px"><figcaption><code>favicon-16.png</code> 16</figcaption></figure>
+<figure class=""><img src="../../brand/favicon-32.png" alt="" style="width:32px"><figcaption><code>favicon-32.png</code> 32</figcaption></figure>
+<figure class=""><img src="../../brand/favicon.ico" alt="" style="width:32px"><figcaption><code>favicon.ico</code> 16 + 32</figcaption></figure>
+<figure class=""><img src="../../brand/apple-touch-icon-180.png" alt="" style="width:180px"><figcaption><code>apple-touch-icon-180.png</code> 180</figcaption></figure>
+<figure class=""><img src="../../brand/icon-512.png" alt="" style="width:180px"><figcaption><code>icon-512.png</code> 512, shown at 180</figcaption></figure>
+</div>
+<div class="row">
+<figure><span style="display:inline-flex;gap:10px;align-items:center;background:#DEE1E6;padding:8px 14px;border-radius:8px 8px 0 0;font:13px sans-serif;color:#16181D"><img src="../../brand/favicon-16.png" alt="" style="width:16px">ISDev</span><span style="display:inline-flex;gap:10px;align-items:center;background:#202124;padding:8px 14px;border-radius:8px 8px 0 0;font:13px sans-serif;color:#E8EAED;margin-left:8px"><img src="../../brand/favicon-16.png" alt="" style="width:16px">ISDev</span><figcaption>The 16 pixel icon on a light and a dark browser tab</figcaption></figure>
+</div>
+
+<h2>Profile picture</h2>
+<div class="row">
+<figure class=""><img src="../../brand/avatar-1080.png" alt="" style="width:240px"><figcaption><code>avatar-1080.png</code> on ink (use this one), shown at 240</figcaption></figure>
+<figure><img src="../../brand/avatar-1080.png" alt="" style="width:96px;border-radius:50%"><figcaption>cropped to a circle at 96</figcaption></figure>
+<figure><img src="../../brand/avatar-1080.png" alt="" style="width:48px;border-radius:50%"><figcaption>at 48</figcaption></figure>
+<figure class=""><img src="../../brand/avatar-1080-paper.png" alt="" style="width:240px;outline:1px solid #CDD2CB"><figcaption><code>avatar-1080-paper.png</code> on paper (spare), shown at 240</figcaption></figure>
+<figure><img src="../../brand/avatar-1080-paper.png" alt="" style="width:48px;border-radius:50%;outline:1px solid #CDD2CB"><figcaption>at 48</figcaption></figure>
+</div>
+
+<h2>Link preview image</h2>
+<figure class=""><img src="../../brand/og-image-1200x630.png" alt="" style="width:600px;outline:1px solid #CDD2CB"><figcaption><code>og-image-1200x630.png</code> shown when a page is shared</figcaption></figure>
+
+<h2>Banners</h2>
+<p class="note">Threads and Instagram use the profile picture only. The words sit where each site leaves them uncovered: clear of the profile photo on LinkedIn and X, in the middle on Facebook, and inside YouTube's center strip.</p>
+<figure class=""><img src="../../brand/banners/linkedin-1584x396.png" alt="" style=""><figcaption><code>banners/linkedin-1584x396.png</code> LinkedIn</figcaption></figure>
+<figure class=""><img src="../../brand/banners/x-1500x500.png" alt="" style=""><figcaption><code>banners/x-1500x500.png</code> X</figcaption></figure>
+<figure class=""><img src="../../brand/banners/facebook-1640x624.png" alt="" style=""><figcaption><code>banners/facebook-1640x624.png</code> Facebook</figcaption></figure>
+<figure class=""><img src="../../brand/banners/youtube-2560x1440.png" alt="" style=""><figcaption><code>banners/youtube-2560x1440.png</code> YouTube (phones and desktop show only the middle strip)</figcaption></figure>
+</main>
+</body>
+</html>
