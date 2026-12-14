@@ -85,22 +85,22 @@
 <!-- Hero: the name is the image -->
 <section class="hero frame" aria-labelledby="hero-name">
   <p class="hero-role">Marketing and operations, Philadelphia</p>
-  <h1 class="hero-name" id="hero-name"><span class="hn-line"><span>Ian</span></span> <span class="hn-line"><span>Swain</span></span></h1>
-  <div class="hero-cols grid">
-    <p class="hero-intro">I plan, make and schedule content across social, video, email and the web, then use the numbers to decide what comes next. Before that: fourteen years in retail management, event promotion and operations.</p>
-    <div class="hero-open">
+  <div class="hero-top">
+    <h1 class="hero-name" id="hero-name"><span class="hn-line"><span>Ian</span></span> <span class="hn-line"><span>Swain</span></span></h1>
+    <div class="hero-side">
       <p class="open-line"><span class="dot" aria-hidden="true"></span>Open to full-time marketing and operations roles in Philadelphia.</p>
       <div class="hero-actions">
         <a href="/resume.html" class="btn btn-solid" data-goatcounter-click="hero-resume">Résumé</a>
         <a href="/resume.pdf" class="btn btn-line" download data-goatcounter-click="hero-resume-pdf">Download PDF</a>
       </div>
+      <ul class="hero-contact">
+        <li><a href="mailto:iswaindev@proton.me">iswaindev@proton.me</a></li>
+        <li><a href="tel:+12158681192">(215) 868-1192</a></li>
+        <li><a href="https://www.linkedin.com/in/ian-swain-978326101" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      </ul>
     </div>
-    <ul class="hero-contact">
-      <li><a href="mailto:iswaindev@proton.me">iswaindev@proton.me</a></li>
-      <li><a href="tel:+12158681192">(215) 868-1192</a></li>
-      <li><a href="https://www.linkedin.com/in/ian-swain-978326101" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-    </ul>
   </div>
+  <p class="hero-intro">I plan, make and schedule content across social, video, email and the web, then use the numbers to decide what comes next. Before that: fourteen years in retail management, event promotion and operations.</p>
 </section>
 
 <!-- Flagship: Known Orbits -->
@@ -285,40 +285,37 @@
 </section>
 
 <!-- Services, below the portfolio -->
-<section class="sec" id="services" aria-labelledby="svc-title">
-  <div class="frame grid">
-    <div class="sec-head">
+<section class="sec svc-band" id="services" aria-labelledby="svc-title">
+  <div class="frame">
+    <div class="svc-top">
       <h2 id="svc-title">Services</h2>
       <p>I also take on independent projects for small businesses. Every quote is custom.</p>
     </div>
-    <div class="sec-body">
-      <dl class="svc">
-        <div><dt>Social media and content</dt><dd>Content calendars, short-form video, scheduling across platforms, captions, and a plain report on what worked.</dd></div>
-        <div><dt>Websites and site care</dt><dd>New sites and rebuilds, then hosting, updates, site backups and security basics.</dd></div>
-        <div><dt>Email and newsletters</dt><dd>Newsletter setup, campaigns and the landing pages they point to.</dd></div>
-        <div><dt>Analytics and reporting</dt><dd>Tracking set up properly, and a short report that says what to do next.</dd></div>
-        <div><dt>Operations tools</dt><dd>Dashboards, records and automated reporting built around how your team already works.</dd></div>
-      </dl>
-      <div class="xp-actions">
-        <a href="/intake.html" class="btn btn-line" data-goatcounter-click="services-start-project">Start a project</a>
-      </div>
-    </div>
+    <dl class="svc">
+      <div><dt>Social media and content</dt><dd>Content calendars, short-form video, scheduling across platforms, captions, and a plain report on what worked.</dd></div>
+      <div><dt>Websites and site care</dt><dd>New sites and rebuilds, then hosting, updates, site backups and security basics.</dd></div>
+      <div><dt>Email and newsletters</dt><dd>Newsletter setup, campaigns and the landing pages they point to.</dd></div>
+      <div><dt>Analytics and reporting</dt><dd>Tracking set up properly, and a short report that says what to do next.</dd></div>
+      <div><dt>Operations tools</dt><dd>Dashboards, records and automated reporting built around how your team already works.</dd></div>
+      <div class="svc-cta"><dt>Have a project</dt><dd><a href="/intake.html" class="btn btn-line" data-goatcounter-click="services-start-project">Start a project</a></dd></div>
+    </dl>
   </div>
 </section>
 
-<!-- Contact -->
-<section class="sec contact" id="contact" aria-labelledby="contact-title">
-  <div class="frame grid">
-    <div class="sec-head">
-      <h2 id="contact-title">Get in touch</h2>
-      <p>For a role, a project or a question.</p>
-      <ul class="contact-list">
-        <li><a href="mailto:iswaindev@proton.me" data-goatcounter-click="contact-email">iswaindev@proton.me</a></li>
-        <li><a href="tel:+12158681192">(215) 868-1192</a></li>
-        <li><a href="https://www.linkedin.com/in/ian-swain-978326101" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-      </ul>
-    </div>
-    <form class="sec-body form" action="https://formspree.io/f/mzdaldva" method="POST">
+<!-- Contact: one large line, then the form -->
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="frame">
+    <h2 id="contact-title" class="contact-kicker">Get in touch, for a role, a project or a question</h2>
+    <p class="contact-big"><a href="mailto:iswaindev@proton.me" data-goatcounter-click="contact-email">iswaindev@proton.me</a></p>
+    <ul class="contact-list">
+      <li><a href="tel:+12158681192">(215) 868-1192</a></li>
+      <li><a href="https://www.linkedin.com/in/ian-swain-978326101" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a href="/resume.pdf" download>Résumé (PDF)</a></li>
+    </ul>
+  </div>
+  <div class="frame grid contact-form-row">
+    <p class="contact-note">Or send a message here. It comes straight to my inbox.</p>
+    <form class="form" action="https://formspree.io/f/mzdaldva" method="POST">
       <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="form-row">
         <div class="form-field"><label for="n">Name</label><input id="n" type="text" name="name" required autocomplete="name"></div>

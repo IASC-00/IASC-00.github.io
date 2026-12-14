@@ -163,7 +163,7 @@ def render_page(cs: CaseStudy, template: str) -> str:
         )
     else:
         source_html = (
-            '<span class="work-private">Private — walkthrough on request</span>'
+            '<span class="work-private">Private, walkthrough on request</span>'
         )
 
     return (
