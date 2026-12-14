@@ -1,6 +1,6 @@
-/* site.css: the iswain.dev system (résumé + services + portfolio rebrand, 14 Dec 2026).
-   Used by index.html, resume.html and the /work pages. Tokens first, then pieces.
-   Design notes: docs/brief_ian_2026-12-14.md */
+/* site.css: the ISDev / iswain.dev system (rebrand of 14 Dec 2026: seal logo, marigold accent).
+   Used by every page that carries the shared header. Tokens first, then pieces.
+   Brief: docs/brief_ian_2026-12-14.md. Brand rules: AGENTS.md. */
 
 @font-face { font-family: 'Bricolage Grotesque'; src: url('/fonts/bricolage.woff2') format('woff2');
   font-weight: 200 800; font-stretch: 75% 100%; font-style: normal; font-display: swap; }
@@ -15,12 +15,12 @@
   --paper: #F6F7F4;
   --ink: #16181D;
   --graphite: #545A61;
-  --green: #2C6646;
-  --rule: #CDD2CB;
-  --night: #05070C;
+  --accent: #E8A33D;                 /* marigold: about 10% of any screen; never body text on paper */
+  --rule: #D3D5D0;
+  --tint: #ECEDE8;                   /* paper, one step down: the contact band */
+  --night: #05070C;                  /* Known Orbits spread only */
   --night-tx: #E9ECE6;
-  --night-dim: #9AA19A;
-  --night-green: #A3CF9B;
+  --night-dim: #A2A7AD;
 
   --disp: 'Bricolage Grotesque', 'Arial Narrow', system-ui, sans-serif;
   --text: 'Newsreader', Georgia, 'Times New Roman', serif;
@@ -39,9 +39,9 @@ body {
   overflow-x: hidden;
 }
 img { max-width: 100%; height: auto; display: block; }
-a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
-a:hover { color: var(--green); }
-:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 2px; }
+a { color: inherit; text-decoration-thickness: 2px; text-decoration-color: var(--accent); text-underline-offset: 0.2em; }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
 .skip { position: absolute; left: -9999px; top: 0; background: var(--ink); color: var(--paper); padding: 10px 16px; z-index: 300; font-family: var(--disp); }
 .skip:focus { left: 12px; top: 12px; }
 
@@ -56,13 +56,15 @@ h1, h2, h3, h4 { font-family: var(--disp); font-weight: 600; line-height: 1.02; 
 .nav { position: sticky; top: 0; z-index: 100; background: rgba(246,247,244,0.94);
   backdrop-filter: saturate(1.2) blur(10px); -webkit-backdrop-filter: saturate(1.2) blur(10px);
   border-bottom: 1px solid var(--rule); }
-.nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 60px; }
-.nav-logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--disp); font-weight: 700; font-stretch: 80%; font-size: 1.2rem; letter-spacing: -0.02em; white-space: nowrap; }
+.nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 64px; }
+.nav-logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--disp); font-weight: 800; font-size: 1.3rem; letter-spacing: -0.02em; white-space: nowrap; }
+.nav-logo img { width: 38px; height: 38px; }
 .nav-links { display: flex; gap: clamp(18px, 2.4vw, 34px); list-style: none; font-family: var(--disp); font-size: 0.95rem; }
 .nav-links a { text-decoration: none; color: var(--graphite); }
-.nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--ink); }
+.nav-links a:hover { color: var(--ink); }
+.nav-links a[aria-current="page"] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 0.5em; }
 .nav-cta { font-family: var(--disp); font-weight: 600; font-size: 0.95rem; text-decoration: none; color: var(--paper); background: var(--ink); padding: 9px 16px; border-radius: 3px; white-space: nowrap; }
-.nav-cta:hover { background: var(--green); color: var(--paper); }
+.nav-cta:hover { background: var(--accent); color: var(--ink); }
 .nav-right { display: flex; align-items: center; gap: 18px; }
 .nav-hamburger { display: none; width: 44px; height: 44px; background: none; border: 0; cursor: pointer; position: relative; }
 .nav-hamburger span { position: absolute; left: 11px; right: 11px; height: 2px; background: var(--ink); transition: transform .2s, opacity .2s; }
@@ -70,7 +72,7 @@ h1, h2, h3, h4 { font-family: var(--disp); font-weight: 600; line-height: 1.02; 
 .nav-hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
 .nav-hamburger.open span:nth-child(2) { opacity: 0; }
 .nav-hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
-.nav-mobile { display: none; position: fixed; top: 60px; left: 0; right: 0; z-index: 99; background: var(--paper); border-bottom: 1px solid var(--rule); padding: 8px var(--gx) 20px; }
+.nav-mobile { display: none; position: fixed; top: 64px; left: 0; right: 0; z-index: 99; background: var(--paper); border-bottom: 1px solid var(--rule); padding: 8px var(--gx) 20px; }
 .nav-mobile.open { display: flex; flex-direction: column; }
 .nav-mobile a { font-family: var(--disp); font-size: 1.35rem; text-decoration: none; padding: 12px 0; border-bottom: 1px solid var(--rule); }
 .nav-mobile a:last-child { border-bottom: 0; }
@@ -78,9 +80,9 @@ h1, h2, h3, h4 { font-family: var(--disp); font-weight: 600; line-height: 1.02; 
 /* ── Buttons ── */
 .btn { display: inline-flex; align-items: center; gap: 10px; font-family: var(--disp); font-weight: 600; font-size: 1rem; text-decoration: none; padding: 14px 22px; border-radius: 3px; border: 1px solid var(--ink); cursor: pointer; line-height: 1; min-height: 48px; }
 .btn-solid { background: var(--ink); color: var(--paper); }
-.btn-solid:hover { background: var(--green); border-color: var(--green); color: var(--paper); }
+.btn-solid:hover { background: var(--accent); border-color: var(--accent); color: var(--ink); }
 .btn-line { background: transparent; color: var(--ink); }
-.btn-line:hover { border-color: var(--green); color: var(--green); }
+.btn-line:hover { border-color: var(--accent); background: var(--accent); }
 
 /* ── Section heads: a short title and one quiet line ── */
 .sec { padding-top: var(--sec); padding-bottom: var(--sec); }
@@ -90,14 +92,19 @@ h1, h2, h3, h4 { font-family: var(--disp); font-weight: 600; line-height: 1.02; 
 .sec-head p { color: var(--graphite); margin-top: 14px; max-width: 30ch; font-size: 1.05rem; }
 .sec-body { grid-column: 5 / span 8; }
 
-/* ── Footer ── */
-.foot { border-top: 1px solid var(--rule); padding: 28px 0 36px; font-family: var(--disp); font-size: 0.95rem; color: var(--graphite); }
-.foot .frame { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 14px 28px; }
-.footer-links { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+/* ── Footer: the full lockup, every page's links, one quiet line ── */
+.foot { border-top: 1px solid var(--rule); padding: 40px 0 44px; font-family: var(--disp); font-size: 0.95rem; color: var(--graphite); }
+.foot .frame { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 28px var(--col-gap); align-items: start; }
+.foot-logo { display: inline-block; }
+.foot-logo img { width: 230px; height: auto; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 8px 22px; padding-top: 10px; }
 .footer-links a { text-decoration: none; }
-.footer-links a:hover { text-decoration: underline; }
+.footer-links a:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); }
+.foot-line { grid-column: 1 / -1; border-top: 1px solid var(--rule); padding-top: 18px; }
+.foot-line a { text-decoration: none; }
 
 @media (max-width: 900px) {
+  .foot .frame { grid-template-columns: 1fr; }
   .sec-head, .sec-body { grid-column: 1 / -1; }
   .sec-body { margin-top: 36px; }
 }
@@ -105,7 +112,19 @@ h1, h2, h3, h4 { font-family: var(--disp); font-weight: 600; line-height: 1.02; 
   .nav-links { display: none; }
   .nav-hamburger { display: block; }
   .nav-cta { padding: 8px 12px; font-size: 0.9rem; }
+  .nav-logo span { font-size: 1.15rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ── Older dark pages (notes, legal, intake, thank-you) keep their own body styles under
+   body.legacy; these rules stop their element selectors leaking into the shared header and footer. ── */
+.legacy .nav, .legacy .foot { line-height: 1.6; text-align: left; letter-spacing: normal; }
+.legacy .nav ul, .legacy .foot ul { padding: 0; margin: 0; }
+.legacy .nav li { font-size: inherit; margin: 0; color: inherit; }
+.legacy .nav-logo, .legacy .nav-mobile a { color: var(--ink); }
+.legacy .nav-links a, .legacy .foot a { color: var(--graphite); }
+.legacy .foot { margin-top: 0; background: var(--paper); color: var(--graphite); font-size: 0.95rem; }
+.legacy .foot p { font-size: 0.95rem; color: var(--graphite); margin: 0; }
+.legacy > .nav, .legacy > .foot { align-self: stretch; width: 100%; }
