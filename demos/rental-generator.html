@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rental Listing Description Generator — iswain.dev</title>
+<title>Rental Listing Description Generator | iswain.dev</title>
 <link rel="canonical" href="https://www.iswain.dev/demos/rental-generator.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -134,7 +134,7 @@
 <body>
 
 <div class="top-bar">
-  Built by <a href="https://www.iswain.dev">iswain.dev</a> — custom tools for property managers &amp; landlords
+  Built by <a href="https://www.iswain.dev">iswain.dev</a> - custom tools for property managers &amp; landlords
 </div>
 
 <nav>
@@ -334,7 +334,7 @@
       </div>
     </div>
     <div class="listing-card" id="listingCard"></div>
-    <p class="demo-note"><strong>This is a demonstration.</strong> Each generation produces different copy from the same inputs. A custom-built version connects to a language model for richer, more varied output — tuned to your property's voice, platform, and tenant profile.</p>
+    <p class="demo-note"><strong>This is a demonstration.</strong> Each generation produces different copy from the same inputs. A custom-built version connects to a language model for richer, more varied output, tuned to your property's voice, platform, and tenant profile.</p>
   </div>
 
 </div>
@@ -361,7 +361,7 @@ const HOOD = {
     vibe: ['one of Philadelphia\'s most energetic neighborhoods', 'Philly\'s creative and cultural hub', 'the city\'s most talked-about rental market'],
     lifestyle: ['surrounded by independent coffee shops, craft breweries, and music venues', 'walkable to everything Fishtown is known for', 'steps from the neighborhood\'s galleries, restaurants, and nightlife'],
     renter: ['creative professionals and young couples', 'renters who want to be at the center of the action', 'those who want neighborhood character with strong transit access'],
-    urgency: ['Fishtown rentals at this price point move quickly.', 'Units like this rarely stay available long.', 'Don\'t wait — schedule your tour today.'],
+    urgency: ['Fishtown rentals at this price point move quickly.', 'Units like this rarely stay available long.', 'Don\'t wait, schedule your tour today.'],
   },
   'South Philly': {
     vibe: ['classic Philadelphia at its most authentic', 'a neighborhood with real roots and real character', 'one of the city\'s most community-driven neighborhoods'],
@@ -379,7 +379,7 @@ const HOOD = {
     vibe: ['a neighborhood that keeps getting better', 'one of Philadelphia\'s most exciting rental markets', 'where art, food, and community converge north of Old City'],
     lifestyle: ['walkable to craft breweries, great restaurants, and SEPTA access', 'close to the NoLibs dining scene and Piazza at Schmidt\'s', 'surrounded by the energy that has defined this neighborhood for a decade'],
     renter: ['young professionals and creative types', 'renters who got priced out of Fishtown and landed somewhere just as good', 'those who want neighborhood character with room to breathe'],
-    urgency: ['NoLibs rentals don\'t stay open long.', 'Schedule your tour before this one is leased.', 'This neighborhood keeps drawing interest — move fast.'],
+    urgency: ['NoLibs rentals don\'t stay open long.', 'Schedule your tour before this one is leased.', 'This neighborhood keeps drawing interest, move fast.'],
   },
   'Old City': {
     vibe: ['Philadelphia\'s most historic and storied neighborhood', 'cobblestone streets and centuries of character', 'a neighborhood unlike any other in the city'],
@@ -427,7 +427,7 @@ const HOOD = {
     vibe: ['a neighborhood with Main Street energy and the Schuylkill at its doorstep', 'one of the city\'s most distinct and walkable communities', 'where city living meets genuine outdoor access'],
     lifestyle: ['steps from Main Street\'s restaurants and shops, with the canal trail just outside', 'walkable to Manayunk\'s lively commercial strip and towpath access', 'with the Wissahickon Valley and Schuylkill River practically in your backyard'],
     renter: ['active renters who want walkability and outdoor recreation', 'those who want neighborhood character with strong transit connections', 'renters who want to be part of a genuine community'],
-    urgency: ['Manayunk rentals at this price go quickly.', 'Schedule your tour before this one is gone.', 'Don\'t wait — units here move fast.'],
+    urgency: ['Manayunk rentals at this price go quickly.', 'Schedule your tour before this one is gone.', 'Don\'t wait, units here move fast.'],
   },
   'Chestnut Hill': {
     vibe: ['one of Philadelphia\'s most beautiful and sought-after communities', 'a neighborhood that feels like a destination in itself', 'the city\'s most picturesque residential enclave'],
@@ -439,7 +439,7 @@ const HOOD = {
     vibe: ['a vibrant and diverse community with deep roots and genuine energy', 'one of Philadelphia\'s most dynamic and accessible neighborhoods', 'a neighborhood with a culture and walkability that keeps people loyal'],
     lifestyle: ['close to Penn, Drexel, and SEPTA\'s Market-Frankford line', 'walkable to Baltimore Avenue\'s restaurants, coffee shops, and local businesses', 'with easy access to University City, Center City, and beyond'],
     renter: ['students, academics, and young professionals', 'renters who want value, access, and neighborhood character', 'those drawn to West Philly\'s community-driven culture'],
-    urgency: ['West Philly rentals at this price don\'t last.', 'Schedule your tour before this one is gone.', 'Move fast — units here go quickly.'],
+    urgency: ['West Philly rentals at this price don\'t last.', 'Schedule your tour before this one is gone.', 'Move fast, units here go quickly.'],
   },
   'Capitol Hill DC': {
     vibe: ['one of DC\'s most historically rich and walkable neighborhoods', 'the heart of Washington\'s most beloved residential corridor', 'steps from the Capitol, Eastern Market, and Barracks Row'],
@@ -469,7 +469,7 @@ const HOOD = {
     vibe: ['one of DC\'s most beautiful and sought-after neighborhoods', 'a Victorian-era neighborhood that combines elegance with modern energy', 'steps from 14th Street\'s renowned restaurant and bar corridor'],
     lifestyle: ['walkable to Logan Circle Park, 14th Street dining, and P Street shops', 'in one of the most desirable addresses in all of Northwest DC', 'steps from the best the city\'s dining scene has to offer'],
     renter: ['professionals who want the best address in the city', 'renters who want walkability, parks, and world-class dining from one location', 'those who know Logan Circle is one of DC\'s premier residential neighborhoods'],
-    urgency: ['Logan Circle rentals at this price don\'t come up often.', 'Schedule your showing now.', 'Act quickly — units here go very fast.'],
+    urgency: ['Logan Circle rentals at this price don\'t come up often.', 'Schedule your showing now.', 'Act quickly, units here go very fast.'],
   },
   'Shaw DC': {
     vibe: ['a neighborhood with deep history and serious current energy', 'one of DC\'s most dynamic and fast-moving communities', 'where historic character meets the city\'s best new restaurant openings'],
@@ -478,13 +478,13 @@ const HOOD = {
     urgency: ['Shaw rentals at this price go quickly.', 'Schedule your tour now.', 'Units here don\'t stay available long.'],
   },
   'U Street DC': {
-    vibe: ['the legendary U Street Corridor — DC\'s cultural and musical heartbeat', 'a neighborhood with more history per block than almost anywhere in the city', 'one of Washington\'s most exciting places to live right now'],
+    vibe: ['the legendary U Street Corridor, DC\'s cultural and musical heartbeat', 'a neighborhood with more history per block than almost anywhere in the city', 'one of Washington\'s most exciting places to live right now'],
     lifestyle: ['steps from U Street\'s restaurants, live music venues, and iconic spots', 'walkable to two Metro lines and the neighborhood\'s nonstop dining scene', 'in one of DC\'s most celebrated and continuously evolving communities'],
     renter: ['music enthusiasts, creatives, and urban professionals', 'those who want to live in DC\'s most culturally rich corridor', 'renters who want walkability and neighborhood character above all else'],
     urgency: ['U Street rentals at this price move fast.', 'Schedule your showing today.', 'Don\'t let this one pass.'],
   },
   'Bethesda MD': {
-    vibe: ['one of the DC metro\'s most desirable and walkable communities', 'a suburb that lives like a city — with dining, retail, and transit to prove it', 'Maryland\'s premier residential address with direct Metro access to DC'],
+    vibe: ['one of the DC metro\'s most desirable and walkable communities', 'a suburb that lives like a city, with dining, retail, and transit to prove it', 'Maryland\'s premier residential address with direct Metro access to DC'],
     lifestyle: ['steps from Bethesda Row\'s restaurants, shops, and farmers market', 'walkable to the Red Line Metro and the best of downtown Bethesda', 'in a community that offers everything without requiring a commute into the city'],
     renter: ['professionals, families, and Metro-dependent commuters', 'those who want upscale suburban living with true walkability', 'renters who need easy DC access without the DC price tag'],
     urgency: ['Bethesda rentals at this price move fast.', 'Schedule your tour today.', 'This level of unit in this neighborhood doesn\'t stay available long.'],
@@ -493,7 +493,7 @@ const HOOD = {
     vibe: ['one of Maryland\'s most diverse and dynamic communities', 'a city that keeps reinventing itself just outside the DC line', 'a transit-rich community with serious neighborhood energy'],
     lifestyle: ['steps from the Silver Spring Metro, Whole Foods, and a growing dining scene', 'walkable to Ellsworth Drive\'s restaurants, shops, and weekend markets', 'with easy Red Line access to DC and the broader metro area'],
     renter: ['commuters, young families, and value-focused renters', 'those who want Metro access and neighborhood character in one package', 'renters who recognize Silver Spring as one of the best values in the DMV'],
-    urgency: ['Silver Spring rentals at this price go quickly.', 'Schedule your showing today.', 'Don\'t wait — units here move fast.'],
+    urgency: ['Silver Spring rentals at this price go quickly.', 'Schedule your showing today.', 'Don\'t wait, units here move fast.'],
   },
   'Rockville MD': {
     vibe: ['a well-established Maryland suburb with genuine amenity and easy Metro access', 'one of the most family-friendly communities in the DMV', 'a city that offers space, access, and community in equal measure'],
@@ -526,37 +526,37 @@ const HOOD = {
     urgency: ['Hampden rentals at this price go fast.', 'Schedule your showing today.', 'Don\'t miss this one.'],
   },
   'Arlington VA': {
-    vibe: ['one of Northern Virginia\'s most dynamic and transit-connected communities', 'an urban suburb that lives like a city — with walkability to prove it', 'Metro-accessible, well-resourced, and consistently in demand'],
+    vibe: ['one of Northern Virginia\'s most dynamic and transit-connected communities', 'an urban suburb that lives like a city, with walkability to prove it', 'Metro-accessible, well-resourced, and consistently in demand'],
     lifestyle: ['steps from Clarendon, Ballston, or Rosslyn Metro stations depending on location', 'walkable to Arlington\'s growing restaurant corridor, parks, and retail', 'with direct Metro access to DC and the broader Virginia and Maryland corridor'],
     renter: ['DC-area commuters, federal workers, and young professionals', 'those who want Northern Virginia\'s best transit access and walkability in one package', 'renters who want city-level convenience with suburban space'],
-    urgency: ['Arlington rentals at this price move quickly.', 'Schedule your tour now.', 'Don\'t wait — well-located units here go fast.'],
+    urgency: ['Arlington rentals at this price move quickly.', 'Schedule your tour now.', 'Don\'t wait, well-located units here go fast.'],
   },
   'Alexandria VA': {
-    vibe: ['one of the DC metro\'s most charming and storied communities', 'Old Town Alexandria — cobblestone streets and genuine colonial character', 'a city that has been desirable for centuries and shows no signs of changing'],
+    vibe: ['one of the DC metro\'s most charming and storied communities', 'Old Town Alexandria, cobblestone streets and genuine colonial character', 'a city that has been desirable for centuries and shows no signs of changing'],
     lifestyle: ['steps from King Street\'s restaurants, waterfront parks, and the Metro', 'walkable to Old Town\'s boutiques, galleries, and waterfront', 'with easy access to DC via Metro or the GW Parkway'],
     renter: ['federal workers, professionals, and those drawn to Old Town\'s singular character', 'renters who want charm, walkability, and DC access in one address', 'those who want the best of Northern Virginia\'s historic residential market'],
     urgency: ['Alexandria rentals at this price don\'t stay available long.', 'Schedule your showing now.', 'Units like this here move fast.'],
   },
   'McLean VA': {
-    vibe: ['one of Northern Virginia\'s most prestigious and well-resourced communities', 'an address that signals arrival — quiet, spacious, and consistently in demand', 'the DC metro\'s premier suburban residential market'],
+    vibe: ['one of Northern Virginia\'s most prestigious and well-resourced communities', 'an address that signals arrival, quiet, spacious, and consistently in demand', 'the DC metro\'s premier suburban residential market'],
     lifestyle: ['close to Tysons Corner, the Silver Line Metro, and major Northern Virginia employers', 'with excellent schools, green space, and the convenience of Tysons\' retail and dining', 'in a community that consistently ranks among the region\'s most desirable places to live'],
     renter: ['senior professionals, executives, and families with high standards', 'those who want the region\'s finest suburban living with Metro access', 'renters for whom quality, space, and prestige define the search'],
     urgency: ['McLean rentals at this level go quickly to serious renters.', 'Schedule your tour now.', 'This won\'t last long.'],
   },
   'Richmond VA': {
-    vibe: ['one of the South\'s most underrated and exciting cities', 'a city with real history, real culture, and a food scene that keeps winning national attention', 'Virginia\'s capital — and one of the East Coast\'s best-kept residential secrets'],
+    vibe: ['one of the South\'s most underrated and exciting cities', 'a city with real history, real culture, and a food scene that keeps winning national attention', 'Virginia\'s capital, and one of the East Coast\'s best-kept residential secrets'],
     lifestyle: ['close to Carytown\'s shops and restaurants, Scott\'s Addition\'s breweries, or the Fan\'s historic architecture depending on location', 'walkable to Richmond\'s growing dining, arts, and outdoor recreation scene', 'with the James River and the city\'s rail trail system practically outside your door'],
     renter: ['young professionals, VCU and UofR affiliates, and anyone priced out of DC who discovered Richmond first', 'those who want a genuine city experience at a fraction of Northern Virginia prices', 'renters who value food, culture, and outdoor access in equal measure'],
-    urgency: ['Richmond rentals at this price move fast.', 'Schedule your tour before this one is gone.', 'Don\'t sleep on this — units here go quickly.'],
+    urgency: ['Richmond rentals at this price move fast.', 'Schedule your tour before this one is gone.', 'Don\'t sleep on this, units here go quickly.'],
   },
 };
 
 const AMENITY_PHRASES = {
-  'in-unit washer/dryer':       ['in-unit washer/dryer — no trips to the laundromat', 'the convenience of in-unit laundry', 'a full washer/dryer right in the unit'],
-  'dishwasher':                 ['a dishwasher that makes daily life easier', 'a full dishwasher included', 'dishwasher — a detail that matters'],
-  'central A/C':                ['central air conditioning throughout', 'full central A/C — rare at this price point', 'central cooling on every level'],
+  'in-unit washer/dryer':       ['in-unit washer/dryer, no trips to the laundromat', 'the convenience of in-unit laundry', 'a full washer/dryer right in the unit'],
+  'dishwasher':                 ['a dishwasher that makes daily life easier', 'a full dishwasher included', 'dishwasher, a detail that matters'],
+  'central A/C':                ['central air conditioning throughout', 'full central A/C, rare at this price point', 'central cooling on every level'],
   'hardwood floors':            ['original hardwood floors in excellent condition', 'warm hardwood floors that run throughout', 'hardwood floors that photograph beautifully and live even better'],
-  'private outdoor space':      ['private outdoor space — patio, deck, or yard', 'dedicated outdoor space that\'s yours alone', 'a private outdoor area for morning coffee or evening unwinding'],
+  'private outdoor space':      ['private outdoor space, patio, deck, or yard', 'dedicated outdoor space that\'s yours alone', 'a private outdoor area for morning coffee or evening unwinding'],
   'updated kitchen':            ['a fully renovated kitchen with modern finishes', 'an updated kitchen that actually works for cooking', 'a contemporary kitchen built for real use'],
   'stainless steel appliances': ['stainless steel appliances throughout', 'a full stainless appliance package', 'modern stainless appliances that anchor the kitchen'],
   'open floor plan':            ['an airy, open layout that makes the most of the space', 'a connected floor plan that breathes', 'an open-plan main area that lives larger than the square footage suggests'],
@@ -565,23 +565,23 @@ const AMENITY_PHRASES = {
   'exposed brick':              ['original exposed brick that no renovation can replicate', 'a raw brick accent wall that anchors the space', 'the warmth and texture of exposed brick throughout'],
   'recessed lighting':          ['clean recessed lighting throughout', 'recessed lights that keep the ceilings uncluttered', 'thoughtful recessed lighting in every room'],
   'laundry in building':        ['laundry available in the building', 'shared laundry facilities on-site', 'in-building laundry for easy access'],
-  'secure entry':               ['secure building entry with key fob or intercom access', 'a secured front entrance for peace of mind', 'controlled building access — a practical priority'],
+  'secure entry':               ['secure building entry with key fob or intercom access', 'a secured front entrance for peace of mind', 'controlled building access, a practical priority'],
   'storage unit':               ['a dedicated storage unit included with the lease', 'extra storage space in the building', 'an included storage unit for the things you don\'t need daily'],
 };
 
 const UTILITY_PHRASES = {
   'none': null,
   'water included': 'Water is included in the rent.',
-  'water and gas included': 'Water and gas are included — tenant is responsible for electric.',
-  'all utilities included': 'All utilities included — move in and just pay rent.',
+  'water and gas included': 'Water and gas are included, tenant is responsible for electric.',
+  'all utilities included': 'All utilities included, move in and just pay rent.',
   'heat included': 'Heat is included in the monthly rent.',
 };
 
 const PARKING_PHRASES = {
   'none': pick => 'Street parking available in the neighborhood.',
-  'included': pick => 'Off-street parking is included — a real plus in this area.',
+  'included': pick => 'Off-street parking is included, a real plus in this area.',
   'available': pick => 'Off-street parking available for an additional monthly fee.',
-  'garage': pick => 'Garage parking available — ask for details.',
+  'garage': pick => 'Garage parking available, ask for details.',
 };
 
 function fmtRent(n) {
@@ -599,20 +599,20 @@ function buildRental(d) {
   const sf = sqft ? Number(sqft).toLocaleString() : null;
   const isStudio = beds === 'Studio';
 
-  // Headline — varies by platform
+  // Headline - varies by platform
   let headline;
   if (platform === 'craigslist') {
-    headline = `${isStudio ? 'Studio' : beds + 'BR'} / ${ba}BA ${t} in ${hood}${r ? ' — ' + r : ''}`;
+    headline = `${isStudio ? 'Studio' : beds + 'BR'} / ${ba}BA ${t} in ${hood}${r ? ', ' + r : ''}`;
   } else if (platform === 'facebook') {
     headline = [
-      () => `${isStudio ? 'Studio' : beds + '-Bedroom'} ${t} for Rent — ${hood}${r ? ' · ' + r : ''}`,
-      () => `Available ${available}: ${isStudio ? 'Studio' : beds + 'BR'} in ${hood}${r ? ' — ' + r : ''}`,
+      () => `${isStudio ? 'Studio' : beds + '-Bedroom'} ${t} for Rent, ${hood}${r ? ' · ' + r : ''}`,
+      () => `Available ${available}: ${isStudio ? 'Studio' : beds + 'BR'} in ${hood}${r ? ', ' + r : ''}`,
     ][Math.floor(R() * 2)]();
   } else {
     const headlineOpts = [
-      () => `${isStudio ? 'Studio' : beds + 'BR'} / ${ba}BA ${t} — ${hood}${r ? ' · ' + r : ''}`,
+      () => `${isStudio ? 'Studio' : beds + 'BR'} / ${ba}BA ${t}, ${hood}${r ? ' · ' + r : ''}`,
       () => `${pick(['Sun-Filled', 'Renovated', 'Spacious', 'Charming', 'Well-Appointed'])} ${isStudio ? 'Studio' : beds + '-Bedroom'} ${t} in ${hood}`,
-      () => `${isStudio ? 'Studio' : beds + 'BR'} ${t} in the Heart of ${hood}${r ? ' — ' + r : ''}`,
+      () => `${isStudio ? 'Studio' : beds + 'BR'} ${t} in the Heart of ${hood}${r ? ', ' + r : ''}`,
     ];
     headline = pick(headlineOpts)();
   }
@@ -654,7 +654,7 @@ function buildRental(d) {
     featureTxt = `${pick(openers)} ${phrases.join(', ')}, and ${last}.`;
   }
 
-  const sizeNote = sf ? ` The unit is ${sf} sq ft${pick([' that lives well', ' — a genuinely livable footprint', ''])}.` : '';
+  const sizeNote = sf ? ` The unit is ${sf} sq ft${pick([' that lives well', ', a genuinely livable footprint', ''])}.` : '';
   const utNote = UTILITY_PHRASES[utilities] ? ` ${UTILITY_PHRASES[utilities]}` : '';
   const parkNote = parking !== 'none' ? ` ${PARKING_PHRASES[parking]()}` : '';
   const petNote = pets !== 'no pets' ? ` ${pick(['Pet policy:', 'Regarding pets:'])} ${pets}.` : '';

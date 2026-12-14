@@ -3,42 +3,45 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Full project intake questionnaire — Ian Swain, AI automation engineer. Help me scope your project accurately.">
+<meta name="description" content="Full project intake questionnaire, Ian Swain, AI automation engineer. Help me scope your project accurately.">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
 <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
-<title>Full Project Intake — Ian Swain | iswain.dev</title>
-<link rel="icon" type="image/png" href="/images/swan-logo.png">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<title>Full Project Intake | Ian Swain | iswain.dev</title>
+<link rel="icon" href="/brand/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon-180.png">
+<link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=20261214b">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
   --dark:        #131313;
   --dark2:       #1c1c1c;
-  --accent:      #3DE8D0;
-  --accent-dark: #0a7a5e;
+  --accent:      #E8A33D;
+  --accent-dark: #545A61;
   --bd:          rgba(255,255,255,0.09);
 }
 body {
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
   background: var(--dark); color: #e8e8e8;
   line-height: 1.7; -webkit-font-smoothing: antialiased;
 }
-nav {
+.x-nav {
   position: sticky; top: 0; z-index: 100;
   background: rgba(15,15,15,0.95); backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--bd); padding: 0 60px; height: 58px;
   display: flex; align-items: center; justify-content: space-between;
 }
-.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-.nav-logo img { width: 28px; height: 28px; }
-.nav-logo span { font-size: 13px; font-weight: 800; letter-spacing: 0.05em; color: #fff; }
-.nav-back { font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.4); text-decoration: none; transition: color .15s; }
-.nav-back:hover { color: #fff; }
+.x-nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.x-nav-logo img { width: 28px; height: 28px; }
+.x-nav-logo span { font-size: 13px; font-weight: 800; letter-spacing: 0.05em; color: #fff; }
+.x-nav-back { font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.4); text-decoration: none; transition: color .15s; }
+.x-nav-back:hover { color: #fff; }
 
 .page { max-width: 720px; margin: 0 auto; padding: 80px 40px 120px; }
 .page-header { margin-bottom: 64px; }
-.page-label { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(79,255,224,0.7); margin-bottom: 16px; display: block; }
+.page-label { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(232,163,61,0.7); margin-bottom: 16px; display: block; }
 .page-header h1 { font-size: clamp(30px, 3.5vw, 46px); font-weight: 900; letter-spacing: -0.04em; color: #fff; line-height: 1.05; margin-bottom: 12px; }
 .page-sub { font-size: 15px; color: rgba(255,255,255,0.4); max-width: 520px; }
 
@@ -99,10 +102,10 @@ select option { background: #1c1c1c; color: #fff; }
 .opt-title { font-size: 14px; font-weight: 700; color: #fff; display: block; }
 
 /* Gold question */
-.gold-box { background: rgba(61,232,208,0.06); border: 1px solid rgba(61,232,208,0.2); border-radius: 12px; padding: 28px; margin-bottom: 20px; }
+.gold-box { background: rgba(232,163,61,0.06); border: 1px solid rgba(232,163,61,0.2); border-radius: 12px; padding: 28px; margin-bottom: 20px; }
 .gold-label { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; display: block; }
 .gold-question { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; color: #fff; margin-bottom: 16px; }
-.gold-box textarea { background: rgba(0,0,0,0.25); border-color: rgba(61,232,208,0.2); }
+.gold-box textarea { background: rgba(0,0,0,0.25); border-color: rgba(232,163,61,0.2); }
 .gold-box textarea:focus { border-color: var(--accent); }
 
 /* Submit */
@@ -117,7 +120,7 @@ select option { background: #1c1c1c; color: #fff; }
 .disclaimer { font-size: 12px; color: rgba(255,255,255,0.2); margin-top: 10px; text-align: center; font-style: italic; }
 
 /* Consent */
-.consent-section { margin-bottom: 48px; padding: 24px 28px; background: rgba(61,232,208,0.05); border: 1px solid rgba(61,232,208,0.18); border-radius: 12px; }
+.consent-section { margin-bottom: 48px; padding: 24px 28px; background: rgba(232,163,61,0.05); border: 1px solid rgba(232,163,61,0.18); border-radius: 12px; }
 .consent-title { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; display: block; }
 .consent-item { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
 .consent-item:last-child { margin-bottom: 0; }
@@ -134,21 +137,41 @@ select option { background: #1c1c1c; color: #fff; }
 .success-cta { display: inline-block; background: var(--accent); color: var(--dark); padding: 14px 28px; border-radius: 6px; font-size: 13px; font-weight: 800; text-decoration: none; }
 
 @media (max-width: 600px) {
-  nav { padding: 0 24px; }
+  .x-nav { padding: 0 24px; }
   .page { padding: 48px 24px 80px; }
   .field-row, .check-grid, .option-grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
-<body>
+<body class="legacy">
 
-<nav>
-  <a href="/" class="nav-logo">
-    <img src="/images/swan-logo.png" alt="iswain.dev">
-    <span>ISWAIN.DEV</span>
-  </a>
-  <a href="/intake.html" class="nav-back">← Back to quick form</a>
-</nav>
+<header class="nav">
+  <div class="frame nav-inner">
+    <a href="/" class="nav-logo" aria-label="ISDev, home"><img src="/brand/seal-small.svg" width="38" height="38" alt=""><span>ISDev</span></a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="/#services">Services</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#work">Work</a></li>
+        <li><a href="/career/">Career</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <a href="/#contact" class="nav-cta" data-goatcounter-click="nav-start-project">Start a project</a>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-mobile">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="nav-mobile" id="nav-mobile">
+  <a href="/#services">Services</a>
+  <a href="/#how">How it works</a>
+  <a href="/#work">Work</a>
+  <a href="/career/">Career</a>
+  <a href="/resume.html">Résumé</a>
+  <a href="/#contact">Start a project</a>
+</div>
 
 <div class="page">
 
@@ -160,12 +183,12 @@ select option { background: #1c1c1c; color: #fff; }
 
   <form id="full-intake-form" action="https://formspree.io/f/mzdaldva" method="POST">
     <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
-    <input type="hidden" name="_subject" value="Full Project Intake — iswain.dev">
+    <input type="hidden" name="_subject" value="Full Project Intake, iswain.dev">
     <input type="hidden" name="_next" value="https://www.iswain.dev/thank-you.html">
 
     <!-- Consent (top, required) -->
     <div class="consent-section">
-      <span class="consent-title">Before we begin — required to submit</span>
+      <span class="consent-title">Before we begin, required to submit</span>
       <div class="consent-item">
         <input type="checkbox" id="consent-accurate" name="consent_accurate" value="confirmed" required>
         <label for="consent-accurate">I confirm the information I'm submitting is accurate and I have authority to share it.</label>
@@ -213,7 +236,7 @@ select option { background: #1c1c1c; color: #fff; }
     <div class="intake-section">
       <span class="sec-num">02</span>
       <h2 class="sec-title">Problem</h2>
-      <p class="sec-desc">The clearer you are here, the better I can scope — and the less back-and-forth later.</p>
+      <p class="sec-desc">The clearer you are here, the better I can scope, and the less back-and-forth later.</p>
       <div class="field">
         <label for="problem">Biggest problem this project solves?</label>
         <textarea id="problem" name="problem_definition" placeholder="e.g. My team spends 3 hours a day manually answering the same customer questions. New leads come in but nobody qualifies them before the sales call." required></textarea>
@@ -266,11 +289,11 @@ select option { background: #1c1c1c; color: #fff; }
         <label>Will the system need access to private company data? <span class="optional-tag">credentials, customer data, etc.</span></label>
         <div class="option-grid" style="grid-template-columns:1fr 1fr;margin-top:10px;">
           <div class="option-item">
-            <input type="radio" id="data-yes" name="data_access" value="Yes — I confirm I have legal authority to provide this data">
+            <input type="radio" id="data-yes" name="data_access" value="Yes, I confirm I have legal authority to provide this data">
             <label for="data-yes"><span class="opt-title">Yes</span><span style="font-size:11px;color:rgba(255,255,255,0.35);display:block;margin-top:3px;">I confirm I have legal authority to provide this data</span></label>
           </div>
           <div class="option-item">
-            <input type="radio" id="data-no" name="data_access" value="No — public or new data only">
+            <input type="radio" id="data-no" name="data_access" value="No, public or new data only">
             <label for="data-no"><span class="opt-title">No</span><span style="font-size:11px;color:rgba(255,255,255,0.35);display:block;margin-top:3px;">Public or new data only</span></label>
           </div>
         </div>
@@ -317,7 +340,7 @@ select option { background: #1c1c1c; color: #fff; }
       <label style="margin-bottom:10px;">Ongoing support after launch?</label>
       <div class="option-grid">
         <div class="option-item">
-          <input type="radio" id="m1" name="maintenance" value="One-time build — I'll maintain it myself">
+          <input type="radio" id="m1" name="maintenance" value="One-time build, I'll maintain it myself">
           <label for="m1"><span class="opt-title">One-time build</span></label>
         </div>
         <div class="option-item">
@@ -349,7 +372,7 @@ select option { background: #1c1c1c; color: #fff; }
     <!-- Submit -->
     <div class="submit-wrap">
       <button type="submit" class="btn-submit" id="submit-btn">Send Proposal + Contract →</button>
-      <p class="submit-note">I'll respond within 24 hours. Work begins — and payment is collected — only after the contract is signed.</p>
+      <p class="submit-note">I'll respond within 24 hours. Work begins, and payment is collected, only after the contract is signed.</p>
       <p class="disclaimer">AI-generated outputs may contain inaccuracies. Clients are responsible for reviewing all outputs before use in production.</p>
     </div>
 
@@ -388,7 +411,27 @@ document.getElementById('full-intake-form').addEventListener('submit', function(
     alert('Something went wrong. Please email contact@iswain.dev directly.');
   });
 });
-</script>
+</script><!-- look-ok: multi-step intake form and submission -->
 
+<footer class="foot">
+  <div class="frame">
+    <a href="/" class="foot-logo" aria-label="ISDev, home"><img src="/brand/lockup-light.svg" width="230" height="67" alt="ISDev. Websites, social and promotion."></a>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/#services">Services</a>
+      <a href="/work/">Case studies</a>
+      <a href="/career/">Career</a>
+      <a href="/resume.html">Résumé</a>
+      <a href="/notes/">Notes</a>
+      <a href="/privacy-policy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+      <a href="https://www.linkedin.com/in/ian-swain-978326101" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://www.instagram.com/iswain.dev/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://www.facebook.com/profile.php?id=61595008333202" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a href="https://github.com/IASC-00" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+    <p class="foot-line">ISDev is Ian Swain, Philadelphia. <a href="mailto:contact@iswain.dev">contact@iswain.dev</a></p>
+  </div>
+</footer>
+<script src="/site.js?v=20261214b" defer></script><!-- look-ok: mobile menu; the page works without it -->
 </body>
 </html>

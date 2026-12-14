@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Maintenance Request Intake — iswain.dev</title>
+<title>Maintenance Request Intake | iswain.dev</title>
 <link rel="canonical" href="https://www.iswain.dev/demos/maintenance-intake.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -216,15 +216,15 @@
       <div class="urgency-label">How urgent is this?</div>
       <label class="urgency-option emergency">
         <input type="radio" name="urgency" value="emergency">
-        <div><div class="urg-title">Emergency</div><div class="urg-desc">Safety hazard, no heat in winter, flooding, no water — needs same-day attention</div></div>
+        <div><div class="urg-title">Emergency</div><div class="urg-desc">Safety hazard, no heat in winter, flooding, no water, needs same-day attention</div></div>
       </label>
       <label class="urgency-option urgent">
         <input type="radio" name="urgency" value="urgent">
-        <div><div class="urg-title">Urgent</div><div class="urg-desc">Affects daily use but not a safety risk — respond within 24–48 hours</div></div>
+        <div><div class="urg-title">Urgent</div><div class="urg-desc">Affects daily use but not a safety risk, respond within 24–48 hours</div></div>
       </label>
       <label class="urgency-option routine">
         <input type="radio" name="urgency" value="routine" checked>
-        <div><div class="urg-title">Routine</div><div class="urg-desc">Minor issue, can be scheduled — respond within 5–7 days</div></div>
+        <div><div class="urg-title">Routine</div><div class="urg-desc">Minor issue, can be scheduled, respond within 5–7 days</div></div>
       </label>
     </div>
 
@@ -272,27 +272,27 @@
       <div class="stub-title">Open Maintenance Requests</div>
       <div class="stub-row">
         <span class="stub-badge pill-emergency">EMERGENCY</span>
-        <span>Unit 1A — No heat (HVAC)</span>
+        <span>Unit 1A, No heat (HVAC)</span>
         <span style="margin-left:auto;color:var(--dim);font-size:12px">2 hrs ago</span>
       </div>
       <div class="stub-row">
         <span class="stub-badge pill-urgent">URGENT</span>
-        <span>Unit 3B — Kitchen faucet leak</span>
+        <span>Unit 3B, Kitchen faucet leak</span>
         <span style="margin-left:auto;color:var(--dim);font-size:12px">5 hrs ago</span>
       </div>
       <div class="stub-row">
         <span class="stub-badge pill-urgent">URGENT</span>
-        <span>Unit 2F — Dryer not heating</span>
+        <span>Unit 2F, Dryer not heating</span>
         <span style="margin-left:auto;color:var(--dim);font-size:12px">1 day ago</span>
       </div>
       <div class="stub-row">
         <span class="stub-badge pill-routine">ROUTINE</span>
-        <span>Unit 4C — Bathroom caulk peeling</span>
+        <span>Unit 4C, Bathroom caulk peeling</span>
         <span style="margin-left:auto;color:var(--dim);font-size:12px">2 days ago</span>
       </div>
       <div class="stub-row">
         <span class="stub-badge pill-routine">ROUTINE</span>
-        <span>Unit 5A — Window screen torn</span>
+        <span>Unit 5A, Window screen torn</span>
         <span style="margin-left:auto;color:var(--dim);font-size:12px">3 days ago</span>
       </div>
     </div>
@@ -343,7 +343,7 @@ function buildTenantEmail(d) {
     ? 'We have marked this as urgent and will have someone reach out within 24–48 hours.'
     : 'We have scheduled this as a routine request and will be in touch within 5–7 business days to arrange access.';
 
-  return `Subject: Maintenance Request Received — Ticket ${ticketId}
+  return `Subject: Maintenance Request Received, Ticket ${ticketId}
 
 Hi ${name},
 
@@ -357,7 +357,7 @@ ${urgLine}
 
 If this becomes an emergency before we respond, please call the after-hours line at (215) 555-0192.
 
-Thank you for letting us know — we'll take care of it.
+Thank you for letting us know, we'll take care of it.
 
 Sunrise Property Management`;
 }
@@ -375,12 +375,12 @@ function buildManagerTicket(d) {
   const urgLabel = urg.toUpperCase();
 
   const action = urg === 'emergency'
-    ? 'IMMEDIATE ACTION REQUIRED — contact tenant and dispatch vendor now.'
+    ? 'IMMEDIATE ACTION REQUIRED, contact tenant and dispatch vendor now.'
     : urg === 'urgent'
     ? 'Schedule vendor visit within 24–48 hours. Confirm with tenant.'
     : 'Add to vendor queue for next available appointment. Confirm access with tenant.';
 
-  return `TICKET ${ticketId} — ${urgLabel}
+  return `TICKET ${ticketId}, ${urgLabel}
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 Tenant: ${name} (${email})
 Unit: ${unit}
@@ -413,7 +413,7 @@ function submitRequest() {
   btn.textContent = 'Processing…';
   output.classList.add('visible');
 
-  // Skeleton state already in HTML — just scroll to it
+  // Skeleton state already in HTML - just scroll to it
   output.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
   setTimeout(() => {
@@ -464,7 +464,7 @@ function copyBlock(id, btn) {
 <div class="demo-sticky" id="demoCta">
   <div class="demo-sticky-text">
     <strong>Want a maintenance intake system for your properties?</strong>
-    Custom property management intake bot — get a quote for your setup.
+    Custom property management intake bot, get a quote for your setup.
   </div>
   <a href="https://www.iswain.dev/intake.html" class="demo-sticky-cta">Get a Quote →</a>
   <button class="demo-sticky-dismiss" onclick="document.getElementById('demoCta').style.display='none'" aria-label="Dismiss">×</button>

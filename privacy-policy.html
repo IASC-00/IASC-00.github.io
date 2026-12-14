@@ -5,21 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
-<title>Privacy Policy — iswain.dev</title>
-<link rel="icon" type="image/png" href="/images/swan-logo.png">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<title>Privacy Policy | iswain.dev</title>
+<link rel="icon" href="/brand/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon-180.png">
+<link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=20261214b">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-:root { --dark:#131313; --dark2:#1c1c1c; --accent:#3DE8D0; --bd:rgba(255,255,255,0.09); }
-body { font-family:'Inter',system-ui,sans-serif; background:var(--dark); color:#e8e8e8; line-height:1.7; -webkit-font-smoothing:antialiased; }
-nav { position:sticky; top:0; z-index:100; background:rgba(15,15,15,0.95); backdrop-filter:blur(12px); border-bottom:1px solid var(--bd); padding:0 60px; height:58px; display:flex; align-items:center; justify-content:space-between; }
-.nav-logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
-.nav-logo img { width:28px; height:28px; }
-.nav-logo span { font-size:13px; font-weight:800; letter-spacing:0.05em; color:#fff; }
-.nav-back { font-size:12px; font-weight:600; color:rgba(255,255,255,0.4); text-decoration:none; }
-.nav-back:hover { color:#fff; }
+:root { --dark:#16181D; --dark2:#1c1c1c; --accent:#E8A33D; --bd:rgba(255,255,255,0.09); }
+body { font-family:'Bricolage Grotesque',system-ui,sans-serif; background:var(--dark); color:#e8e8e8; line-height:1.7; -webkit-font-smoothing:antialiased; }
+.x-nav { position:sticky; top:0; z-index:100; background:rgba(15,15,15,0.95); backdrop-filter:blur(12px); border-bottom:1px solid var(--bd); padding:0 60px; height:58px; display:flex; align-items:center; justify-content:space-between; }
+.x-nav-logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+.x-nav-logo img { width:28px; height:28px; }
+.x-nav-logo span { font-size:13px; font-weight:800; letter-spacing:0.05em; color:#fff; }
+.x-nav-back { font-size:12px; font-weight:600; color:rgba(255,255,255,0.4); text-decoration:none; }
+.x-nav-back:hover { color:#fff; }
 .page { max-width:720px; margin:0 auto; padding:80px 40px 120px; }
-.page-label { font-size:11px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:rgba(79,255,224,0.7); margin-bottom:16px; display:block; }
+.page-label { font-size:11px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:rgba(232,163,61,0.7); margin-bottom:16px; display:block; }
 h1 { font-size:clamp(28px,3.5vw,44px); font-weight:900; letter-spacing:-0.04em; color:#fff; margin-bottom:8px; }
 .meta { font-size:13px; color:rgba(255,255,255,0.3); margin-bottom:56px; }
 h2 { font-size:18px; font-weight:800; color:#fff; margin:40px 0 12px; letter-spacing:0.04em; text-transform:uppercase; }
@@ -29,16 +32,39 @@ li { font-size:15px; color:rgba(255,255,255,0.55); margin-bottom:6px; }
 a { color:var(--accent); text-decoration:none; }
 a:hover { text-decoration:underline; }
 .divider { border:none; border-top:1px solid var(--bd); margin:40px 0; }
-footer { text-align:center; padding:40px; font-size:12px; color:rgba(255,255,255,0.2); border-top:1px solid var(--bd); margin-top:80px; }
-@media(max-width:600px){ nav{padding:0 24px;} .page{padding:48px 24px 80px;} }
+.x-footer { text-align:center; padding:40px; font-size:12px; color:rgba(255,255,255,0.2); border-top:1px solid var(--bd); margin-top:80px; }
+@media(max-width:600px){ .x-nav{padding:0 24px;} .page{padding:48px 24px 80px;} }
 </style>
 <link rel="stylesheet" href="/touch.css">
 </head>
-<body>
-<nav>
-  <a href="/" class="nav-logo"><img src="/images/swan-logo.png" alt="iswain.dev"><span>ISWAIN.DEV</span></a>
-  <a href="/" class="nav-back">← Back to site</a>
-</nav>
+<body class="legacy">
+<header class="nav">
+  <div class="frame nav-inner">
+    <a href="/" class="nav-logo" aria-label="ISDev, home"><img src="/brand/seal-small.svg" width="38" height="38" alt=""><span>ISDev</span></a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="/#services">Services</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#work">Work</a></li>
+        <li><a href="/career/">Career</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <a href="/#contact" class="nav-cta" data-goatcounter-click="nav-start-project">Start a project</a>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-mobile">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="nav-mobile" id="nav-mobile">
+  <a href="/#services">Services</a>
+  <a href="/#how">How it works</a>
+  <a href="/#work">Work</a>
+  <a href="/career/">Career</a>
+  <a href="/resume.html">Résumé</a>
+  <a href="/#contact">Start a project</a>
+</div>
 <div class="page">
   <span class="page-label">Legal</span>
   <h1>Privacy Policy</h1>
@@ -52,9 +78,9 @@ footer { text-align:center; padding:40px; font-size:12px; color:rgba(255,255,255
   <h2>What Data Is Collected</h2>
   <p>This site collects only the following:</p>
   <ul>
-    <li><strong>Contact form submissions</strong> — name, email address, and any message you type into the contact or project intake forms. This data is transmitted to and stored by Formspree (formspree.io) on my behalf. When you send the contact form on the home page, EmailJS (emailjs.com) uses your name and email address to send you an automatic confirmation.</li>
-    <li><strong>Analytics</strong> — iswain.dev uses GoatCounter, a privacy-respecting analytics tool that I host myself, so the counts stay on my own server. GoatCounter does not set cookies, does not track individuals across sites, and does not collect personal data. It records page views, referrer, and browser type in aggregate only. See <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer">GoatCounter's privacy policy</a>.</li>
-    <li><strong>Server logs</strong> — Basic server logs such as IP address and request metadata may be kept by the web server for security and operational purposes. The site runs on a server I rent from Hetzner Online.</li>
+    <li><strong>Contact form submissions</strong>: name, email address, and any message you type into the contact or project intake forms. This data is transmitted to and stored by Formspree (formspree.io) on my behalf. When you send the contact form on the home page, EmailJS (emailjs.com) uses your name and email address to send you an automatic confirmation.</li>
+    <li><strong>Analytics</strong>: iswain.dev uses GoatCounter, a privacy-respecting analytics tool that I host myself, so the counts stay on my own server. GoatCounter does not set cookies, does not track individuals across sites, and does not collect personal data. It records page views, referrer, and browser type in aggregate only. See <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer">GoatCounter's privacy policy</a>.</li>
+    <li><strong>Server logs</strong>: Basic server logs such as IP address and request metadata may be kept by the web server for security and operational purposes. The site runs on a server I rent from Hetzner Online.</li>
   </ul>
   <p>This site does <strong>not</strong> use Google Analytics, Facebook Pixel, advertising trackers, or any other third-party tracking software.</p>
 
@@ -76,12 +102,12 @@ footer { text-align:center; padding:40px; font-size:12px; color:rgba(255,255,255
 
   <h2>Third-Party Services</h2>
   <ul>
-    <li><strong>Formspree</strong> (formspree.io) — processes contact form submissions. See their <a href="https://formspree.io/legal/privacy-policy" target="_blank" rel="noopener noreferrer">privacy policy</a>.</li>
-    <li><strong>GoatCounter</strong> (self-hosted) — privacy-respecting page view analytics. No personal data collected.</li>
-    <li><strong>EmailJS</strong> (emailjs.com) — sends the automatic confirmation email after the home-page contact form.</li>
-    <li><strong>Calendly</strong> (calendly.com) — if you book a call, Calendly collects the details you enter there under its own privacy policy.</li>
-    <li><strong>Google Fonts</strong> — fonts loaded from fonts.googleapis.com. Your browser sends a request to Google's servers, which may include your IP address. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's privacy policy</a>.</li>
-    <li><strong>Hetzner Online</strong> — rents the server this site runs on. The site's source code is published on GitHub.</li>
+    <li><strong>Formspree</strong> (formspree.io), processes contact form submissions. See their <a href="https://formspree.io/legal/privacy-policy" target="_blank" rel="noopener noreferrer">privacy policy</a>.</li>
+    <li><strong>GoatCounter</strong> (self-hosted), privacy-respecting page view analytics. No personal data collected.</li>
+    <li><strong>EmailJS</strong> (emailjs.com), sends the automatic confirmation email after the home-page contact form.</li>
+    <li><strong>Calendly</strong> (calendly.com), if you book a call, Calendly collects the details you enter there under its own privacy policy.</li>
+    <li><strong>Google Fonts</strong>: fonts loaded from fonts.googleapis.com. Your browser sends a request to Google's servers, which may include your IP address. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's privacy policy</a>.</li>
+    <li><strong>Hetzner Online</strong>: rents the server this site runs on. The site's source code is published on GitHub.</li>
   </ul>
 
   <h2>Data Security</h2>
@@ -109,8 +135,25 @@ footer { text-align:center; padding:40px; font-size:12px; color:rgba(255,255,255
   <p style="font-size:13px;">See also: <a href="/terms.html">Terms of Service</a></p>
   <p style="font-size:13px; color:rgba(255,255,255,0.25); margin-top:24px;">Effective Date: March 10, 2026</p>
 </div>
-<footer>
-  &copy; 2026 Ian Swain &middot; iswain.dev &middot; <a href="/privacy-policy.html">Privacy Policy</a> &middot; <a href="/terms.html">Terms of Service</a>
+<footer class="foot">
+  <div class="frame">
+    <a href="/" class="foot-logo" aria-label="ISDev, home"><img src="/brand/lockup-light.svg" width="230" height="67" alt="ISDev. Websites, social and promotion."></a>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/#services">Services</a>
+      <a href="/work/">Case studies</a>
+      <a href="/career/">Career</a>
+      <a href="/resume.html">Résumé</a>
+      <a href="/notes/">Notes</a>
+      <a href="/privacy-policy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+      <a href="https://www.linkedin.com/in/ian-swain-978326101" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://www.instagram.com/iswain.dev/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://www.facebook.com/profile.php?id=61595008333202" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a href="https://github.com/IASC-00" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+    <p class="foot-line">ISDev is Ian Swain, Philadelphia. <a href="mailto:contact@iswain.dev">contact@iswain.dev</a></p>
+  </div>
 </footer>
+<script src="/site.js?v=20261214b" defer></script><!-- look-ok: mobile menu; the page works without it -->
 </body>
 </html>

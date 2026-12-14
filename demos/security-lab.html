@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cybersecurity Lab Demo — iswain.dev</title>
+<title>Cybersecurity Lab Demo | iswain.dev</title>
 <link rel="canonical" href="https://www.iswain.dev/demos/security-lab.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -225,7 +225,7 @@ function updateCat(cat) {
 
 var RECS = [
   {cat:'passwords',idx:0,icon:'🔑',text:'<strong>Get a password manager.</strong> Bitwarden is free and open-source. It takes 30 minutes to set up and eliminates password reuse permanently.'},
-  {cat:'passwords',idx:1,icon:'♻️',text:'<strong>Audit for reused passwords.</strong> Run a password audit in your manager — most show duplicate/weak passwords in one click.'},
+  {cat:'passwords',idx:1,icon:'♻️',text:'<strong>Audit for reused passwords.</strong> Run a password audit in your manager, most show duplicate/weak passwords in one click.'},
   {cat:'passwords',idx:3,icon:'🔍',text:'<strong>Check HaveIBeenPwned.com</strong> for your email addresses. Rotate any credentials from breaches in the last 3 years.'},
   {cat:'2fa',idx:0,icon:'🏦',text:'<strong>Enable 2FA on financial accounts first.</strong> Banking and brokerage accounts are highest risk. Use an authenticator app, not SMS.'},
   {cat:'2fa',idx:1,icon:'📧',text:'<strong>Secure your email with 2FA.</strong> Email account access = account recovery for everything else. This is the highest-leverage single action.'},
@@ -261,7 +261,7 @@ function calcScore() {
 
   var list=document.getElementById('rec-list');
   if(missing.length===0){
-    list.innerHTML='<div class="rec-item"><span class="rec-icon">✅</span><span>All checks passed — excellent security posture. Re-assess quarterly.</span></div>';
+    list.innerHTML='<div class="rec-item"><span class="rec-icon">✅</span><span>All checks passed, excellent security posture. Re-assess quarterly.</span></div>';
   } else {
     list.innerHTML=missing.slice(0,5).map(function(r){
       return '<div class="rec-item"><span class="rec-icon">'+r.icon+'</span><span>'+r.text+'</span></div>';

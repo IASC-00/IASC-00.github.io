@@ -5,25 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
-<title>Proposal Coming — iswain.dev</title>
-<link rel="icon" type="image/png" href="/images/swan-logo.png">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<title>Proposal Coming | iswain.dev</title>
+<link rel="icon" href="/brand/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon-180.png">
+<link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=20261214b">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-:root { --dark:#131313; --dark2:#1c1c1c; --accent:#3DE8D0; --bd:rgba(255,255,255,0.09); }
-body { font-family:'Inter',system-ui,sans-serif; background:var(--dark); color:#e8e8e8; line-height:1.7; -webkit-font-smoothing:antialiased; min-height:100vh; }
-nav { position:sticky; top:0; z-index:100; background:rgba(15,15,15,0.95); backdrop-filter:blur(12px); border-bottom:1px solid var(--bd); padding:0 60px; height:58px; display:flex; align-items:center; justify-content:space-between; }
-.nav-logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
-.nav-logo img { width:28px; height:28px; }
-.nav-logo span { font-size:13px; font-weight:800; letter-spacing:0.05em; color:#fff; }
+:root { --dark:#16181D; --dark2:#1c1c1c; --accent:#E8A33D; --bd:rgba(255,255,255,0.09); }
+body { font-family:'Bricolage Grotesque',system-ui,sans-serif; background:var(--dark); color:#e8e8e8; line-height:1.7; -webkit-font-smoothing:antialiased; min-height:100vh; }
+.x-nav { position:sticky; top:0; z-index:100; background:rgba(15,15,15,0.95); backdrop-filter:blur(12px); border-bottom:1px solid var(--bd); padding:0 60px; height:58px; display:flex; align-items:center; justify-content:space-between; }
+.x-nav-logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+.x-nav-logo img { width:28px; height:28px; }
+.x-nav-logo span { font-size:13px; font-weight:800; letter-spacing:0.05em; color:#fff; }
 
 .page { max-width:640px; margin:0 auto; padding:96px 40px 120px; text-align:center; }
 
 .check-wrap { margin-bottom:32px; }
-.check-circle { width:64px; height:64px; border-radius:50%; background:rgba(61,232,208,0.12); border:2px solid rgba(61,232,208,0.4); display:inline-flex; align-items:center; justify-content:center; }
+.check-circle { width:64px; height:64px; border-radius:50%; background:rgba(232,163,61,0.12); border:2px solid rgba(232,163,61,0.4); display:inline-flex; align-items:center; justify-content:center; }
 .check-circle svg { width:28px; height:28px; stroke:var(--accent); stroke-width:2.5; fill:none; stroke-linecap:round; stroke-linejoin:round; }
 
-.page-label { font-size:11px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:rgba(79,255,224,0.7); margin-bottom:16px; display:block; }
+.page-label { font-size:11px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:rgba(232,163,61,0.7); margin-bottom:16px; display:block; }
 h1 { font-size:clamp(30px,4vw,46px); font-weight:900; letter-spacing:-0.04em; color:#fff; line-height:1.1; margin-bottom:16px; }
 .sub { font-size:16px; color:rgba(255,255,255,0.45); max-width:480px; margin:0 auto 56px; }
 
@@ -35,7 +38,7 @@ h1 { font-size:clamp(30px,4vw,46px); font-weight:900; letter-spacing:-0.04em; co
 .step-body h3 { font-size:15px; font-weight:800; color:#fff; margin-bottom:4px; }
 .step-body p { font-size:13px; color:rgba(255,255,255,0.4); line-height:1.6; }
 .step-tag { display:inline-block; font-size:10px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; padding:2px 8px; border-radius:20px; margin-bottom:6px; }
-.tag-now { background:rgba(61,232,208,0.12); color:var(--accent); }
+.tag-now { background:rgba(232,163,61,0.12); color:var(--accent); }
 .tag-soon { background:rgba(255,255,255,0.06); color:rgba(255,255,255,0.35); }
 
 /* CTA */
@@ -47,21 +50,42 @@ h1 { font-size:clamp(30px,4vw,46px); font-weight:900; letter-spacing:-0.04em; co
 
 /* Note */
 .note { font-size:12px; color:rgba(255,255,255,0.2); border-top:1px solid var(--bd); padding-top:28px; }
-.note a { color:rgba(79,255,224,0.5); text-decoration:none; }
+.note a { color:rgba(232,163,61,0.5); text-decoration:none; }
 .note a:hover { color:var(--accent); }
 
-@media(max-width:600px){ nav{padding:0 24px;} .page{padding:64px 24px 80px;} .step{padding:20px;} }
+@media(max-width:600px){ .x-nav{padding:0 24px;} .page{padding:64px 24px 80px;} .step{padding:20px;} }
 </style>
 <link rel="stylesheet" href="/touch.css">
 </head>
-<body>
+<body class="legacy">
 
-<nav>
-  <a href="/" class="nav-logo">
-    <img src="/images/swan-logo.png" alt="iswain.dev">
-    <span>ISWAIN.DEV</span>
-  </a>
-</nav>
+<header class="nav">
+  <div class="frame nav-inner">
+    <a href="/" class="nav-logo" aria-label="ISDev, home"><img src="/brand/seal-small.svg" width="38" height="38" alt=""><span>ISDev</span></a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="/#services">Services</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#work">Work</a></li>
+        <li><a href="/career/">Career</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <a href="/#contact" class="nav-cta" data-goatcounter-click="nav-start-project">Start a project</a>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-mobile">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="nav-mobile" id="nav-mobile">
+  <a href="/#services">Services</a>
+  <a href="/#how">How it works</a>
+  <a href="/#work">Work</a>
+  <a href="/career/">Career</a>
+  <a href="/resume.html">Résumé</a>
+  <a href="/#contact">Start a project</a>
+</div>
 
 <div class="page">
 
@@ -73,7 +97,7 @@ h1 { font-size:clamp(30px,4vw,46px); font-weight:900; letter-spacing:-0.04em; co
 
   <span class="page-label">Received</span>
   <h1>Your intake is in.<br>Proposal coming soon.</h1>
-  <p class="sub">I'll review everything you submitted and respond within 24 hours with a scoped proposal and a contract — no payment until you've signed.</p>
+  <p class="sub">I'll review everything you submitted and respond within 24 hours with a scoped proposal and a contract, no payment until you've signed.</p>
 
   <div class="steps">
     <div class="step">
@@ -111,5 +135,25 @@ h1 { font-size:clamp(30px,4vw,46px); font-weight:900; letter-spacing:-0.04em; co
 
 </div>
 
+<footer class="foot">
+  <div class="frame">
+    <a href="/" class="foot-logo" aria-label="ISDev, home"><img src="/brand/lockup-light.svg" width="230" height="67" alt="ISDev. Websites, social and promotion."></a>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/#services">Services</a>
+      <a href="/work/">Case studies</a>
+      <a href="/career/">Career</a>
+      <a href="/resume.html">Résumé</a>
+      <a href="/notes/">Notes</a>
+      <a href="/privacy-policy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+      <a href="https://www.linkedin.com/in/ian-swain-978326101" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://www.instagram.com/iswain.dev/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://www.facebook.com/profile.php?id=61595008333202" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a href="https://github.com/IASC-00" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+    <p class="foot-line">ISDev is Ian Swain, Philadelphia. <a href="mailto:contact@iswain.dev">contact@iswain.dev</a></p>
+  </div>
+</footer>
+<script src="/site.js?v=20261214b" defer></script><!-- look-ok: mobile menu; the page works without it -->
 </body>
 </html>

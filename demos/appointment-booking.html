@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Appointment Booking Chatbot — iswain.dev</title>
+<title>Appointment Booking Chatbot | iswain.dev</title>
 <link rel="canonical" href="https://www.iswain.dev/demos/appointment-booking.html">
 <meta name="description" content="Scripted walkthrough of an appointment booking chat for restaurants, salons and service businesses.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -208,21 +208,21 @@ const industries = {
     flow: [
       { bot: "Hi! Welcome to Passyunk Table 🍽️\n\nI can help you make a reservation or answer questions about our menu and hours. What brings you in today?", qr: ["Make a reservation", "Check hours & menu", "Private dining info"] },
       { trigger: ["reservation","reserve","book","table"], bot: "I'd love to help with a reservation! How many guests will be joining you?", qr: ["Just me", "2 people", "3–4 people", "5+ people"] },
-      { trigger: ["hours","menu","open"], bot: "We're open Thursday through Sunday, 5:30–9:30pm.\n\nOur menu changes seasonally — you can view the current menu on our website. We're BYOB, so feel free to bring wine or beer.\n\nAnything else I can help with?", qr: ["Make a reservation", "Private dining"] },
+      { trigger: ["hours","menu","open"], bot: "We're open Thursday through Sunday, 5:30–9:30pm.\n\nOur menu changes seasonally, you can view the current menu on our website. We're BYOB, so feel free to bring wine or beer.\n\nAnything else I can help with?", qr: ["Make a reservation", "Private dining"] },
       { trigger: ["private","event","party"], bot: "We do host private dining for groups of 14 or more! I can pass along your details and have our events coordinator reach out within 24 hours.\n\nWhat's the best email to send that to?", input: true },
       { trigger: ["2","two","couple","just me","1","one","3","4","3–4","5","5+","six","party"], bot: "Perfect. What date are you thinking? We're typically booked 1–2 weeks out on weekends, but weeknights often have availability.", input: true, inputHint: "e.g. March 15, this Saturday..." },
       { trigger: ["march","april","saturday","sunday","friday","thursday","weekend","tonight","tomorrow","next"], bot: "Got it. And what time works best for your party?", qr: ["5:30pm", "6:00pm", "6:30pm", "7:00pm", "7:30pm"] },
-      { trigger: ["5:30","6:00","6:30","7:00","7:30","pm"], bot: "Almost done! Last thing — what name should the reservation be under, and a phone number in case we need to reach you?", input: true, inputHint: "Name and phone number..." },
+      { trigger: ["5:30","6:00","6:30","7:00","7:30","pm"], bot: "Almost done! Last thing, what name should the reservation be under, and a phone number in case we need to reach you?", input: true, inputHint: "Name and phone number..." },
       { trigger: ["default"], bot: "Reservation confirmed ✓\n\nI've sent your details to the restaurant. You'll receive a confirmation text within the hour.\n\nWe look forward to seeing you! Let me know if anything comes up.", qr: ["Start over"] }
     ]
   },
   salon: {
     logo: 'Studio Collective', tagline: 'Hair & color, Philadelphia', avatar: '✂️',
-    desc: '<strong>Studio Collective</strong> is a full-service salon in Rittenhouse Square. Book a haircut, color service, or blowout below — our assistant will match you with the right stylist and time.',
+    desc: '<strong>Studio Collective</strong> is a full-service salon in Rittenhouse Square. Book a haircut, color service, or blowout below, our assistant will match you with the right stylist and time.',
     flow: [
-      { bot: "Hey! Welcome to Studio Collective ✂️\n\nI can book you in for a haircut, color, or blowout — or answer any questions. What can I help with?", qr: ["Book an appointment", "See services & pricing", "Ask a question"] },
+      { bot: "Hey! Welcome to Studio Collective ✂️\n\nI can book you in for a haircut, color, or blowout, or answer any questions. What can I help with?", qr: ["Book an appointment", "See services & pricing", "Ask a question"] },
       { trigger: ["book","appointment","schedule","cut","color","blowout"], bot: "Great! What service are you looking for?", qr: ["Haircut", "Color / highlights", "Blowout", "Cut + color"] },
-      { trigger: ["haircut","cut","color","highlights","blowout"], bot: "Nice choice. Do you have a preferred stylist, or would you like me to match you based on availability?", qr: ["No preference — any stylist", "I have a preferred stylist"] },
+      { trigger: ["haircut","cut","color","highlights","blowout"], bot: "Nice choice. Do you have a preferred stylist, or would you like me to match you based on availability?", qr: ["No preference, any stylist", "I have a preferred stylist"] },
       { trigger: ["any","no preference","available"], bot: "Got it. What day works for you this week?", qr: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] },
       { trigger: ["monday","tuesday","wednesday","thursday","friday","saturday"], bot: "Morning or afternoon?", qr: ["Morning (9am–12pm)", "Afternoon (12pm–4pm)", "Late afternoon (4pm+)"] },
       { trigger: ["morning","afternoon","late"], bot: "Perfect. What name and phone number should I put the appointment under?", input: true, inputHint: "Your name and phone number..." },
@@ -243,11 +243,11 @@ const industries = {
   },
   fitness: {
     logo: 'Peak Performance PT', tagline: 'Personal training, Philadelphia', avatar: '🏋️',
-    desc: '<strong>Peak Performance PT</strong> offers 1-on-1 personal training and nutrition coaching. Book a free assessment session below — no commitment required.',
+    desc: '<strong>Peak Performance PT</strong> offers 1-on-1 personal training and nutrition coaching. Book a free assessment session below, no commitment required.',
     flow: [
       { bot: "Hey! Welcome to Peak Performance 🏋️\n\nI can book your free assessment session or answer questions about our training programs. What can I help with?", qr: ["Book free assessment", "See programs & pricing", "Ask a question"] },
-      { trigger: ["book","session","assessment","training","schedule"], bot: "Awesome — the free session is 45 minutes with one of our trainers. What are your main goals right now?", qr: ["Build muscle / strength", "Lose weight", "Athletic performance", "General fitness / health"] },
-      { trigger: ["muscle","strength","weight","athletic","general","fitness"], bot: "Love it. Any injuries or limitations I should note for your trainer?", qr: ["No injuries", "Yes — I'll explain at the session"] },
+      { trigger: ["book","session","assessment","training","schedule"], bot: "Awesome, the free session is 45 minutes with one of our trainers. What are your main goals right now?", qr: ["Build muscle / strength", "Lose weight", "Athletic performance", "General fitness / health"] },
+      { trigger: ["muscle","strength","weight","athletic","general","fitness"], bot: "Love it. Any injuries or limitations I should note for your trainer?", qr: ["No injuries", "Yes, I'll explain at the session"] },
       { trigger: ["no","yes","none"], bot: "What days work best for you?", qr: ["Weekday mornings", "Weekday evenings", "Saturday", "Sunday"] },
       { trigger: ["monday","tuesday","weekday","morning","evening","saturday","sunday"], bot: "Perfect. What's your name and best number to confirm your appointment?", input: true, inputHint: "Name and phone number..." },
       { trigger: ["default"], bot: "Assessment booked ✓\n\nYou'll get a text confirmation with your trainer's name and session location. Bring comfortable workout clothes and water.\n\nCan't wait to meet you!", qr: ["Book another session"] }
@@ -368,7 +368,7 @@ window.addEventListener('DOMContentLoaded', () => {
 <div class="demo-sticky" id="demoCta">
   <div class="demo-sticky-text">
     <strong>Want a booking chatbot like this for your business?</strong>
-    Custom appointment chatbot — get a quote for your setup.
+    Custom appointment chatbot, get a quote for your setup.
   </div>
   <a href="https://www.iswain.dev/intake.html" class="demo-sticky-cta">Get a Quote →</a>
   <button class="demo-sticky-dismiss" onclick="document.getElementById('demoCta').style.display='none'" aria-label="Dismiss">×</button>

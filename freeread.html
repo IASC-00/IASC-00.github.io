@@ -33,7 +33,7 @@
 
 <script>
 /* ============================================================
-   FreeRead — redirect logic
+   FreeRead, redirect logic
    Hosted at: iswain.dev/freeread.html
    Called by the iOS Shortcut with ?url=<article URL>
 
@@ -43,7 +43,7 @@
 
 // --- CONFIG -------------------------------------------------------
 
-// Academic publisher domains — URLs containing these go through
+// Academic publisher domains - URLs containing these go through
 // Unpaywall / arXiv path instead of 12ft.io
 const ACADEMIC_DOMAINS = [
   'doi.org', 'arxiv.org', 'nature.com', 'springer.com',
@@ -53,10 +53,10 @@ const ACADEMIC_DOMAINS = [
   'medrxiv.org', 'ssrn.com', 'researchgate.net'
 ];
 
-// DOI pattern — used to extract DOI from academic URLs
+// DOI pattern - used to extract DOI from academic URLs
 const DOI_REGEX = /10\.\d{4,9}\/[^\s"'<>]+/;
 
-// Unpaywall contact email (required by their API terms — any valid email works)
+// Unpaywall contact email (required by their API terms - any valid email works)
 const UNPAYWALL_EMAIL = 'freeread@iswain.dev';
 
 // ------------------------------------------------------------------
@@ -158,7 +158,7 @@ async function handleAcademic(u) {
         }
       }
     } catch (e) {
-      // Unpaywall unreachable or timed out — fall through to 12ft
+      // Unpaywall unreachable or timed out - fall through to 12ft
     }
   }
 
