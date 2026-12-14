@@ -10,8 +10,10 @@ Read docs/brief_ian_2026-12-14.md first (owner's words and final picks at the bo
   resume-operations.pdf. Case studies at /work/ (generated, see below).
 - Every page carries the same header (seal + "ISDev", Services, How it works, Work, Career,
   "Start a project") and footer (full lockup + every link). Menu script: /site.js.
-- Older dark pages (notes/, privacy, terms, intake, full-intake, thank-you) keep their own body
-  styles under `body.legacy` and only take the shared header, footer and marigold accent.
+- Inner pages (notes/, privacy, terms, intake, full-intake, thank-you, tools/roi-calculator) are on the
+  light brand since 14 Dec 2026 (second pass): they use site.css's `pg-*` classes (reading column,
+  `.prose`, rows, numbered steps, form choices) and have no page CSS of their own. Demos (demos/*.html)
+  keep a small page style for their app chrome, on the same tokens. body.legacy and style.css are gone.
 
 ## Brand (rebrand of 14 Dec 2026, Ian picked option B)
 - Logo: the seal (a ringing bell with Franklin's key as clapper; rim "ISDEV · PHILADELPHIA" /
@@ -33,7 +35,7 @@ Read docs/brief_ian_2026-12-14.md first (owner's words and final picks at the bo
 - Type: Bricolage Grotesque (display, wordmark at 800, self-hosted in /fonts) and Newsreader
   (reading text). No monospace labels, no all-caps eyebrows.
 - Corners 3px on buttons and fields, 0 elsewhere. No shadows, no gradients.
-- CSS cache: bump the `?v=` on every stylesheet link when CSS changes (current: 20261214b).
+- CSS cache: bump the `?v=` on every stylesheet link when CSS changes (current: 20261214c).
 - The swan logo is retired; do not use images/swan-logo.png on new pages.
 
 ## Words

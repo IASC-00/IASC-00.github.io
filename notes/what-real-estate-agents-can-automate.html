@@ -9,76 +9,10 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png">
 <link rel="apple-touch-icon" href="/brand/apple-touch-icon-180.png">
 <link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css?v=20261214b">
-<style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-:root {
-  --dark: #16181D; --dark2: #1c1c1c; --light: #F5F5F3;
-  --dim: #888; --accent: #E8A33D; --accent-dark: #545A61;
-  --bd: rgba(255,255,255,0.09);
-}
-body { font-family: 'Bricolage Grotesque', system-ui, sans-serif; background: var(--dark); color: #e8e8e8; line-height: 1.7; -webkit-font-smoothing: antialiased; }
-.x-nav {
-  position: sticky; top: 0; z-index: 100;
-  background: rgba(15,15,15,0.95); backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--bd);
-  padding: 0 60px; height: 58px;
-  display: flex; align-items: center; justify-content: space-between; gap: 24px;
-}
-.x-nav-logo { font-size: 13px; font-weight: 800; letter-spacing: 0.05em; color: #fff; text-decoration: none; white-space: nowrap; }
-.x-nav-links { display: flex; gap: 28px; list-style: none; flex: 1; justify-content: center; }
-.x-nav-links a { font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.4); text-decoration: none; transition: color .15s; }
-.x-nav-links a:hover { color: #fff; }
-.x-nav-right { display: flex; align-items: center; gap: 16px; flex-shrink: 0; }
-.x-nav-cta { font-size: 12px; font-weight: 700; background: var(--accent); color: var(--dark); padding: 7px 18px; border-radius: 6px; text-decoration: none; transition: opacity .15s; white-space: nowrap; }
-.x-nav-cta:hover { opacity: 0.85; }
-.article-header { padding: 80px 60px 64px; border-bottom: 1px solid var(--bd); max-width: 760px; margin: 0 auto; }
-.back-link { font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.3); text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 32px; display: inline-block; transition: color .15s; }
-.back-link:hover { color: var(--accent); }
-.article-tag { font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; display: block; }
-.article-header h1 { font-size: clamp(30px,4vw,48px); font-weight: 900; letter-spacing: -0.03em; color: #fff; line-height: 1.1; margin-bottom: 20px; }
-.article-meta { font-size: 12px; color: rgba(255,255,255,0.25); }
-.article-meta span { margin-right: 20px; }
-.article-body { padding: 64px 60px 100px; max-width: 760px; margin: 0 auto; }
-.article-body h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: #fff; margin: 48px 0 16px; }
-.article-body h3 { font-size: 16px; font-weight: 700; color: rgba(255,255,255,0.8); margin: 32px 0 12px; }
-.article-body p { font-size: 16px; color: rgba(255,255,255,0.6); line-height: 1.85; margin-bottom: 20px; }
-.article-body p strong { color: #fff; font-weight: 700; }
-.article-body ul, .article-body ol { margin: 0 0 20px 20px; }
-.article-body li { font-size: 16px; color: rgba(255,255,255,0.6); line-height: 1.85; margin-bottom: 6px; }
-.article-body a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(232,163,61,0.3); }
-.article-body a:hover { border-color: var(--accent); }
-pre { background: #0d1117; border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 24px; margin: 24px 0; overflow-x: auto; }
-code { font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace; font-size: 13px; line-height: 1.7; color: #cdd9e5; }
-p code, li code { background: rgba(255,255,255,0.07); padding: 2px 7px; border-radius: 4px; font-size: 13.5px; color: rgba(255,255,255,0.75); }
-.callout { background: rgba(232,163,61,0.05); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 18px 24px; margin: 28px 0; }
-.callout p { margin: 0; color: rgba(255,255,255,0.55); font-size: 15px; }
-.callout p strong { color: var(--accent); }
-.task-list { list-style: none; margin: 0 0 20px 0; }
-.task-list li { font-size: 16px; color: rgba(255,255,255,0.6); line-height: 1.85; margin-bottom: 8px; padding-left: 28px; position: relative; }
-.task-list li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
-.divider { border: none; border-top: 1px solid var(--bd); margin: 48px 0; }
-.next-post { background: var(--dark2); border: 1px solid var(--bd); border-radius: 14px; padding: 32px; margin-top: 64px; text-decoration: none; display: block; transition: border-color .15s; }
-.next-post:hover { border-color: rgba(255,255,255,0.18); }
-.next-label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.25); margin-bottom: 10px; display: block; }
-.next-title { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
-.x-footer { background: #080808; padding: 28px 60px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: rgba(255,255,255,0.2); flex-wrap: wrap; gap: 12px; border-top: 1px solid var(--bd); }
-.x-footer a { color: rgba(255,255,255,0.35); text-decoration: none; transition: color .15s; }
-.x-footer a:hover { color: #fff; }
-.x-footer-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
-@media (max-width: 960px) {
-  .x-nav { padding-left: 28px; padding-right: 28px; }
-  .article-header, .article-body { padding-left: 28px; padding-right: 28px; }
-  .x-footer { padding-left: 28px; padding-right: 28px; }
-}
-@media (max-width: 640px) {
-  .x-nav-links { display: none; }
-  .x-footer { flex-direction: column; }
-}
-</style>
+<link rel="stylesheet" href="/site.css?v=20261214c">
 </head>
-<body class="legacy">
+<body>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="nav">
   <div class="frame nav-inner">
@@ -108,18 +42,13 @@ p code, li code { background: rgba(255,255,255,0.07); padding: 2px 7px; border-r
   <a href="/#contact">Start a project</a>
 </div>
 
-<div class="article-header">
-  <a href="/notes/" class="back-link">← Notes</a>
-  <span class="article-tag">Real Estate &middot; Automation &middot; AI</span>
-  <h1>What Real Estate Agents Can Automate This Week</h1>
-  <div class="article-meta">
-    <span>March 2026</span>
-    <span>4 min read</span>
-  </div>
-</div>
-
-<div class="article-body">
-
+<main id="main" class="frame pg">
+  <header class="pg-head">
+    <a href="/notes/" class="pg-by">Notes</a>
+    <h1>What Real Estate Agents Can Automate This Week</h1>
+    <p class="pg-meta">March 2026 &middot; 4 min read</p>
+  </header>
+  <article class="prose pg-col">
   <p>Most agents are running the same manual tasks every single day, writing listing descriptions, answering the same buyer questions, following up on leads that went cold. None of it requires a human. It just requires the right setup.</p>
 
   <p>Here are five things you can hand off to automation this week, in order of how fast you'll see a return.</p>
@@ -132,7 +61,7 @@ p code, li code { background: rgba(255,255,255,0.07); padding: 2px 7px; border-r
 
   <p><strong>Time saved per listing: 20–25 minutes.</strong> If you're doing 3–4 listings a month, that's 1–2 hours back immediately.</p>
 
-  <div class="callout">
+  <div class="pg-pull">
     <p><strong>See the idea:</strong> The <a href="/demos/rental-generator.html">listing writer demo</a> is a scripted walkthrough for rental listings: enter a unit's details and it fills a template. A real build for sale listings writes from your own notes, in your voice.</p>
   </div>
 
@@ -166,7 +95,7 @@ p code, li code { background: rgba(255,255,255,0.07); padding: 2px 7px; border-r
 
   <p>The listing description generator is the fastest win, low cost, immediate time savings, zero risk. Start there, see how it fits into your workflow, and go from there.</p>
 
-  <ul class="task-list">
+  <ul class="pg-ticks">
     <li>Click through the <a href="/demos/rental-generator.html">listing writer demo</a> to see the flow</li>
     <li>Note how long it currently takes you to write a description vs. how long the tool takes</li>
     <li>If it works for you, get it set up and embedded in your workflow</li>
@@ -174,16 +103,16 @@ p code, li code { background: rgba(255,255,255,0.07); padding: 2px 7px; border-r
 
   <p>The chatbot and follow-up automation are the next logical steps once the listing tool is running. They work together, the chatbot captures leads, the follow-up sequence keeps them warm.</p>
 
-  <hr class="divider">
+  <hr>
 
   <p>If you want to talk through which of these makes sense for your practice first, <a href="/#contact">send me a message</a>. No pitch, just a straightforward conversation about what's worth building.</p>
 
-  <a href="/notes/" class="next-post">
-    <span class="next-label">More notes</span>
-    <div class="next-title">All notes</div>
+  <a href="/notes/" class="pg-next">
+    <span>More notes</span>
+    <strong>All notes</strong>
   </a>
-
-</div>
+  </article>
+</main>
 
 <footer class="foot">
   <div class="frame">
@@ -204,7 +133,7 @@ p code, li code { background: rgba(255,255,255,0.07); padding: 2px 7px; border-r
     <p class="foot-line">ISDev is Ian Swain, Philadelphia. <a href="mailto:contact@iswain.dev">contact@iswain.dev</a></p>
   </div>
 </footer>
-<script src="/site.js?v=20261214b" defer></script><!-- look-ok: mobile menu; the page works without it -->
+<script src="/site.js?v=20261214c" defer></script><!-- look-ok: mobile menu; the page works without it -->
 
 </body>
 </html>

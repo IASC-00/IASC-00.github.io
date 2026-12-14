@@ -12,138 +12,10 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png">
 <link rel="apple-touch-icon" href="/brand/apple-touch-icon-180.png">
 <link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css?v=20261214b">
-<style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-:root {
-  --dark:        #131313;
-  --dark2:       #1c1c1c;
-  --accent:      #E8A33D;
-  --accent-dark: #545A61;
-  --bd:          rgba(255,255,255,0.09);
-}
-body {
-  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
-  background: var(--dark); color: #e8e8e8;
-  line-height: 1.7; -webkit-font-smoothing: antialiased;
-}
-.x-nav {
-  position: sticky; top: 0; z-index: 100;
-  background: rgba(15,15,15,0.95); backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--bd); padding: 0 60px; height: 58px;
-  display: flex; align-items: center; justify-content: space-between;
-}
-.x-nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-.x-nav-logo img { width: 28px; height: 28px; }
-.x-nav-logo span { font-size: 13px; font-weight: 800; letter-spacing: 0.05em; color: #fff; }
-.x-nav-back { font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.4); text-decoration: none; transition: color .15s; }
-.x-nav-back:hover { color: #fff; }
-
-.page { max-width: 720px; margin: 0 auto; padding: 80px 40px 120px; }
-.page-header { margin-bottom: 64px; }
-.page-label { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(232,163,61,0.7); margin-bottom: 16px; display: block; }
-.page-header h1 { font-size: clamp(30px, 3.5vw, 46px); font-weight: 900; letter-spacing: -0.04em; color: #fff; line-height: 1.05; margin-bottom: 12px; }
-.page-sub { font-size: 15px; color: rgba(255,255,255,0.4); max-width: 520px; }
-
-/* Sections */
-.intake-section { margin-bottom: 56px; padding-bottom: 56px; border-bottom: 1px solid var(--bd); }
-.intake-section:last-of-type { border-bottom: none; }
-.sec-num { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 8px; display: block; }
-.sec-title { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; color: #fff; margin-bottom: 4px; }
-.sec-desc { font-size: 13px; color: rgba(255,255,255,0.35); margin-bottom: 28px; }
-
-label { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 8px; }
-input[type="text"], input[type="email"], textarea, select {
-  width: 100%; background: var(--dark2); border: 1px solid var(--bd);
-  border-radius: 8px; padding: 13px 16px; font-size: 14px; font-family: inherit;
-  color: #fff; outline: none; transition: border-color .15s; display: block;
-}
-input:focus, textarea:focus, select:focus { border-color: var(--accent); }
-textarea { resize: vertical; min-height: 100px; }
-select {
-  appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='rgba(255,255,255,0.3)' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
-  background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; cursor: pointer;
-}
-select option { background: #1c1c1c; color: #fff; }
-.field { margin-bottom: 20px; }
-.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
-.optional-tag { font-size: 10px; color: rgba(255,255,255,0.2); font-weight: 400; margin-left: 6px; text-transform: uppercase; letter-spacing: 0.06em; }
-.hint { font-size: 12px; color: rgba(255,255,255,0.22); margin-top: 8px; }
-
-/* Checkboxes */
-.check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.check-item { position: relative; }
-.check-item input[type="checkbox"] { position: absolute; opacity: 0; width: 0; height: 0; }
-.check-item label {
-  display: flex; align-items: center; gap: 10px;
-  background: var(--dark2); border: 1px solid var(--bd);
-  border-radius: 8px; padding: 12px 16px; cursor: pointer;
-  font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.6);
-  text-transform: none; letter-spacing: 0; transition: border-color .15s, color .15s;
-}
-.check-item label::before {
-  content: ''; width: 16px; height: 16px; border: 1.5px solid rgba(255,255,255,0.2);
-  border-radius: 4px; flex-shrink: 0; transition: background .15s, border-color .15s;
-}
-.check-item input:checked + label { border-color: var(--accent); color: #fff; }
-.check-item input:checked + label::before { background: var(--accent); border-color: var(--accent); }
-
-/* Option cards */
-.option-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
-.option-item { position: relative; }
-.option-item input[type="radio"] { position: absolute; opacity: 0; width: 0; height: 0; }
-.option-item label {
-  display: block; background: var(--dark2); border: 1px solid var(--bd);
-  border-radius: 10px; padding: 16px 18px; cursor: pointer;
-  text-transform: none; letter-spacing: 0; transition: border-color .15s;
-}
-.option-item input:checked + label { border-color: var(--accent); }
-.opt-title { font-size: 14px; font-weight: 700; color: #fff; display: block; }
-
-/* Gold question */
-.gold-box { background: rgba(232,163,61,0.06); border: 1px solid rgba(232,163,61,0.2); border-radius: 12px; padding: 28px; margin-bottom: 20px; }
-.gold-label { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; display: block; }
-.gold-question { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; color: #fff; margin-bottom: 16px; }
-.gold-box textarea { background: rgba(0,0,0,0.25); border-color: rgba(232,163,61,0.2); }
-.gold-box textarea:focus { border-color: var(--accent); }
-
-/* Submit */
-.submit-wrap { margin-top: 48px; }
-.btn-submit {
-  background: var(--accent); color: var(--dark); padding: 16px 36px;
-  border-radius: 6px; font-size: 14px; font-weight: 800; border: none;
-  cursor: pointer; transition: opacity .15s; width: 100%;
-}
-.btn-submit:hover { opacity: 0.85; }
-.submit-note { font-size: 12px; color: rgba(255,255,255,0.25); text-align: center; margin-top: 14px; }
-.disclaimer { font-size: 12px; color: rgba(255,255,255,0.2); margin-top: 10px; text-align: center; font-style: italic; }
-
-/* Consent */
-.consent-section { margin-bottom: 48px; padding: 24px 28px; background: rgba(232,163,61,0.05); border: 1px solid rgba(232,163,61,0.18); border-radius: 12px; }
-.consent-title { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; display: block; }
-.consent-item { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
-.consent-item:last-child { margin-bottom: 0; }
-.consent-item input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; accent-color: var(--accent); cursor: pointer; }
-.consent-item label { font-size: 13px; color: rgba(255,255,255,0.65); cursor: pointer; text-transform: none; letter-spacing: 0; font-weight: 400; margin-bottom: 0; }
-.consent-item label a { color: var(--accent); text-decoration: none; }
-.consent-item label a:hover { text-decoration: underline; }
-
-/* Success */
-.success { display: none; text-align: center; padding: 80px 0; }
-.success.show { display: block; }
-.success h2 { font-size: 32px; font-weight: 900; letter-spacing: -0.03em; color: #fff; margin-bottom: 12px; }
-.success p { font-size: 15px; color: rgba(255,255,255,0.45); margin-bottom: 40px; }
-.success-cta { display: inline-block; background: var(--accent); color: var(--dark); padding: 14px 28px; border-radius: 6px; font-size: 13px; font-weight: 800; text-decoration: none; }
-
-@media (max-width: 600px) {
-  .x-nav { padding: 0 24px; }
-  .page { padding: 48px 24px 80px; }
-  .field-row, .check-grid, .option-grid { grid-template-columns: 1fr; }
-}
-</style>
+<link rel="stylesheet" href="/site.css?v=20261214c">
 </head>
-<body class="legacy">
+<body>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="nav">
   <div class="frame nav-inner">
@@ -173,218 +45,187 @@ select option { background: #1c1c1c; color: #fff; }
   <a href="/#contact">Start a project</a>
 </div>
 
-<div class="page">
+<main id="main" class="frame pg">
+  <header class="pg-head">
+    <p class="pg-by">Full project intake</p>
+    <h1>Let's scope this properly.</h1>
+    <p class="pg-lede">It takes 5 to 10 minutes. More detail means a more accurate quote.</p>
+  </header>
 
-  <div class="page-header">
-    <span class="page-label">Full Project Intake</span>
-    <h1>Let's scope this<br>properly.</h1>
-    <p class="page-sub">Takes 5–10 minutes. More detail = more accurate quote.</p>
-  </div>
-
-  <form id="full-intake-form" action="https://formspree.io/f/mzdaldva" method="POST">
+  <div class="pg-col">
+  <form id="full-intake-form" class="form" action="https://formspree.io/f/mzdaldva" method="POST">
     <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
     <input type="hidden" name="_subject" value="Full Project Intake, iswain.dev">
     <input type="hidden" name="_next" value="https://www.iswain.dev/thank-you.html">
 
     <!-- Consent (top, required) -->
-    <div class="consent-section">
-      <span class="consent-title">Before we begin, required to submit</span>
-      <div class="consent-item">
+    <fieldset class="pg-group">
+      <legend class="pg-q">Before we begin (required to submit)</legend>
+      <div class="pg-consent">
         <input type="checkbox" id="consent-accurate" name="consent_accurate" value="confirmed" required>
         <label for="consent-accurate">I confirm the information I'm submitting is accurate and I have authority to share it.</label>
       </div>
-      <div class="consent-item">
+      <div class="pg-consent">
         <input type="checkbox" id="consent-terms" name="consent_terms" value="agreed" required>
         <label for="consent-terms">I agree to the <a href="/terms.html" target="_blank">Terms of Service</a>.</label>
       </div>
-      <div class="consent-item">
+      <div class="pg-consent">
         <input type="checkbox" id="consent-privacy" name="consent_privacy" value="acknowledged" required>
         <label for="consent-privacy">I understand my data is handled per the <a href="/privacy-policy.html" target="_blank">Privacy Policy</a>.</label>
       </div>
-    </div>
+    </fieldset>
 
     <!-- Section 1: Business Context -->
-    <div class="intake-section">
-      <span class="sec-num">01</span>
-      <h2 class="sec-title">Business Context</h2>
-      <p class="sec-desc">Help me understand what you do before I look at what to build.</p>
-      <div class="field-row">
-        <div class="field">
+    <div class="pg-group">
+      <h2>Business Context</h2>
+      <p class="pg-group-d">Help me understand what you do before I look at what to build.</p>
+      <div class="form-row">
+        <div class="form-field">
           <label for="name">Your Name</label>
           <input id="name" type="text" name="name" required autocomplete="name" placeholder="Full name">
         </div>
-        <div class="field">
+        <div class="form-field">
           <label for="email">Email</label>
           <input id="email" type="email" name="email" required autocomplete="email" placeholder="your@email.com">
         </div>
       </div>
-      <div class="field">
+      <div class="form-field">
         <label for="biz-desc">What does your company do?</label>
         <textarea id="biz-desc" name="business_description" placeholder="Describe what you sell or do, who your customers are, and roughly how big the operation is." required></textarea>
       </div>
-      <div class="field">
+      <div class="form-field">
         <label for="customers">Who are your customers?</label>
-        <input id="customers" type="text" name="customers" placeholder="e.g. Local restaurants, residential property owners, B2B SaaS companies, home buyers..." required>
+        <input id="customers" type="text" name="customers" placeholder="For example: local restaurants, homeowners, other businesses" required>
       </div>
-      <div class="field">
-        <label for="current-tools">What tools do you use? <span class="optional-tag">CRM, email, spreadsheets all count</span></label>
-        <textarea id="current-tools" name="current_tools" placeholder="e.g. Shopify, HubSpot, Google Sheets, Slack, Airtable, QuickBooks, Mailchimp, a custom CRM..." style="min-height:80px;"></textarea>
+      <div class="form-field">
+        <label for="current-tools">What tools do you use? <span class="pg-opt">(CRM, email, spreadsheets all count)</span></label>
+        <textarea id="current-tools" name="current_tools" placeholder="For example: an online store, a customer list, spreadsheets, an email tool, a bookkeeping app"></textarea>
       </div>
     </div>
 
     <!-- Section 2: Problem -->
-    <div class="intake-section">
-      <span class="sec-num">02</span>
-      <h2 class="sec-title">Problem</h2>
-      <p class="sec-desc">The clearer you are here, the better I can scope, and the less back-and-forth later.</p>
-      <div class="field">
+    <div class="pg-group">
+      <h2>Problem</h2>
+      <p class="pg-group-d">The clearer you are here, the better I can scope, and the less back-and-forth later.</p>
+      <div class="form-field">
         <label for="problem">Biggest problem this project solves?</label>
         <textarea id="problem" name="problem_definition" placeholder="e.g. My team spends 3 hours a day manually answering the same customer questions. New leads come in but nobody qualifies them before the sales call." required></textarea>
       </div>
-      <div class="field">
+      <div class="form-field">
         <label for="current-fix">How do you handle it today?</label>
-        <textarea id="current-fix" name="current_solution" placeholder="Manually? Spreadsheet? Paid software you've outgrown?" style="min-height:80px;"></textarea>
+        <textarea id="current-fix" name="current_solution" placeholder="Manually? Spreadsheet? Paid software you've outgrown?"></textarea>
       </div>
-      <div class="field">
-        <label for="cost">What does it cost you? <span class="optional-tag">time / money / stress</span></label>
+      <div class="form-field">
+        <label for="cost">What does it cost you? <span class="pg-opt">(time / money / stress)</span></label>
         <input id="cost" type="text" name="problem_cost" placeholder="e.g. ~5 hours/week, 2 missed leads per month, constant manual errors...">
       </div>
     </div>
 
     <!-- Section 3: Technical Scope -->
-    <div class="intake-section">
-      <span class="sec-num">03</span>
-      <h2 class="sec-title">Technical Scope</h2>
-      <p class="sec-desc">Select everything the system needs to do.</p>
-      <div class="check-grid">
-        <div class="check-item"><input type="checkbox" id="ts1" name="scope[]" value="AI Chatbot"><label for="ts1">AI Chatbot</label></div>
-        <div class="check-item"><input type="checkbox" id="ts2" name="scope[]" value="API Integrations"><label for="ts2">API Integrations</label></div>
-        <div class="check-item"><input type="checkbox" id="ts3" name="scope[]" value="Automated Workflows"><label for="ts3">Automated Workflows</label></div>
-        <div class="check-item"><input type="checkbox" id="ts4" name="scope[]" value="Database"><label for="ts4">Database</label></div>
-        <div class="check-item"><input type="checkbox" id="ts5" name="scope[]" value="Admin Dashboard"><label for="ts5">Admin Dashboard</label></div>
-        <div class="check-item"><input type="checkbox" id="ts6" name="scope[]" value="Custom UI"><label for="ts6">Custom UI</label></div>
-        <div class="check-item"><input type="checkbox" id="ts7" name="scope[]" value="Data Scraping"><label for="ts7">Data Scraping</label></div>
-        <div class="check-item"><input type="checkbox" id="ts8" name="scope[]" value="File Processing (CSV, PDF, etc.)"><label for="ts8">File Processing</label></div>
-        <div class="check-item"><input type="checkbox" id="ts9" name="scope[]" value="User Authentication / Logins"><label for="ts9">User Auth / Logins</label></div>
-        <div class="check-item"><input type="checkbox" id="ts10" name="scope[]" value="Payment Processing"><label for="ts10">Payments</label></div>
-        <div class="check-item"><input type="checkbox" id="ts11" name="scope[]" value="Email / SMS Notifications"><label for="ts11">Email / SMS Alerts</label></div>
-        <div class="check-item"><input type="checkbox" id="ts12" name="scope[]" value="Reporting / Analytics"><label for="ts12">Reporting / Analytics</label></div>
+    <div class="pg-group">
+      <h2>Technical Scope</h2>
+      <p class="pg-group-d">Select everything the system needs to do.</p>
+      <div class="pg-checks">
+        <label><input type="checkbox" id="ts1" name="scope[]" value="AI Chatbot">AI Chatbot</label>
+        <label><input type="checkbox" id="ts2" name="scope[]" value="API Integrations">API Integrations</label>
+        <label><input type="checkbox" id="ts3" name="scope[]" value="Automated Workflows">Automated Workflows</label>
+        <label><input type="checkbox" id="ts4" name="scope[]" value="Database">Database</label>
+        <label><input type="checkbox" id="ts5" name="scope[]" value="Admin Dashboard">Admin Dashboard</label>
+        <label><input type="checkbox" id="ts6" name="scope[]" value="Custom UI">Custom UI</label>
+        <label><input type="checkbox" id="ts7" name="scope[]" value="Data Scraping">Data Scraping</label>
+        <label><input type="checkbox" id="ts8" name="scope[]" value="File Processing (CSV, PDF, etc.)">File Processing</label>
+        <label><input type="checkbox" id="ts9" name="scope[]" value="User Authentication / Logins">User Auth / Logins</label>
+        <label><input type="checkbox" id="ts10" name="scope[]" value="Payment Processing">Payments</label>
+        <label><input type="checkbox" id="ts11" name="scope[]" value="Email / SMS Notifications">Email / SMS Alerts</label>
+        <label><input type="checkbox" id="ts12" name="scope[]" value="Reporting / Analytics">Reporting / Analytics</label>
       </div>
-      <div class="field" style="margin-top:16px;">
-        <label for="scope-other">Anything else? <span class="optional-tag">optional</span></label>
+      <div class="form-field pg-gap">
+        <label for="scope-other">Anything else? <span class="pg-opt">(optional)</span></label>
         <input id="scope-other" type="text" name="scope_other" placeholder="Describe anything not listed above...">
       </div>
     </div>
 
     <!-- Section 4: Integrations -->
-    <div class="intake-section">
-      <span class="sec-num">04</span>
-      <h2 class="sec-title">Integrations</h2>
-      <p class="sec-desc">What external services must this connect to?</p>
-      <div class="field">
-        <label for="integrations">External tools to connect <span class="optional-tag">optional</span></label>
-        <textarea id="integrations" name="integrations" placeholder="e.g. Slack for notifications, Gmail for sending emails, Shopify for product data, a custom REST API..." style="min-height:80px;"></textarea>
+    <div class="pg-group">
+      <h2>Integrations</h2>
+      <p class="pg-group-d">What external services must this connect to?</p>
+      <div class="form-field">
+        <label for="integrations">External tools to connect <span class="pg-opt">(optional)</span></label>
+        <textarea id="integrations" name="integrations" placeholder="For example: your team chat for alerts, your email for sending, your online store for product data"></textarea>
       </div>
-      <div class="field">
-        <label>Will the system need access to private company data? <span class="optional-tag">credentials, customer data, etc.</span></label>
-        <div class="option-grid" style="grid-template-columns:1fr 1fr;margin-top:10px;">
-          <div class="option-item">
-            <input type="radio" id="data-yes" name="data_access" value="Yes, I confirm I have legal authority to provide this data">
-            <label for="data-yes"><span class="opt-title">Yes</span><span style="font-size:11px;color:rgba(255,255,255,0.35);display:block;margin-top:3px;">I confirm I have legal authority to provide this data</span></label>
-          </div>
-          <div class="option-item">
-            <input type="radio" id="data-no" name="data_access" value="No, public or new data only">
-            <label for="data-no"><span class="opt-title">No</span><span style="font-size:11px;color:rgba(255,255,255,0.35);display:block;margin-top:3px;">Public or new data only</span></label>
-          </div>
+      <div class="form-field">
+        <p class="pg-sub-q">Will the system need access to private company data? <span class="pg-opt">(credentials, customer data, etc.)</span></p>
+        <div class="pg-checks">
+          <label><input type="radio" id="data-yes" name="data_access" value="Yes, I confirm I have legal authority to provide this data"><span><span class="pg-choice-t">Yes</span><span class="pg-choice-s">I confirm I have legal authority to provide this data</span></span></label>
+          <label><input type="radio" id="data-no" name="data_access" value="No, public or new data only"><span><span class="pg-choice-t">No</span><span class="pg-choice-s">Public or new data only</span></span></label>
         </div>
       </div>
     </div>
 
     <!-- Section 5: Deliverables -->
-    <div class="intake-section">
-      <span class="sec-num">05</span>
-      <h2 class="sec-title">Deliverables</h2>
-      <p class="sec-desc">What do you want handed over at the end?</p>
-      <div class="check-grid">
-        <div class="check-item"><input type="checkbox" id="d1" name="deliverables[]" value="Web App"><label for="d1">Web App</label></div>
-        <div class="check-item"><input type="checkbox" id="d2" name="deliverables[]" value="Chatbot"><label for="d2">Chatbot</label></div>
-        <div class="check-item"><input type="checkbox" id="d3" name="deliverables[]" value="API / Backend"><label for="d3">API / Backend</label></div>
-        <div class="check-item"><input type="checkbox" id="d4" name="deliverables[]" value="Automation Script"><label for="d4">Automation Script</label></div>
-        <div class="check-item"><input type="checkbox" id="d5" name="deliverables[]" value="Full Source Code"><label for="d5">Full Source Code</label></div>
-        <div class="check-item"><input type="checkbox" id="d6" name="deliverables[]" value="Deployed to Live URL"><label for="d6">Deployed Live</label></div>
-        <div class="check-item"><input type="checkbox" id="d7" name="deliverables[]" value="Documentation"><label for="d7">Documentation</label></div>
-        <div class="check-item"><input type="checkbox" id="d8" name="deliverables[]" value="Admin Panel"><label for="d8">Admin Panel</label></div>
+    <div class="pg-group">
+      <h2>Deliverables</h2>
+      <p class="pg-group-d">What do you want handed over at the end?</p>
+      <div class="pg-checks">
+        <label><input type="checkbox" id="d1" name="deliverables[]" value="Web App">Web App</label>
+        <label><input type="checkbox" id="d2" name="deliverables[]" value="Chatbot">Chatbot</label>
+        <label><input type="checkbox" id="d3" name="deliverables[]" value="API / Backend">API / Backend</label>
+        <label><input type="checkbox" id="d4" name="deliverables[]" value="Automation Script">Automation Script</label>
+        <label><input type="checkbox" id="d5" name="deliverables[]" value="Full Source Code">Full Source Code</label>
+        <label><input type="checkbox" id="d6" name="deliverables[]" value="Deployed to Live URL">Deployed Live</label>
+        <label><input type="checkbox" id="d7" name="deliverables[]" value="Documentation">Documentation</label>
+        <label><input type="checkbox" id="d8" name="deliverables[]" value="Admin Panel">Admin Panel</label>
       </div>
     </div>
 
     <!-- Section 6: Timeline & Support -->
-    <div class="intake-section">
-      <span class="sec-num">06</span>
-      <h2 class="sec-title">Timeline &amp; Support</h2>
-      <p class="sec-desc">How fast do you need it, and what happens after launch?</p>
-      <label style="margin-bottom:10px;">Timeline preference</label>
-      <div class="option-grid" style="margin-bottom:28px;">
-        <div class="option-item">
-          <input type="radio" id="t1" name="timeline" value="Fastest possible (1–2 weeks)">
-          <label for="t1"><span class="opt-title">Fastest possible</span><span style="font-size:11px;color:rgba(255,255,255,0.35);display:block;margin-top:3px;">1–2 weeks</span></label>
-        </div>
-        <div class="option-item">
-          <input type="radio" id="t2" name="timeline" value="Standard (2–4 weeks)">
-          <label for="t2"><span class="opt-title">Standard</span><span style="font-size:11px;color:rgba(255,255,255,0.35);display:block;margin-top:3px;">2–4 weeks</span></label>
-        </div>
-        <div class="option-item">
-          <input type="radio" id="t3" name="timeline" value="Flexible timeline">
-          <label for="t3"><span class="opt-title">Flexible</span><span style="font-size:11px;color:rgba(255,255,255,0.35);display:block;margin-top:3px;">No hard deadline</span></label>
-        </div>
+    <div class="pg-group">
+      <h2>Timeline &amp; Support</h2>
+      <p class="pg-group-d">How fast do you need it, and what happens after launch?</p>
+      <p class="pg-sub-q">Timeline preference</p>
+      <div class="pg-checks">
+        <label><input type="radio" id="t1" name="timeline" value="Fastest possible (1–2 weeks)"><span><span class="pg-choice-t">Fastest possible</span><span class="pg-choice-s">1–2 weeks</span></span></label>
+        <label><input type="radio" id="t2" name="timeline" value="Standard (2–4 weeks)"><span><span class="pg-choice-t">Standard</span><span class="pg-choice-s">2–4 weeks</span></span></label>
+        <label><input type="radio" id="t3" name="timeline" value="Flexible timeline"><span><span class="pg-choice-t">Flexible</span><span class="pg-choice-s">No hard deadline</span></span></label>
       </div>
-      <label style="margin-bottom:10px;">Ongoing support after launch?</label>
-      <div class="option-grid">
-        <div class="option-item">
-          <input type="radio" id="m1" name="maintenance" value="One-time build, I'll maintain it myself">
-          <label for="m1"><span class="opt-title">One-time build</span></label>
-        </div>
-        <div class="option-item">
-          <input type="radio" id="m2" name="maintenance" value="Monthly support retainer">
-          <label for="m2"><span class="opt-title">Monthly support</span></label>
-        </div>
-        <div class="option-item">
-          <input type="radio" id="m3" name="maintenance" value="Not sure yet">
-          <label for="m3"><span class="opt-title">Not sure yet</span></label>
-        </div>
+      <p class="pg-sub-q">Ongoing support after launch?</p>
+      <div class="pg-checks">
+        <label><input type="radio" id="m1" name="maintenance" value="One-time build, I'll maintain it myself"><span><span class="pg-choice-t">One-time build</span></span></label>
+        <label><input type="radio" id="m2" name="maintenance" value="Monthly support retainer"><span><span class="pg-choice-t">Monthly support</span></span></label>
+        <label><input type="radio" id="m3" name="maintenance" value="Not sure yet"><span><span class="pg-choice-t">Not sure yet</span></span></label>
       </div>
     </div>
 
     <!-- Section 7: Success Vision -->
-    <div class="intake-section">
-      <span class="sec-num">07</span>
-      <h2 class="sec-title">Success Vision</h2>
-      <p class="sec-desc">This is the most important question on the form.</p>
-      <div class="gold-box">
-        <span class="gold-label">If this works perfectly, success looks like…</span>
-        <textarea name="success_vision" placeholder="Be specific. e.g. Every new lead gets an automated follow-up within 5 minutes. My team never manually answers a customer question again. I get a clean report every Monday without touching a spreadsheet." required></textarea>
+    <div class="pg-group">
+      <h2>Success Vision</h2>
+      <p class="pg-group-d">This is the most important question on the form.</p>
+      <div class="form-field">
+        <label for="vision">If this works perfectly, success looks like…</label>
+        <textarea id="vision" name="success_vision" placeholder="Be specific. e.g. Every new lead gets an automated follow-up within 5 minutes. My team never manually answers a customer question again. I get a clean report every Monday without touching a spreadsheet." required></textarea>
       </div>
-      <div class="field">
-        <label for="extra">Anything else I should know? <span class="optional-tag">optional</span></label>
-        <textarea id="extra" name="extra_notes" placeholder="Previous attempts, deal-breakers, hard requirements, quirks about your setup..." style="min-height:80px;"></textarea>
+      <div class="form-field">
+        <label for="extra">Anything else I should know? <span class="pg-opt">(optional)</span></label>
+        <textarea id="extra" name="extra_notes" placeholder="Previous attempts, deal-breakers, hard requirements, quirks about your setup..."></textarea>
       </div>
     </div>
 
     <!-- Submit -->
-    <div class="submit-wrap">
-      <button type="submit" class="btn-submit" id="submit-btn">Send Proposal + Contract →</button>
-      <p class="submit-note">I'll respond within 24 hours. Work begins, and payment is collected, only after the contract is signed.</p>
-      <p class="disclaimer">AI-generated outputs may contain inaccuracies. Clients are responsible for reviewing all outputs before use in production.</p>
+    <div class="pg-group">
+      <button type="submit" class="btn btn-solid" id="submit-btn">Send the intake</button>
+      <p class="pg-meta">I'll respond within 24 hours. Work begins, and payment is collected, only after the contract is signed.</p>
+      <p class="pg-meta">AI-generated outputs may contain inaccuracies. Clients are responsible for reviewing all outputs before use in production.</p>
     </div>
 
   </form>
 
-  <div class="success" id="success-msg">
+  <div class="pg-done" id="success-msg">
     <h2>Intake received.</h2>
     <p>This gives me everything I need to scope and quote your project. I'll be in touch within 24 hours with a proposal and contract. No payment is collected until after you've signed.</p>
-    <a href="https://calendly.com/iswain-dev" class="success-cta" target="_blank" rel="noopener noreferrer">Book a free 15-min call while you wait →</a>
+    <a href="https://calendly.com/iswain-dev" class="btn btn-solid" target="_blank" rel="noopener noreferrer">Book a free 15-minute call while you wait</a>
   </div>
-
-</div>
+  </div>
+</main>
 
 <script>
 document.getElementById('full-intake-form').addEventListener('submit', function(e) {
@@ -401,12 +242,12 @@ document.getElementById('full-intake-form').addEventListener('submit', function(
       this.style.display = 'none';
       document.getElementById('success-msg').classList.add('show');
     } else {
-      btn.textContent = 'Submit Full Intake →';
+      btn.textContent = 'Send the intake';
       btn.disabled = false;
       alert('Something went wrong. Please email contact@iswain.dev directly.');
     }
   }).catch(() => {
-    btn.textContent = 'Submit Full Intake →';
+    btn.textContent = 'Send the intake';
     btn.disabled = false;
     alert('Something went wrong. Please email contact@iswain.dev directly.');
   });
@@ -432,6 +273,6 @@ document.getElementById('full-intake-form').addEventListener('submit', function(
     <p class="foot-line">ISDev is Ian Swain, Philadelphia. <a href="mailto:contact@iswain.dev">contact@iswain.dev</a></p>
   </div>
 </footer>
-<script src="/site.js?v=20261214b" defer></script><!-- look-ok: mobile menu; the page works without it -->
+<script src="/site.js?v=20261214c" defer></script><!-- look-ok: mobile menu; the page works without it -->
 </body>
 </html>

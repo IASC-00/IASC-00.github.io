@@ -3,200 +3,198 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cybersecurity Lab Demo | iswain.dev</title>
+<title>Security Self-Assessment Demo | ISDev</title>
 <link rel="canonical" href="https://www.iswain.dev/demos/security-lab.html">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<meta name="description" content="A personal security checklist: answer it and get a score and the next steps to take first.">
+<link rel="icon" href="/brand/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon-180.png">
+<link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=20261214c">
 <style>
-  *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+  /* Security self-assessment demo. Tokens (paper, ink, graphite, accent, rule, tint, fonts) come from site.css. */
   :root {
-    --ink:#0E0E10;
-    --ink-2:#161719;
-    --ink-3:#1E2023;
-    --paper:#F5F4EF;
-    --accent:#A3CF9B;
-    --accent-2:#BCDDB5;
-    --tx:#ECECEA;
-    --tx-dim:rgba(255,255,255,0.56);
-    --line:rgba(255,255,255,0.09);
-    --line-2:rgba(255,255,255,0.15);
-    --sans:'Inter',system-ui,-apple-system,sans-serif;
-    --disp:'Space Grotesk','Inter',sans-serif;
-    --mono:'Space Mono','SF Mono',ui-monospace,monospace;
-    --bg:var(--ink-3);
-    --bg-alt:var(--ink-2);
-    --border:var(--line-2);
-    --text:var(--tx);
-    --dim:var(--tx-dim);
-    --green:var(--accent);
-    --green-bg:rgba(163,207,155,0.14);
-    --yellow:#fbbf24;
-    --yellow-bg:rgba(251,191,36,0.14);
-    --red:#f87171;
-    --red-bg:rgba(248,113,113,0.14);
-    --font:var(--sans);
+    --sl-panel:#FFFFFF;
+    --sl-line-2:#A9ADB0;
+    --sl-ok:#2F6B3A;    --sl-ok-bg:#E3EFE4;
+    --sl-mid:#8A5A00;   --sl-mid-bg:#F6EBD6;
+    --sl-bad:#B3261E;   --sl-bad-bg:#F6E1DF;
+    /* names the script sets inline */
+    --green:var(--sl-ok); --green-bg:var(--sl-ok-bg);
+    --yellow:var(--sl-mid); --yellow-bg:var(--sl-mid-bg);
+    --red:var(--sl-bad); --red-bg:var(--sl-bad-bg);
   }
-  body { font-family:var(--sans); background:var(--ink); color:var(--tx); font-size:15px; line-height:1.65; -webkit-font-smoothing:antialiased; overflow-x:hidden; min-height:100vh; }
-  .top-bar { background:var(--ink-2); color:var(--tx-dim); border-bottom:1px solid var(--line); text-align:center; padding:9px 20px; font-family:var(--mono); font-size:12px; letter-spacing:0.02em; }
-  .top-bar a { color:var(--accent); font-weight:700; text-decoration:none; }
-  nav { position:sticky; top:0; z-index:100; background:rgba(14,14,16,.86); border-bottom:1px solid var(--line); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); padding:0 36px; height:54px; display:flex; align-items:center; justify-content:space-between; }
-  .nav-brand { font-family:var(--disp); font-size:14px; font-weight:700; text-decoration:none; color:var(--tx); }
-  .nav-right { font-family:var(--mono); font-size:12px; letter-spacing:0.06em; text-transform:uppercase; color:var(--tx-dim); }
-  .page { max-width:720px; margin:0 auto; padding:52px 36px 80px; }
-  .page-label { font-family:var(--mono); font-size:12px; font-weight:400; text-transform:uppercase; letter-spacing:.16em; color:var(--accent); margin-bottom:10px; }
-  .page-title { font-family:var(--disp); font-size:clamp(24px,4vw,36px); font-weight:600; letter-spacing:-.025em; line-height:1.08; color:var(--tx); margin-bottom:10px; }
-  .page-desc { font-size:15px; color:var(--tx-dim); max-width:540px; margin-bottom:32px; }
+  .sl-page { max-width:760px; margin:0 auto; padding:clamp(48px,6vw,88px) var(--gx) clamp(72px,8vw,120px); }
+  .sl-by { font-family:var(--disp); font-size:1rem; color:var(--graphite); }
+  .sl-by::before { content:''; display:inline-block; width:1.8em; height:3px; background:var(--accent); vertical-align:0.3em; margin-right:0.7em; }
+  .sl-title { font-size:clamp(2.2rem,4.6vw,3.6rem); font-stretch:85%; font-weight:700; letter-spacing:-0.02em; line-height:1; margin-top:14px; }
+  .sl-desc { color:var(--graphite); max-width:56ch; margin:18px 0 36px; font-size:1.1rem; }
 
-  /* ── Categories ── */
-  .category { background:var(--ink-2); border:1px solid var(--line); border-radius:12px; overflow:hidden; margin-bottom:16px; }
-  .cat-header { padding:14px 18px; background:var(--ink-2); display:flex; align-items:center; gap:10px; cursor:pointer; user-select:none; transition:background .15s; }
-  .cat-header:hover { background:var(--ink-3); }
-  .cat-icon { font-size:18px; }
-  .cat-title { font-family:var(--disp); font-size:15px; font-weight:600; color:var(--tx); flex:1; }
-  .cat-score { font-family:var(--mono); font-size:12px; font-weight:700; padding:3px 10px; border-radius:5px; color:var(--tx-dim); }
-  .cat-toggle { font-size:12px; color:var(--tx-dim); transition:transform .2s; }
+  /* Categories: ruled rows that open */
+  .sl-cats { border-top:2px solid var(--ink); }
+  .sl-cat { border-bottom:1px solid var(--rule); }
+  .cat-header { padding:18px 0; display:flex; align-items:center; gap:14px; cursor:pointer; user-select:none; }
+  .cat-header:hover .cat-title { text-decoration:underline; text-decoration-color:var(--accent); text-decoration-thickness:2px; text-underline-offset:0.2em; }
+  .cat-title { font-family:var(--disp); font-size:clamp(1.2rem,1.8vw,1.45rem); font-weight:600; letter-spacing:-0.015em; flex:1; }
+  .cat-score { font-family:var(--disp); font-size:0.95rem; font-weight:600; padding:3px 10px; border-radius:3px; color:var(--graphite); font-variant-numeric:tabular-nums; }
+  .cat-toggle { font-family:var(--disp); font-size:0.9rem; color:var(--graphite); transition:transform .2s; }
   .cat-toggle.open { transform:rotate(180deg); }
-
-  .cat-body { padding:16px 18px; background:var(--ink-3); border-top:1px solid var(--line); display:none; flex-direction:column; gap:12px; }
+  .cat-body { padding:4px 0 22px; display:none; flex-direction:column; gap:14px; }
   .cat-body.open { display:flex; }
 
-  .question { display:flex; align-items:flex-start; gap:12px; }
-  .question input[type=checkbox] { width:17px; height:17px; margin-top:3px; flex-shrink:0; accent-color:var(--accent); cursor:pointer; }
-  .q-label { font-size:13.5px; color:var(--tx); cursor:pointer; line-height:1.55; }
-  .q-note { font-size:12px; color:var(--tx-dim); display:block; margin-top:2px; }
+  .sl-q { display:flex; align-items:flex-start; gap:12px; }
+  .sl-q input[type=checkbox] { width:18px; height:18px; margin-top:5px; flex-shrink:0; accent-color:var(--ink); cursor:pointer; }
+  .q-label { font-size:1.05rem; cursor:pointer; line-height:1.5; }
+  .q-note { font-family:var(--disp); font-size:0.9rem; color:var(--graphite); display:block; margin-top:2px; }
 
-  /* ── Score ── */
-  .score-section { margin-top:28px; background:var(--ink-2); border:1px solid var(--line); border-radius:12px; overflow:hidden; display:none; }
-  .score-section.visible { display:block; }
+  /* Score */
+  .sl-score { margin-top:36px; background:var(--sl-panel); border:1px solid var(--rule); display:none; }
+  .sl-score.visible { display:block; }
   .score-top { padding:24px; display:flex; align-items:center; gap:24px; flex-wrap:wrap; }
   .score-ring { width:90px; height:90px; flex-shrink:0; }
   .score-ring circle { transition:stroke-dashoffset .8s cubic-bezier(.4,0,.2,1); }
-  .score-ring circle:first-child { stroke:var(--line-2); }
+  .score-ring circle:first-child { stroke:var(--tint); }
   #ring-fg { stroke:var(--accent); }
-  .score-num { font-family:var(--disp); font-size:32px; font-weight:700; color:var(--tx); }
-  .score-label { font-family:var(--mono); font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--tx-dim); }
-  .score-grade { font-family:var(--mono); font-size:13px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; padding:6px 14px; border-radius:8px; display:inline-block; margin-top:6px; }
-  .score-grade.high   { background:var(--green-bg); color:var(--green); }
-  .score-grade.medium { background:var(--yellow-bg); color:var(--yellow); }
-  .score-grade.low    { background:var(--red-bg); color:var(--red); }
+  .score-num { font-family:var(--disp); font-size:2.2rem; font-weight:700; line-height:1.1; font-variant-numeric:tabular-nums; }
+  .sl-score-label { font-family:var(--disp); font-size:0.95rem; color:var(--graphite); }
+  .score-grade { font-family:var(--disp); font-size:0.95rem; font-weight:600; padding:5px 12px; border-radius:3px; display:inline-block; margin-top:8px; }
+  .score-grade.high   { background:var(--sl-ok-bg); color:var(--sl-ok); }
+  .score-grade.medium { background:var(--sl-mid-bg); color:var(--sl-mid); }
+  .score-grade.low    { background:var(--sl-bad-bg); color:var(--sl-bad); }
 
-  .recs { border-top:1px solid var(--line); }
-  .rec-header { padding:12px 18px; font-family:var(--mono); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.12em; color:var(--accent); background:var(--ink-3); border-bottom:1px solid var(--line); }
-  .rec-item { padding:12px 18px; border-bottom:1px solid var(--line); font-size:13.5px; color:var(--tx-dim); display:flex; gap:10px; align-items:flex-start; }
-  .rec-item strong { color:var(--tx); }
-  .rec-item:last-child { border-bottom:none; }
-  .rec-icon { flex-shrink:0; margin-top:1px; }
+  .recs { border-top:1px solid var(--rule); }
+  .sl-recs-head { padding:14px 24px; font-family:var(--disp); font-size:1.05rem; font-weight:600; border-bottom:1px solid var(--rule); }
+  .sl-rec { padding:14px 24px; border-bottom:1px solid var(--rule); font-size:1rem; color:var(--graphite); display:flex; gap:12px; align-items:baseline; }
+  .sl-rec strong { color:var(--ink); }
+  .sl-rec:last-child { border-bottom:none; }
+  .rec-icon { flex-shrink:0; font-family:var(--disp); font-weight:600; color:var(--ink); min-width:1.4em; font-variant-numeric:tabular-nums; }
 
-  /* ── Buttons ── */
-  .btn-row { display:flex; gap:10px; margin-top:24px; flex-wrap:wrap; }
-  .calc-btn { padding:12px 24px; border-radius:9px; background:var(--accent); color:var(--ink); font-family:var(--sans); font-size:14px; font-weight:600; border:none; cursor:pointer; transition:background .15s; }
-  .calc-btn:hover { background:var(--accent-2); }
-  .reset-btn { padding:12px 24px; border-radius:9px; background:var(--ink-2); color:var(--tx); font-family:var(--sans); font-size:14px; font-weight:500; border:1px solid var(--line-2); cursor:pointer; transition:border-color .15s, color .15s; }
-  .reset-btn:hover { border-color:var(--accent); color:var(--accent); }
+  .sl-actions { display:flex; gap:10px; margin-top:28px; flex-wrap:wrap; }
+  .btn:disabled { opacity:.5; cursor:not-allowed; }
 
-  @media (max-width: 600px) {
-    .page { padding: 36px 20px 60px; }
-    nav { padding: 0 20px; }
+  @media (max-width:600px) {
+    .score-top, .sl-recs-head, .sl-rec { padding-left:18px; padding-right:18px; }
   }
 </style>
 </head>
 <body>
-<div class="top-bar">Cybersecurity Lab Demo: personal security self-assessment · <a href="https://www.iswain.dev" target="_blank">iswain.dev</a></div>
-<nav>
-  <a class="nav-brand" href="https://www.iswain.dev">← iswain.dev</a>
-  <span class="nav-right">Cybersecurity Lab &middot; Demo</span>
-</nav>
-<div class="page">
-  <div class="page-label">project demo · security</div>
-  <h1 class="page-title">Security Self-Assessment</h1>
-  <p class="page-desc">A personal security hardening project covering breach exposure, password hygiene, 2FA deployment, and network auditing. Answer the checklist below to get your security score and prioritized recommendations.</p>
+<header class="nav">
+  <div class="frame nav-inner">
+    <a href="/" class="nav-logo" aria-label="ISDev, home"><img src="/brand/seal-small.svg" width="38" height="38" alt=""><span>ISDev</span></a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="/#services">Services</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#work">Work</a></li>
+        <li><a href="/career/">Career</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <a href="/#contact" class="nav-cta" data-goatcounter-click="nav-start-project">Start a project</a>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-mobile">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="nav-mobile" id="nav-mobile">
+  <a href="/#services">Services</a>
+  <a href="/#how">How it works</a>
+  <a href="/#work">Work</a>
+  <a href="/career/">Career</a>
+  <a href="/resume.html">Résumé</a>
+  <a href="/#contact">Start a project</a>
+</div>
+<main id="main">
+<div class="sl-page">
+  <p class="sl-by">Product demo: security checklist</p>
+  <h1 class="sl-title">Security self-assessment</h1>
+  <p class="sl-desc">A personal security checklist covering passwords, two-factor sign-in, what is exposed about you online, and your home network. Tick what is already true to get a score and the steps worth doing first.</p>
+
+  <div class="sl-cats">
 
   <!-- Passwords -->
-  <div class="category">
+  <div class="sl-cat">
     <div class="cat-header" onclick="toggle(this)">
-      <span class="cat-icon">🔑</span>
-      <span class="cat-title">Password Hygiene</span>
-      <span class="cat-score" id="score-passwords" style="background:var(--bg);border:1px solid var(--border)">0/4</span>
+      <span class="cat-title">Password habits</span>
+      <span class="cat-score" id="score-passwords" style="background:var(--tint)">0/4</span>
       <span class="cat-toggle">▾</span>
     </div>
     <div class="cat-body open">
-      <label class="question"><input type="checkbox" data-cat="passwords" onchange="updateCat('passwords')"><span class="q-label">I use a password manager for all accounts<span class="q-note">1Password, Bitwarden, Dashlane, etc.</span></span></label>
-      <label class="question"><input type="checkbox" data-cat="passwords" onchange="updateCat('passwords')"><span class="q-label">Every account has a unique password<span class="q-note">No passwords reused across sites</span></span></label>
-      <label class="question"><input type="checkbox" data-cat="passwords" onchange="updateCat('passwords')"><span class="q-label">All passwords are 16+ characters<span class="q-note">Or generated by a password manager</span></span></label>
-      <label class="question"><input type="checkbox" data-cat="passwords" onchange="updateCat('passwords')"><span class="q-label">I've rotated credentials after known breaches<span class="q-note">Checked via HaveIBeenPwned.com</span></span></label>
+      <label class="sl-q"><input type="checkbox" data-cat="passwords" onchange="updateCat('passwords')"><span class="q-label">I use a password manager for all accounts<span class="q-note">Any reputable manager counts</span></span></label>
+      <label class="sl-q"><input type="checkbox" data-cat="passwords" onchange="updateCat('passwords')"><span class="q-label">Every account has a unique password<span class="q-note">No passwords reused across sites</span></span></label>
+      <label class="sl-q"><input type="checkbox" data-cat="passwords" onchange="updateCat('passwords')"><span class="q-label">All passwords are 16+ characters<span class="q-note">Or generated by a password manager</span></span></label>
+      <label class="sl-q"><input type="checkbox" data-cat="passwords" onchange="updateCat('passwords')"><span class="q-label">I've rotated credentials after known breaches<span class="q-note">Checked on a breach-lookup site</span></span></label>
     </div>
   </div>
 
   <!-- 2FA -->
-  <div class="category">
+  <div class="sl-cat">
     <div class="cat-header" onclick="toggle(this)">
-      <span class="cat-icon">🔐</span>
-      <span class="cat-title">Two-Factor Authentication</span>
-      <span class="cat-score" id="score-2fa" style="background:var(--bg);border:1px solid var(--border)">0/4</span>
+      <span class="cat-title">Two-factor sign-in</span>
+      <span class="cat-score" id="score-2fa" style="background:var(--tint)">0/4</span>
       <span class="cat-toggle">▾</span>
     </div>
     <div class="cat-body">
-      <label class="question"><input type="checkbox" data-cat="2fa" onchange="updateCat('2fa')"><span class="q-label">2FA enabled on all financial accounts<span class="q-note">Banking, brokerage, PayPal, etc.</span></span></label>
-      <label class="question"><input type="checkbox" data-cat="2fa" onchange="updateCat('2fa')"><span class="q-label">2FA enabled on primary email accounts<span class="q-note">Gmail, Outlook, iCloud, ProtonMail</span></span></label>
-      <label class="question"><input type="checkbox" data-cat="2fa" onchange="updateCat('2fa')"><span class="q-label">Using app-based 2FA (not SMS) where available<span class="q-note">Google Authenticator, Authy, or hardware key</span></span></label>
-      <label class="question"><input type="checkbox" data-cat="2fa" onchange="updateCat('2fa')"><span class="q-label">2FA enabled on GitHub / cloud storage / social accounts<span class="q-note">GitHub, Google Drive, Instagram, etc.</span></span></label>
+      <label class="sl-q"><input type="checkbox" data-cat="2fa" onchange="updateCat('2fa')"><span class="q-label">2FA enabled on all financial accounts<span class="q-note">Banking, brokerage, payment apps</span></span></label>
+      <label class="sl-q"><input type="checkbox" data-cat="2fa" onchange="updateCat('2fa')"><span class="q-label">2FA enabled on primary email accounts<span class="q-note">Every inbox you use for sign-ins</span></span></label>
+      <label class="sl-q"><input type="checkbox" data-cat="2fa" onchange="updateCat('2fa')"><span class="q-label">Using app-based 2FA (not SMS) where available<span class="q-note">An authenticator app or a hardware key</span></span></label>
+      <label class="sl-q"><input type="checkbox" data-cat="2fa" onchange="updateCat('2fa')"><span class="q-label">2FA enabled on code, cloud storage and social accounts<span class="q-note">Code hosting, file storage, social profiles</span></span></label>
     </div>
   </div>
 
   <!-- Privacy -->
-  <div class="category">
+  <div class="sl-cat">
     <div class="cat-header" onclick="toggle(this)">
-      <span class="cat-icon">🕵️</span>
-      <span class="cat-title">Privacy &amp; PII Exposure</span>
-      <span class="cat-score" id="score-privacy" style="background:var(--bg);border:1px solid var(--border)">0/4</span>
+      <span class="cat-title">Privacy and personal details</span>
+      <span class="cat-score" id="score-privacy" style="background:var(--tint)">0/4</span>
       <span class="cat-toggle">▾</span>
     </div>
     <div class="cat-body">
-      <label class="question"><input type="checkbox" data-cat="privacy" onchange="updateCat('privacy')"><span class="q-label">I've checked data broker sites and submitted opt-outs<span class="q-note">Spokeo, Whitepages, BeenVerified, etc.</span></span></label>
-      <label class="question"><input type="checkbox" data-cat="privacy" onchange="updateCat('privacy')"><span class="q-label">Social media privacy settings reviewed and tightened<span class="q-note">Profile visibility, location sharing, tagged photos</span></span></label>
-      <label class="question"><input type="checkbox" data-cat="privacy" onchange="updateCat('privacy')"><span class="q-label">No personal address or phone number on public GitHub / LinkedIn<span class="q-note">Professional info only</span></span></label>
-      <label class="question"><input type="checkbox" data-cat="privacy" onchange="updateCat('privacy')"><span class="q-label">I use a separate email for signups and newsletters<span class="q-note">Reduces spam and breach exposure</span></span></label>
+      <label class="sl-q"><input type="checkbox" data-cat="privacy" onchange="updateCat('privacy')"><span class="q-label">I've checked data broker sites and submitted opt-outs<span class="q-note">The big people-search sites</span></span></label>
+      <label class="sl-q"><input type="checkbox" data-cat="privacy" onchange="updateCat('privacy')"><span class="q-label">Social media privacy settings reviewed and tightened<span class="q-note">Profile visibility, location sharing, tagged photos</span></span></label>
+      <label class="sl-q"><input type="checkbox" data-cat="privacy" onchange="updateCat('privacy')"><span class="q-label">No personal address or phone number on public profiles<span class="q-note">Professional info only</span></span></label>
+      <label class="sl-q"><input type="checkbox" data-cat="privacy" onchange="updateCat('privacy')"><span class="q-label">I use a separate email for signups and newsletters<span class="q-note">Reduces spam and breach exposure</span></span></label>
     </div>
   </div>
 
   <!-- Network -->
-  <div class="category">
+  <div class="sl-cat">
     <div class="cat-header" onclick="toggle(this)">
-      <span class="cat-icon">🌐</span>
-      <span class="cat-title">Network &amp; Device Security</span>
-      <span class="cat-score" id="score-network" style="background:var(--bg);border:1px solid var(--border)">0/4</span>
+      <span class="cat-title">Network and devices</span>
+      <span class="cat-score" id="score-network" style="background:var(--tint)">0/4</span>
       <span class="cat-toggle">▾</span>
     </div>
     <div class="cat-body">
-      <label class="question"><input type="checkbox" data-cat="network" onchange="updateCat('network')"><span class="q-label">Home Wi-Fi uses WPA3 or WPA2 with a strong password<span class="q-note">Check your router admin panel</span></span></label>
-      <label class="question"><input type="checkbox" data-cat="network" onchange="updateCat('network')"><span class="q-label">Router firmware is up to date<span class="q-note">Check manufacturer site or router admin panel</span></span></label>
-      <label class="question"><input type="checkbox" data-cat="network" onchange="updateCat('network')"><span class="q-label">Device disk encryption enabled<span class="q-note">BitLocker (Windows) or FileVault (Mac)</span></span></label>
-      <label class="question"><input type="checkbox" data-cat="network" onchange="updateCat('network')"><span class="q-label">OS and browser auto-updates are enabled<span class="q-note">Critical patches applied within 72 hours</span></span></label>
+      <label class="sl-q"><input type="checkbox" data-cat="network" onchange="updateCat('network')"><span class="q-label">Home Wi-Fi uses WPA3 or WPA2 with a strong password<span class="q-note">Check your router admin panel</span></span></label>
+      <label class="sl-q"><input type="checkbox" data-cat="network" onchange="updateCat('network')"><span class="q-label">Router firmware is up to date<span class="q-note">Check manufacturer site or router admin panel</span></span></label>
+      <label class="sl-q"><input type="checkbox" data-cat="network" onchange="updateCat('network')"><span class="q-label">Device disk encryption enabled<span class="q-note">Built into Windows and Mac</span></span></label>
+      <label class="sl-q"><input type="checkbox" data-cat="network" onchange="updateCat('network')"><span class="q-label">OS and browser auto-updates are enabled<span class="q-note">Critical patches applied within 72 hours</span></span></label>
     </div>
   </div>
-
-  <div class="btn-row">
-    <button class="calc-btn" onclick="calcScore()">Calculate My Score</button>
-    <button class="reset-btn" onclick="resetAll()">Reset</button>
   </div>
 
-  <div class="score-section" id="score-section">
+  <div class="sl-actions">
+    <button class="btn btn-solid calc-btn" onclick="calcScore()">Calculate my score</button>
+    <button class="btn btn-line reset-btn" onclick="resetAll()">Reset</button>
+  </div>
+
+  <div class="sl-score" id="score-section">
     <div class="score-top">
       <svg class="score-ring" viewBox="0 0 90 90">
-        <circle cx="45" cy="45" r="38" fill="none" stroke="#e8e3db" stroke-width="7"/>
-        <circle id="ring-fg" cx="45" cy="45" r="38" fill="none" stroke="#1c1c1c" stroke-width="7"
+        <circle cx="45" cy="45" r="38" fill="none" stroke="#ECEDE8" stroke-width="7"/>
+        <circle id="ring-fg" cx="45" cy="45" r="38" fill="none" stroke="#E8A33D" stroke-width="7"
           stroke-linecap="round" stroke-dasharray="238.76" stroke-dashoffset="238.76"
           transform="rotate(-90 45 45)"/>
       </svg>
       <div>
         <div class="score-num" id="score-num">0%</div>
-        <div class="score-label">Security Score</div>
+        <div class="sl-score-label">Security score</div>
         <div class="score-grade" id="score-grade"></div>
       </div>
     </div>
     <div class="recs">
-      <div class="rec-header">Priority Recommendations</div>
+      <div class="sl-recs-head">Do these first</div>
       <div id="rec-list"></div>
     </div>
   </div>
@@ -224,16 +222,16 @@ function updateCat(cat) {
 }
 
 var RECS = [
-  {cat:'passwords',idx:0,icon:'🔑',text:'<strong>Get a password manager.</strong> Bitwarden is free and open-source. It takes 30 minutes to set up and eliminates password reuse permanently.'},
-  {cat:'passwords',idx:1,icon:'♻️',text:'<strong>Audit for reused passwords.</strong> Run a password audit in your manager, most show duplicate/weak passwords in one click.'},
-  {cat:'passwords',idx:3,icon:'🔍',text:'<strong>Check HaveIBeenPwned.com</strong> for your email addresses. Rotate any credentials from breaches in the last 3 years.'},
-  {cat:'2fa',idx:0,icon:'🏦',text:'<strong>Enable 2FA on financial accounts first.</strong> Banking and brokerage accounts are highest risk. Use an authenticator app, not SMS.'},
-  {cat:'2fa',idx:1,icon:'📧',text:'<strong>Secure your email with 2FA.</strong> Email account access = account recovery for everything else. This is the highest-leverage single action.'},
-  {cat:'2fa',idx:2,icon:'📱',text:'<strong>Switch from SMS to app-based 2FA.</strong> SIM swapping attacks bypass SMS codes. Authy or Google Authenticator take 5 minutes to switch.'},
-  {cat:'privacy',idx:0,icon:'🗑️',text:'<strong>Submit data broker opt-outs.</strong> Start with Spokeo, Whitepages, and BeenVerified. DeleteMe automates this for ~$100/year.'},
-  {cat:'privacy',idx:2,icon:'👤',text:'<strong>Audit your GitHub profile.</strong> Remove any personal email, address, or phone from public repos, READMEs, or commit history.'},
-  {cat:'network',idx:1,icon:'📡',text:'<strong>Update your router firmware.</strong> Unpatched routers are the #1 home network vulnerability. Check the admin panel at 192.168.1.1.'},
-  {cat:'network',idx:2,icon:'💾',text:'<strong>Enable disk encryption.</strong> BitLocker (Windows) and FileVault (Mac) are built in and free. Encrypts your data if the device is stolen.'},
+  {cat:'passwords',idx:0,text:'<strong>Get a password manager.</strong> A free, open-source one is enough. It takes about 30 minutes to set up and ends password reuse for good.'},
+  {cat:'passwords',idx:1,text:'<strong>Audit for reused passwords.</strong> Run a password audit in your manager, most show duplicate/weak passwords in one click.'},
+  {cat:'passwords',idx:3,text:'<strong>Look up your email addresses on a breach-check site.</strong> Change any password that turned up in a breach in the last 3 years.'},
+  {cat:'2fa',idx:0,text:'<strong>Enable 2FA on financial accounts first.</strong> Banking and brokerage accounts are highest risk. Use an authenticator app, not SMS.'},
+  {cat:'2fa',idx:1,text:'<strong>Secure your email with 2FA.</strong> Email account access = account recovery for everything else. This is the highest-leverage single action.'},
+  {cat:'2fa',idx:2,text:'<strong>Switch from text-message codes to an authenticator app.</strong> SIM swapping gets around SMS codes. Switching takes about 5 minutes per account.'},
+  {cat:'privacy',idx:0,text:'<strong>Submit data broker opt-outs.</strong> Start with the big people-search sites. Each has an opt-out form; paid services can repeat the requests for you.'},
+  {cat:'privacy',idx:2,text:'<strong>Check your public code and profiles.</strong> Remove any personal email, address, or phone from public repos, READMEs, or commit history.'},
+  {cat:'network',idx:1,text:'<strong>Update your router firmware.</strong> Unpatched routers are the #1 home network vulnerability. Check the admin panel at 192.168.1.1.'},
+  {cat:'network',idx:2,text:'<strong>Turn on disk encryption.</strong> Windows and Mac both have it built in, at no cost. Encrypts your data if the device is stolen.'},
 ];
 
 function calcScore() {
@@ -255,16 +253,16 @@ function calcScore() {
   var offset=238.76*(1-total/max);
   document.getElementById('ring-fg').style.strokeDashoffset=offset;
   var grade=document.getElementById('score-grade');
-  if(pct>=80){grade.textContent='Low Risk';grade.className='score-grade high';document.getElementById('ring-fg').style.stroke='var(--green)';}
-  else if(pct>=50){grade.textContent='Medium Risk';grade.className='score-grade medium';document.getElementById('ring-fg').style.stroke='#f59e0b';}
-  else{grade.textContent='High Risk';grade.className='score-grade low';document.getElementById('ring-fg').style.stroke='var(--red)';}
+  if(pct>=80){grade.textContent='Low risk';grade.className='score-grade high';document.getElementById('ring-fg').style.stroke='var(--green)';}
+  else if(pct>=50){grade.textContent='Medium risk';grade.className='score-grade medium';document.getElementById('ring-fg').style.stroke='var(--sl-mid)';}
+  else{grade.textContent='High risk';grade.className='score-grade low';document.getElementById('ring-fg').style.stroke='var(--red)';}
 
   var list=document.getElementById('rec-list');
   if(missing.length===0){
-    list.innerHTML='<div class="rec-item"><span class="rec-icon">✅</span><span>All checks passed, excellent security posture. Re-assess quarterly.</span></div>';
+    list.innerHTML='<div class="sl-rec"><span>Every check passed. Run through the list again every few months.</span></div>';
   } else {
-    list.innerHTML=missing.slice(0,5).map(function(r){
-      return '<div class="rec-item"><span class="rec-icon">'+r.icon+'</span><span>'+r.text+'</span></div>';
+    list.innerHTML=missing.slice(0,5).map(function(r,n){
+      return '<div class="sl-rec"><span class="rec-icon">'+(n+1)+'.</span><span>'+r.text+'</span></div>';
     }).join('');
   }
   document.getElementById('score-section').classList.add('visible');
@@ -277,6 +275,27 @@ function resetAll() {
   document.getElementById('score-section').classList.remove('visible');
   document.getElementById('ring-fg').style.strokeDashoffset=238.76;
 }
-</script>
+</script><!-- look-ok: the checklist scoring is the demo -->
+</main>
+<footer class="foot">
+  <div class="frame">
+    <a href="/" class="foot-logo" aria-label="ISDev, home"><img src="/brand/lockup-light.svg" width="230" height="67" alt="ISDev. Websites, social and promotion."></a>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/#services">Services</a>
+      <a href="/work/">Case studies</a>
+      <a href="/career/">Career</a>
+      <a href="/resume.html">Résumé</a>
+      <a href="/notes/">Notes</a>
+      <a href="/privacy-policy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+      <a href="https://www.linkedin.com/in/ian-swain-978326101" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://www.instagram.com/iswain.dev/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://www.facebook.com/profile.php?id=61595008333202" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a href="https://github.com/IASC-00" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+    <p class="foot-line">ISDev is Ian Swain, Philadelphia. <a href="mailto:contact@iswain.dev">contact@iswain.dev</a></p>
+  </div>
+</footer>
+<script src="/site.js?v=20261214c" defer></script><!-- look-ok: mobile menu; the page works without it -->
 </body>
 </html>

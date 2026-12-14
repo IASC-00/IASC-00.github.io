@@ -10,7 +10,7 @@ git add -A && git commit -m "..." && git push
 
 ## Key files
 - `index.html` — main site (all sections: Hero, Projects, Services, Skills, About, Contact)
-- `style.css` — all styles
+- `site.css` — shared styles: tokens, header, footer, form fields, inner pages (`pg-*`); `home.css` home only (style.css deleted 2026-12-14)
 - `script.js` — interactions, Formspree
 - `intake.html` — 7-step pre-qual form
 - `full-intake.html` — full intake after pre-qual

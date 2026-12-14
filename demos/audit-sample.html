@@ -6,134 +6,129 @@
 <title>Sample Automation Audit Report | iswain.dev</title>
 <link rel="canonical" href="https://www.iswain.dev/demos/audit-sample.html">
 <meta name="description" content="Sample Business Automation Audit, see what your report looks like before you take the audit.">
-<link rel="icon" type="image/png" href="/images/swan-logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" href="/brand/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon-180.png">
+<link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=20261214c">
 <style>
+  /* Sample audit report. Tokens, fonts, header and footer come from site.css. */
   :root {
-    --ink: #0E0E10;
-    --ink-2: #161719;
-    --ink-3: #1E2023;
-    --paper: #F5F4EF;
-    --accent: #A3CF9B;
-    --accent-2: #BCDDB5;
-    --tx: #ECECEA;
-    --tx-dim: rgba(255,255,255,0.56);
-    --line: rgba(255,255,255,0.09);
-    --line-2: rgba(255,255,255,0.15);
-    --sans: 'Inter', system-ui, -apple-system, sans-serif;
-    --disp: 'Space Grotesk', 'Inter', sans-serif;
-    --mono: 'Space Mono', 'SF Mono', ui-monospace, monospace;
-    --green: var(--accent);
-    --red: #f87171;
-    --yellow: #fbbf24;
+    --tx-dim: var(--graphite);
+    --line: var(--rule);
+    --red: #B3261E;
+    --amber: #8A5A00;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: var(--sans);
-    background: var(--ink); color: var(--tx); min-height: 100vh; padding: 2rem 1rem;
-    -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-  .container { max-width: 760px; margin: 0 auto; }
+  .as-page { max-width: 820px; margin: 0 auto; padding: clamp(40px, 6vw, 72px) var(--gx) clamp(56px, 7vw, 96px); }
 
-  /* Sample banner */
-  .sample-banner { background: var(--ink-2); border: 1px solid var(--line-2);
-    border-radius: 10px; padding: 14px 20px; margin-bottom: 1.5rem; display: flex;
-    align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
-  .sample-banner p { font-size: 0.875rem; color: var(--tx-dim); line-height: 1.5; }
-  .sample-banner strong { color: var(--accent); }
-  .sample-banner a { font-family: var(--mono); font-size: 0.8rem; color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(163,207,155,0.35); padding-bottom: 2px; white-space: nowrap; transition: border-color .15s; }
-  .sample-banner a:hover { border-color: var(--accent); }
+  /* Sample notice: one quiet line, not a box */
+  .sample-banner { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; padding-bottom: 14px; margin-bottom: 36px; border-bottom: 1px solid var(--line); }
+  .sample-banner p { font-family: var(--disp); color: var(--graphite); font-size: 1rem; }
+  .sample-banner strong { color: var(--ink); font-weight: 600; }
+  .sample-banner a { font-family: var(--disp); white-space: nowrap; }
 
-  header { text-align: center; margin-bottom: 2.5rem; }
-  .report-title { font-family: var(--disp); font-size: clamp(1.45rem, 4vw, 1.9rem); font-weight: 600; letter-spacing: -0.025em; line-height: 1.15; margin-bottom: 0.5rem; color: var(--tx); }
-  .report-meta { font-family: var(--mono); color: var(--tx-dim); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; }
-  .card { background: var(--ink-2); border: 1px solid var(--line); border-radius: 12px;
-    padding: 1.5rem; margin-bottom: 1.25rem; }
-  .section-label { font-family: var(--mono); font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
-    letter-spacing: 0.14em; color: var(--accent); margin-bottom: 1rem; }
-  .score-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 0; }
+  /* The report sheet */
+  .sheet { background: #fff; border: 1px solid var(--line); padding: clamp(24px, 4vw, 48px); }
+  .report-head { margin-bottom: 36px; }
+  .report-title { font-size: clamp(1.8rem, 3.6vw, 2.6rem); font-stretch: 85%; font-weight: 700; margin-bottom: 8px; }
+  .report-meta { font-family: var(--disp); color: var(--graphite); }
+
+  .card { padding: 22px 0 26px; border-top: 2px solid var(--ink); }
+  .section-label { font-size: 1.3rem; font-weight: 600; margin-bottom: 16px; }
+  .score-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--col-gap); }
+  .score-box { border-top: 1px solid var(--line); padding-top: 12px; }
+  .score-val { font-family: var(--disp); font-size: clamp(2.6rem, 5vw, 3.6rem); font-weight: 800; font-stretch: 75%; line-height: 0.95; letter-spacing: -0.03em; margin-bottom: 6px; }
+  .score-lbl { font-family: var(--disp); font-size: 0.95rem; color: var(--graphite); line-height: 1.35; }
+
+  .cat-row { display: flex; align-items: center; gap: 1rem; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .cat-row:last-child { border-bottom: none; }
+  .cat-name { flex: 1; font-family: var(--disp); font-size: 1rem; }
+  .cat-bar-wrap { flex: 1.5; }
+  .cat-bar { height: 6px; background: var(--tint); overflow: hidden; }
+  .cat-bar-fill { height: 100%; }
+  .cat-score { font-family: var(--disp); font-variant-numeric: tabular-nums; font-size: 1rem; font-weight: 700; width: 44px; text-align: right; }
+
+  .rec-item { padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .rec-item:last-child { border-bottom: none; }
+  .rec-header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+  .priority-badge { font-family: var(--disp); font-size: 0.85rem; font-weight: 600; padding: 1px 8px; border-radius: 2px; white-space: nowrap; flex-shrink: 0; }
+  .priority-high { background: #F8E6E4; color: var(--red); }
+  .priority-medium { background: #FBEFD9; color: var(--amber); }
+  .rec-title { font-family: var(--disp); font-weight: 600; font-size: 1.1rem; }
+  .rec-desc { color: var(--graphite); line-height: 1.6; margin-bottom: 6px; }
+  .rec-tool { font-family: var(--disp); font-size: 0.95rem; color: var(--ink); }
+  .rec-tool::before { content: ''; display: inline-block; width: 0.9em; height: 2px; background: var(--accent); vertical-align: 0.3em; margin-right: 0.5em; }
+
+  .cta { margin-top: clamp(40px, 5vw, 64px); border-top: 2px solid var(--ink); padding-top: 22px; }
+  .cta h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-stretch: 85%; margin-bottom: 10px; }
+  .cta p { color: var(--graphite); margin-bottom: 22px; max-width: 56ch; }
+  .cta-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+
   @media (max-width: 560px) {
-    .score-grid { grid-template-columns: 1fr; }
+    .score-grid { grid-template-columns: 1fr; row-gap: 14px; }
     .cat-row { flex-wrap: wrap; gap: 0.4rem 0.75rem; }
     .cat-name { flex: 1 1 65%; }
     .cat-bar-wrap { flex: 1 1 100%; order: 3; }
   }
-  .score-box { background: var(--ink-3); border: 1px solid var(--line); border-radius: 10px; padding: 1rem; text-align: center; }
-  .score-val { font-family: var(--disp); font-size: 1.8rem; font-weight: 700; line-height: 1; margin-bottom: 0.35rem; }
-  .score-box:nth-child(3) .score-val { color: var(--accent) !important; }
-  .score-lbl { font-size: 0.75rem; color: var(--tx-dim); line-height: 1.35; }
-  .cat-row { display: flex; align-items: center; gap: 1rem; padding: 0.65rem 0;
-    border-bottom: 1px solid var(--line); }
-  .cat-row:last-child { border-bottom: none; }
-  .cat-name { flex: 1; font-size: 0.9rem; color: var(--tx); }
-  .cat-bar-wrap { flex: 1.5; }
-  .cat-bar { height: 6px; background: var(--ink-3); border-radius: 99px; overflow: hidden; }
-  .cat-bar-fill { height: 100%; border-radius: 99px; }
-  .cat-score { font-family: var(--mono); font-size: 0.85rem; font-weight: 700; width: 44px; text-align: right; }
-  .rec-item { padding: 1rem 0; border-bottom: 1px solid var(--line); }
-  .rec-item:last-child { border-bottom: none; }
-  .rec-header { display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 0.5rem; }
-  .priority-badge { font-family: var(--mono); font-size: 0.68rem; font-weight: 700; text-transform: uppercase;
-    letter-spacing: 0.08em; padding: 2px 8px; border-radius: 4px; white-space: nowrap;
-    flex-shrink: 0; margin-top: 2px; }
-  .priority-high { background: rgba(248,113,113,0.16); color: var(--red); border: 1px solid rgba(248,113,113,0.3); }
-  .priority-medium { background: rgba(251,191,36,0.14); color: var(--yellow); border: 1px solid rgba(251,191,36,0.3); }
-  .rec-title { font-family: var(--disp); font-weight: 600; font-size: 0.98rem; color: var(--tx); }
-  .rec-desc { font-size: 0.875rem; color: var(--tx-dim); line-height: 1.65; margin-bottom: 0.45rem; }
-  .rec-tool { font-family: var(--mono); font-size: 0.75rem; color: var(--accent); }
-  .cta { background: var(--ink-2); border: 1px solid var(--line-2);
-    border-radius: 12px; padding: 1.75rem; text-align: center; }
-  .cta h2 { font-family: var(--disp); font-size: 1.3rem; font-weight: 600; letter-spacing: -0.02em; color: var(--tx); margin-bottom: 0.5rem; }
-  .cta p { color: var(--tx-dim); font-size: 0.9rem; margin-bottom: 1.25rem; line-height: 1.6; }
-  .cta-btns { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
-  .btn-primary { background: var(--accent); color: var(--ink); font-family: var(--sans);
-    border: 1px solid transparent; border-radius: 9px; padding: 0.75rem 1.5rem; font-size: 0.9rem;
-    font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; transition: background .15s; }
-  .btn-primary:hover { background: var(--accent-2); }
-  .btn-secondary { background: transparent; color: var(--tx); font-family: var(--sans); border: 1px solid var(--line-2);
-    border-radius: 9px; padding: 0.75rem 1.5rem; font-size: 0.9rem; font-weight: 500; text-decoration: none;
-    display: inline-block; transition: border-color .15s, color .15s; }
-  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
-  nav { display: flex; justify-content: space-between; align-items: center;
-    margin-bottom: 2rem; font-family: var(--mono); font-size: 12.5px; gap: 12px; flex-wrap: wrap; }
-  nav a { color: var(--tx-dim); text-decoration: none; transition: color .15s; }
-  nav a:last-child { color: var(--accent); }
-  nav a:hover { color: var(--tx); }
 </style>
 </head>
 <body>
-<div class="container">
-
-  <nav>
-    <a href="/">← iswain.dev</a>
-    <a href="https://audit.iswain.dev" target="_blank" rel="noopener">Take Your Own Audit →</a>
-  </nav>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="frame nav-inner">
+    <a href="/" class="nav-logo" aria-label="ISDev, home"><img src="/brand/seal-small.svg" width="38" height="38" alt=""><span>ISDev</span></a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="/#services">Services</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#work">Work</a></li>
+        <li><a href="/career/">Career</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <a href="/#contact" class="nav-cta" data-goatcounter-click="nav-start-project">Start a project</a>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-mobile">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="nav-mobile" id="nav-mobile">
+  <a href="/#services">Services</a>
+  <a href="/#how">How it works</a>
+  <a href="/#work">Work</a>
+  <a href="/career/">Career</a>
+  <a href="/resume.html">Résumé</a>
+  <a href="/#contact">Start a project</a>
+</div>
+<main id="main" class="as-page">
 
   <!-- Sample banner -->
   <div class="sample-banner">
     <p><strong>This is a sample report.</strong> Results are based on a fictitious Philly property management company.</p>
-    <a href="https://audit.iswain.dev" target="_blank" rel="noopener">Get your real report →</a>
+    <a href="https://audit.iswain.dev" target="_blank" rel="noopener">Get your own report</a>
   </div>
 
-  <header>
-    <div class="report-title">Keystone Property Group, Automation Report</div>
-    <div class="report-meta">Property Management · April 2026</div>
-  </header>
+  <div class="sheet">
+  <div class="report-head">
+    <h1 class="report-title">Keystone Property Group, automation report</h1>
+    <div class="report-meta">Property management, April 2026</div>
+  </div>
 
   <!-- Overall score -->
   <div class="card">
-    <div class="section-label">Overall Score</div>
+    <h2 class="section-label">Overall score</h2>
     <div class="score-grid">
       <div class="score-box">
-        <div class="score-val" style="color:#fbbf24">34</div>
+        <div class="score-val" style="color:var(--amber)">34</div>
         <div class="score-lbl">Overall automation score</div>
       </div>
       <div class="score-box">
-        <div class="score-val" style="color:#f87171">66</div>
+        <div class="score-val" style="color:var(--red)">66</div>
         <div class="score-lbl">Automation opportunity</div>
       </div>
       <div class="score-box">
-        <div class="score-val" style="color:#6c8eff">4</div>
+        <div class="score-val">4</div>
         <div class="score-lbl">High-priority actions</div>
       </div>
     </div>
@@ -141,47 +136,47 @@
 
   <!-- Category breakdown -->
   <div class="card">
-    <div class="section-label">Score by Category</div>
+    <h2 class="section-label">Score by category</h2>
     <div class="cat-row">
       <div class="cat-name">Lead &amp; Client Intake</div>
       <div class="cat-bar-wrap"><div class="cat-bar">
-        <div class="cat-bar-fill" style="width:22%;background:#f87171"></div>
+        <div class="cat-bar-fill" style="width:22%;background:var(--red)"></div>
       </div></div>
-      <div class="cat-score" style="color:#f87171">22</div>
+      <div class="cat-score" style="color:var(--red)">22</div>
     </div>
     <div class="cat-row">
       <div class="cat-name">Follow-Up &amp; Communication</div>
       <div class="cat-bar-wrap"><div class="cat-bar">
-        <div class="cat-bar-fill" style="width:28%;background:#f87171"></div>
+        <div class="cat-bar-fill" style="width:28%;background:var(--red)"></div>
       </div></div>
-      <div class="cat-score" style="color:#f87171">28</div>
+      <div class="cat-score" style="color:var(--red)">28</div>
     </div>
     <div class="cat-row">
       <div class="cat-name">Scheduling &amp; Appointments</div>
       <div class="cat-bar-wrap"><div class="cat-bar">
-        <div class="cat-bar-fill" style="width:40%;background:#fbbf24"></div>
+        <div class="cat-bar-fill" style="width:40%;background:var(--amber)"></div>
       </div></div>
-      <div class="cat-score" style="color:#fbbf24">40</div>
+      <div class="cat-score" style="color:var(--amber)">40</div>
     </div>
     <div class="cat-row">
       <div class="cat-name">Reporting &amp; Data Entry</div>
       <div class="cat-bar-wrap"><div class="cat-bar">
-        <div class="cat-bar-fill" style="width:30%;background:#f87171"></div>
+        <div class="cat-bar-fill" style="width:30%;background:var(--red)"></div>
       </div></div>
-      <div class="cat-score" style="color:#f87171">30</div>
+      <div class="cat-score" style="color:var(--red)">30</div>
     </div>
     <div class="cat-row">
       <div class="cat-name">Repetitive Admin Tasks</div>
       <div class="cat-bar-wrap"><div class="cat-bar">
-        <div class="cat-bar-fill" style="width:52%;background:#fbbf24"></div>
+        <div class="cat-bar-fill" style="width:52%;background:var(--amber)"></div>
       </div></div>
-      <div class="cat-score" style="color:#fbbf24">52</div>
+      <div class="cat-score" style="color:var(--amber)">52</div>
     </div>
   </div>
 
   <!-- Top priorities -->
   <div class="card">
-    <div class="section-label">Top Priorities, Do These First</div>
+    <h2 class="section-label">Top priorities: do these first</h2>
 
     <div class="rec-item">
       <div class="rec-header">
@@ -197,8 +192,8 @@
         <span class="priority-badge priority-high">High</span>
         <div class="rec-title">Replace phone-tag showing scheduling with self-booking</div>
       </div>
-      <div class="rec-desc">Coordinating showings over the phone or email is one of the highest-friction tasks in property management. A self-scheduling link (Calendly or similar) eliminates 80% of the back-and-forth.</div>
-      <div class="rec-tool">Suggested approach: Calendly free tier + automated confirmation email</div>
+      <div class="rec-desc">Coordinating showings over the phone or email is one of the highest-friction tasks in property management. A self-scheduling link eliminates 80% of the back-and-forth.</div>
+      <div class="rec-tool">Suggested approach: a self-booking link plus an automatic confirmation email</div>
     </div>
 
     <div class="rec-item">
@@ -207,7 +202,7 @@
         <div class="rec-title">Set up automated rent reminder sequences</div>
       </div>
       <div class="rec-desc">Manual rent reminders are time-consuming and inconsistent. An automated 3-day-before / due-date / 3-day-late sequence reduces late payments and eliminates a recurring admin task entirely.</div>
-      <div class="rec-tool">Suggested approach: Email automation via Mailchimp free tier or custom script</div>
+      <div class="rec-tool">Suggested approach: an email tool's scheduled sequence, or a small custom script</div>
     </div>
 
     <div class="rec-item">
@@ -216,21 +211,43 @@
         <div class="rec-title">Standardize maintenance request intake</div>
       </div>
       <div class="rec-desc">Accepting maintenance requests via text, call, and email creates tracking gaps and delays. A simple intake form with category, urgency, and photo upload centralizes requests and speeds up dispatch.</div>
-      <div class="rec-tool">Suggested approach: Typeform free tier or a custom intake page</div>
+      <div class="rec-tool">Suggested approach: a form tool or a custom intake page</div>
     </div>
+
+  </div>
 
   </div>
 
   <!-- CTA -->
   <div class="cta">
-    <h2>Ready to implement these fixes?</h2>
-    <p>I build custom AI tools for Philly businesses. Most projects ship in 1–3 weeks.<br>Let's talk through your top priorities, no pitch, no pressure.</p>
+    <h2>Ready to put these fixes in place?</h2>
+    <p>I build custom AI tools for Philly businesses. Most projects ship in 1–3 weeks. Let's talk through your top priorities, no pitch, no pressure.</p>
     <div class="cta-btns">
-      <a href="https://calendly.com/iswain-dev" class="btn-primary" target="_blank" rel="noopener">Book a Free 15-Min Call</a>
-      <a href="https://audit.iswain.dev" class="btn-secondary">Take Your Own Audit</a>
+      <a href="https://calendly.com/iswain-dev" class="btn btn-solid" target="_blank" rel="noopener">Book a free 15-minute call</a>
+      <a href="https://audit.iswain.dev" class="btn btn-line">Take your own audit</a>
     </div>
   </div>
 
-</div>
+</main>
+<footer class="foot">
+  <div class="frame">
+    <a href="/" class="foot-logo" aria-label="ISDev, home"><img src="/brand/lockup-light.svg" width="230" height="67" alt="ISDev. Websites, social and promotion."></a>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/#services">Services</a>
+      <a href="/work/">Case studies</a>
+      <a href="/career/">Career</a>
+      <a href="/resume.html">Résumé</a>
+      <a href="/notes/">Notes</a>
+      <a href="/privacy-policy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+      <a href="https://www.linkedin.com/in/ian-swain-978326101" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://www.instagram.com/iswain.dev/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://www.facebook.com/profile.php?id=61595008333202" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a href="https://github.com/IASC-00" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+    <p class="foot-line">ISDev is Ian Swain, Philadelphia. <a href="mailto:contact@iswain.dev">contact@iswain.dev</a></p>
+  </div>
+</footer>
+<script src="/site.js?v=20261214c" defer></script><!-- look-ok: mobile menu; the page works without it -->
 </body>
 </html>

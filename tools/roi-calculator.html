@@ -5,352 +5,100 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Automation ROI Calculator | iswain.dev</title>
 <meta name="description" content="Find out how much time and money manual tasks are costing your business, and what automation could save you.">
+<link rel="icon" href="/brand/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon-180.png">
+<link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=20261214c">
 <style>
-  :root {
-    --bg: #0a0a12;
-    --surface: #12121e;
-    --surface2: #1a1a2e;
-    --border: #2a2a44;
-    --accent: #6c8eff;
-    --accent2: #a78bfa;
-    --green: #34d399;
-    --text: #e2e8f0;
-    --muted: #94a3b8;
-    --danger: #f87171;
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    padding: 2rem 1rem;
-  }
-
-  .container {
-    max-width: 760px;
-    margin: 0 auto;
-  }
-
-  header {
-    text-align: center;
-    margin-bottom: 2.5rem;
-  }
-
-  .back-link {
-    display: inline-block;
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 0.85rem;
-    margin-bottom: 1.5rem;
-    transition: color 0.2s;
-  }
-  .back-link:hover { color: var(--accent); }
-  .back-link::before { content: '← '; }
-
-  h1 {
-    font-size: 2rem;
-    font-weight: 700;
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    margin-bottom: 0.5rem;
-  }
-
-  .subtitle {
-    color: var(--muted);
-    font-size: 1rem;
-    line-height: 1.5;
-  }
-
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 1.5rem;
-    margin-bottom: 1.25rem;
-  }
-
-  .card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 1.25rem;
-  }
-
-  .card-title {
-    font-size: 0.8rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-  }
-
-  .remove-btn {
-    background: none;
-    border: none;
-    color: var(--danger);
-    cursor: pointer;
-    font-size: 0.85rem;
-    opacity: 0.6;
-    transition: opacity 0.2s;
-    padding: 2px 6px;
-  }
-  .remove-btn:hover { opacity: 1; }
-
-  .fields {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
-    gap: 1rem;
-  }
-
-  @media (max-width: 560px) {
-    .fields { grid-template-columns: 1fr; }
-  }
-
-  label {
-    display: block;
-    font-size: 0.8rem;
-    color: var(--muted);
-    margin-bottom: 0.4rem;
-    font-weight: 500;
-  }
-
-  input[type="text"],
-  input[type="number"] {
-    width: 100%;
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    color: var(--text);
-    padding: 0.55rem 0.75rem;
-    font-size: 0.95rem;
-    transition: border-color 0.2s;
-    outline: none;
-  }
-
-  input:focus { border-color: var(--accent); }
-  input::placeholder { color: #4a5568; }
-
-  .prefix-wrap {
-    position: relative;
-  }
-  .prefix-wrap span {
-    position: absolute;
-    left: 0.75rem;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--muted);
-    font-size: 0.9rem;
-    pointer-events: none;
-  }
-  .prefix-wrap input { padding-left: 1.5rem; }
-
-  .add-btn {
-    width: 100%;
-    padding: 0.75rem;
-    background: transparent;
-    border: 1px dashed var(--border);
-    border-radius: 10px;
-    color: var(--muted);
-    font-size: 0.9rem;
-    cursor: pointer;
-    transition: all 0.2s;
-    margin-bottom: 1.5rem;
-  }
-  .add-btn:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-
-  /* Results */
-  .results {
-    background: linear-gradient(135deg, #0f1628, #12122a);
-    border: 1px solid #2a3060;
-    border-radius: 12px;
-    padding: 1.75rem;
-    margin-bottom: 1.25rem;
-  }
-
-  .results-title {
-    font-size: 0.8rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--accent);
-    margin-bottom: 1.25rem;
-  }
-
-  .metrics {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-    margin-bottom: 1.5rem;
-  }
-
-  @media (max-width: 560px) {
-    .metrics { grid-template-columns: 1fr 1fr; }
-  }
-
-  .metric {
-    background: rgba(255,255,255,0.03);
-    border-radius: 8px;
-    padding: 1rem;
-    text-align: center;
-  }
-
-  .metric-value {
-    font-size: 1.6rem;
-    font-weight: 700;
-    line-height: 1;
-    margin-bottom: 0.3rem;
-  }
-
-  .metric-label {
-    font-size: 0.75rem;
-    color: var(--muted);
-    line-height: 1.3;
-  }
-
-  .metric.highlight .metric-value { color: var(--green); }
-  .metric.warn .metric-value { color: var(--danger); }
-  .metric.info .metric-value { color: var(--accent); }
-
-  .savings-bar-wrap {
-    margin-bottom: 1rem;
-  }
-
-  .savings-bar-label {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.8rem;
-    color: var(--muted);
-    margin-bottom: 0.4rem;
-  }
-
-  .savings-bar {
-    height: 8px;
-    background: var(--surface2);
-    border-radius: 99px;
-    overflow: hidden;
-  }
-
-  .savings-bar-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--accent), var(--green));
-    border-radius: 99px;
-    transition: width 0.4s ease;
-  }
-
-  .task-breakdown {
-    border-top: 1px solid var(--border);
-    padding-top: 1.25rem;
-  }
-
-  .breakdown-title {
-    font-size: 0.8rem;
-    color: var(--muted);
-    margin-bottom: 0.75rem;
-    font-weight: 600;
-  }
-
-  .breakdown-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 0.85rem;
-    padding: 0.4rem 0;
-    border-bottom: 1px solid rgba(255,255,255,0.04);
-  }
-
-  .breakdown-row:last-child { border-bottom: none; }
-  .breakdown-name { color: var(--text); }
-  .breakdown-cost { color: var(--danger); font-weight: 600; }
-  .breakdown-save { color: var(--green); font-size: 0.8rem; }
-
-  /* CTA */
-  .cta {
-    background: linear-gradient(135deg, #1a1040, #0f1628);
-    border: 1px solid #3730a3;
-    border-radius: 12px;
-    padding: 1.75rem;
-    text-align: center;
-  }
-
-  .cta h2 {
-    font-size: 1.2rem;
-    font-weight: 700;
-    margin-bottom: 0.5rem;
-  }
-
-  .cta p {
-    color: var(--muted);
-    font-size: 0.9rem;
-    margin-bottom: 1.25rem;
-    line-height: 1.5;
-  }
-
-  .cta-buttons {
-    display: flex;
-    gap: 0.75rem;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-
-  .btn-primary {
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    color: white;
-    border: none;
-    border-radius: 8px;
-    padding: 0.7rem 1.5rem;
-    font-size: 0.95rem;
-    font-weight: 600;
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-block;
-    transition: opacity 0.2s;
-  }
-  .btn-primary:hover { opacity: 0.85; }
-
-  .btn-secondary {
-    background: transparent;
-    color: var(--muted);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 0.7rem 1.5rem;
-    font-size: 0.95rem;
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-block;
-    transition: all 0.2s;
-  }
-  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
-
-  .disclaimer {
-    text-align: center;
-    font-size: 0.75rem;
-    color: #4a5568;
-    margin-top: 1.5rem;
+  /* ROI calculator: task rows, three result figures, a savings bar. Tokens from site.css. */
+  .roi-task { border-top: 2px solid var(--ink); padding: 16px 0 24px; }
+  .card-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; font-family: var(--disp); }
+  .card-title { font-weight: 600; }
+  .remove-btn { background: none; border: 0; font: inherit; font-family: var(--disp); color: var(--graphite); cursor: pointer; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.2em; padding: 6px 0; }
+  .remove-btn:hover { color: var(--ink); }
+  .fields { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 16px; }
+  .fields label { display: block; font-family: var(--disp); font-size: 0.95rem; color: var(--graphite); margin-bottom: 6px; }
+  .fields input { width: 100%; font: inherit; font-size: 1.05rem; color: var(--ink); background: #fff; border: 1px solid #A9ADB0; border-radius: 3px; padding: 12px 14px; }
+  .fields input:focus { border-color: var(--ink); outline: 2px solid var(--accent); outline-offset: 0; }
+  .prefix-wrap { position: relative; }
+  .prefix-wrap span { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--graphite); }
+  .prefix-wrap input { padding-left: 28px; }
+  .add-btn { margin-bottom: clamp(40px, 5vw, 64px); }
+  .results { border-top: 2px solid var(--ink); padding-top: 16px; }
+  .results-title { font-family: var(--disp); font-weight: 600; font-size: clamp(1.4rem, 2vw, 1.8rem); letter-spacing: -0.015em; }
+  .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--col-gap); margin-top: 20px; }
+  .metric { border-top: 1px solid var(--rule); padding-top: 12px; }
+  .metric-value { font-family: var(--disp); font-weight: 750; font-stretch: 82%; font-size: clamp(2.2rem, 4vw, 3.2rem); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums lining-nums; }
+  .metric-label { font-family: var(--disp); font-size: 0.95rem; color: var(--graphite); margin-top: 8px; }
+  .metric.highlight .metric-value { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 0.08em; text-underline-offset: 0.12em; }
+  .savings-bar-wrap { margin-top: 32px; }
+  .savings-bar-label { display: flex; justify-content: space-between; font-family: var(--disp); font-size: 0.95rem; color: var(--graphite); margin-bottom: 8px; }
+  .savings-bar { height: 6px; background: var(--rule); }
+  .savings-bar-fill { height: 100%; background: var(--accent); transition: width 0.4s ease; }
+  .task-breakdown { margin-top: 28px; }
+  .breakdown-title { font-family: var(--disp); font-weight: 600; margin-bottom: 6px; }
+  .breakdown-row { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--rule); font-size: 1rem; }
+  .breakdown-name { min-width: 0; overflow-wrap: anywhere; }
+  .breakdown-cost { font-family: var(--disp); }
+  .breakdown-save { font-family: var(--disp); color: var(--graphite); }
+  .cta { border-top: 2px solid var(--ink); padding-top: 16px; margin-top: clamp(56px, 7vw, 96px); }
+  .cta h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-stretch: 85%; }
+  .cta p { color: var(--graphite); margin-top: 10px; max-width: 52ch; }
+  .cta-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .disclaimer { font-family: var(--disp); font-size: 0.95rem; color: var(--graphite); margin-top: 28px; }
+  @media (max-width: 720px) {
+    .fields, .metrics { grid-template-columns: 1fr; }
+    .metrics { row-gap: 18px; }
   }
 </style>
 </head>
 <body>
-<div class="container">
-  <header>
-    <a href="https://www.iswain.dev" class="back-link">iswain.dev</a>
-    <h1>Automation ROI Calculator</h1>
-    <p class="subtitle">Find out how much your manual workflows cost per year,<br>and what automation could save you.</p>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="frame nav-inner">
+    <a href="/" class="nav-logo" aria-label="ISDev, home"><img src="/brand/seal-small.svg" width="38" height="38" alt=""><span>ISDev</span></a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="/#services">Services</a></li>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#work">Work</a></li>
+        <li><a href="/career/">Career</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <a href="/#contact" class="nav-cta" data-goatcounter-click="nav-start-project">Start a project</a>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-mobile">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="nav-mobile" id="nav-mobile">
+  <a href="/#services">Services</a>
+  <a href="/#how">How it works</a>
+  <a href="/#work">Work</a>
+  <a href="/career/">Career</a>
+  <a href="/resume.html">Résumé</a>
+  <a href="/#contact">Start a project</a>
+</div>
+
+
+<main id="main" class="frame pg">
+  <header class="pg-head">
+    <p class="pg-by">Tool</p>
+    <h1>Automation ROI calculator</h1>
+    <p class="pg-lede">Find out how much your manual work costs per year, and what automating it could save you.</p>
   </header>
 
+  <div class="pg-col">
   <div id="tasks-container"></div>
 
-  <button class="add-btn" onclick="addTask()">+ Add another task</button>
+  <button type="button" class="btn btn-line add-btn" onclick="addTask()">Add another task</button>
 
   <div class="results" id="results">
-    <div class="results-title">Your Results</div>
+    <div class="results-title">Your results</div>
     <div class="metrics">
       <div class="metric warn">
         <div class="metric-value" id="annual-cost">$0</div>
@@ -380,16 +128,17 @@
   </div>
 
   <div class="cta">
-    <h2>Ready to reclaim that time?</h2>
-    <p>I'll map out exactly which of your workflows to automate first, no sales pitch, just a 30-minute working session.</p>
+    <h2>Want that time back?</h2>
+    <p>I'll map out which of your workflows to automate first. No sales pitch, just a 30-minute working session.</p>
     <div class="cta-buttons">
-      <a href="https://calendly.com/iswain-dev" class="btn-primary" target="_blank">Book Free Audit</a>
-      <a href="https://www.iswain.dev#contact" class="btn-secondary">Send a message</a>
+      <a href="https://calendly.com/iswain-dev" class="btn btn-solid" target="_blank" rel="noopener noreferrer">Book a free call</a>
+      <a href="/#contact" class="btn btn-line">Send a message</a>
     </div>
   </div>
 
-  <p class="disclaimer">Estimates assume ~80% time reduction from automation. Actual results vary by workflow complexity.</p>
-</div>
+  <p class="disclaimer">Estimates assume about an 80% time reduction from automation. Actual results vary by workflow.</p>
+  </div>
+</main>
 
 <script>
   let taskCount = 0;
@@ -402,7 +151,7 @@
     const container = document.getElementById('tasks-container');
 
     const card = document.createElement('div');
-    card.className = 'card';
+    card.className = 'roi-task';
     card.id = `task-${id}`;
     card.innerHTML = `
       <div class="card-header">
@@ -411,17 +160,17 @@
       </div>
       <div class="fields">
         <div>
-          <label>What's the task?</label>
+          <label for="name-${id}">What's the task?</label>
           <input type="text" id="name-${id}" placeholder="e.g. Responding to tenant maintenance requests"
             value="${name}" oninput="recalculate()">
         </div>
         <div>
-          <label>Hours / week</label>
+          <label for="hours-${id}">Hours / week</label>
           <input type="number" id="hours-${id}" placeholder="e.g. 5" min="0" step="0.5"
             value="${hours}" oninput="recalculate()">
         </div>
         <div>
-          <label>Hourly rate ($)</label>
+          <label for="rate-${id}">Hourly rate ($)</label>
           <div class="prefix-wrap">
             <span>$</span>
             <input type="number" id="rate-${id}" placeholder="e.g. 45" min="0" step="5"
@@ -506,6 +255,26 @@
 
   // Start with one task
   addTask('', '', '');
-</script>
+</script><!-- look-ok: the calculator itself -->
+<footer class="foot">
+  <div class="frame">
+    <a href="/" class="foot-logo" aria-label="ISDev, home"><img src="/brand/lockup-light.svg" width="230" height="67" alt="ISDev. Websites, social and promotion."></a>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/#services">Services</a>
+      <a href="/work/">Case studies</a>
+      <a href="/career/">Career</a>
+      <a href="/resume.html">Résumé</a>
+      <a href="/notes/">Notes</a>
+      <a href="/privacy-policy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+      <a href="https://www.linkedin.com/in/ian-swain-978326101" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://www.instagram.com/iswain.dev/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://www.facebook.com/profile.php?id=61595008333202" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a href="https://github.com/IASC-00" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+    <p class="foot-line">ISDev is Ian Swain, Philadelphia. <a href="mailto:contact@iswain.dev">contact@iswain.dev</a></p>
+  </div>
+</footer>
+<script src="/site.js?v=20261214c" defer></script><!-- look-ok: mobile menu; the page works without it -->
 </body>
 </html>

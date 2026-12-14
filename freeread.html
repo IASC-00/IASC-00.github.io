@@ -4,25 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FreeRead</title>
+  <link rel="icon" href="/brand/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png">
+  <link rel="stylesheet" href="/site.css?v=20261214c">
   <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      margin: 0;
-      background: #f9f9f7;
-      color: #222;
-    }
-    .msg {
-      text-align: center;
-      padding: 2rem;
-      max-width: 400px;
-    }
-    .msg p { font-size: 1rem; color: #555; margin-top: 0.5rem; }
-    .error { color: #c0392b; }
-    a { color: #2980b9; }
+    body { display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+    .msg { text-align: center; padding: 2rem; max-width: 26rem; }
+    .msg strong { font-family: var(--disp); font-weight: 700; font-size: 1.3rem; }
+    .msg p { color: var(--graphite); margin-top: 0.5rem; }
+    .error { color: #B3261E; }
   </style>
 </head>
 <body>
@@ -174,6 +164,6 @@ function handleArticle(url) {
 }
 
 freeRead();
-</script>
+</script><!-- look-ok: the redirect logic is the page -->
 </body>
 </html>

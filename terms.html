@@ -10,36 +10,11 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png">
 <link rel="apple-touch-icon" href="/brand/apple-touch-icon-180.png">
 <link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css?v=20261214b">
-<style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-:root { --dark:#16181D; --dark2:#1c1c1c; --accent:#E8A33D; --bd:rgba(255,255,255,0.09); }
-body { font-family:'Bricolage Grotesque',system-ui,sans-serif; background:var(--dark); color:#e8e8e8; line-height:1.7; -webkit-font-smoothing:antialiased; }
-.x-nav { position:sticky; top:0; z-index:100; background:rgba(15,15,15,0.95); backdrop-filter:blur(12px); border-bottom:1px solid var(--bd); padding:0 60px; height:58px; display:flex; align-items:center; justify-content:space-between; }
-.x-nav-logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
-.x-nav-logo img { width:28px; height:28px; }
-.x-nav-logo span { font-size:13px; font-weight:800; letter-spacing:0.05em; color:#fff; }
-.x-nav-back { font-size:12px; font-weight:600; color:rgba(255,255,255,0.4); text-decoration:none; }
-.x-nav-back:hover { color:#fff; }
-.page { max-width:720px; margin:0 auto; padding:80px 40px 120px; }
-.page-label { font-size:11px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:rgba(232,163,61,0.7); margin-bottom:16px; display:block; }
-h1 { font-size:clamp(28px,3.5vw,44px); font-weight:900; letter-spacing:-0.04em; color:#fff; margin-bottom:8px; }
-.meta { font-size:13px; color:rgba(255,255,255,0.3); margin-bottom:56px; }
-h2 { font-size:18px; font-weight:800; color:#fff; margin:40px 0 12px; }
-p { font-size:15px; color:rgba(255,255,255,0.55); margin-bottom:16px; }
-ul { padding-left:20px; margin-bottom:16px; }
-li { font-size:15px; color:rgba(255,255,255,0.55); margin-bottom:6px; }
-a { color:var(--accent); text-decoration:none; }
-a:hover { text-decoration:underline; }
-.highlight-box { background:rgba(0,255,180,0.08); border:1px solid rgba(0,255,180,0.25); border-radius:10px; padding:20px 24px; margin:16px 0 24px; }
-.highlight-box p { color:rgba(255,255,255,0.65); margin:0; }
-.divider { border:none; border-top:1px solid var(--bd); margin:40px 0; }
-.x-footer { text-align:center; padding:40px; font-size:12px; color:rgba(255,255,255,0.2); border-top:1px solid var(--bd); margin-top:80px; }
-@media(max-width:600px){ .x-nav{padding:0 24px;} .page{padding:48px 24px 80px;} }
-</style>
-<link rel="stylesheet" href="/touch.css">
+<link rel="stylesheet" href="/site.css?v=20261214c">
+<link rel="stylesheet" href="/touch.css?v=20261214c">
 </head>
-<body class="legacy">
+<body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="frame nav-inner">
     <a href="/" class="nav-logo" aria-label="ISDev, home"><img src="/brand/seal-small.svg" width="38" height="38" alt=""><span>ISDev</span></a>
@@ -67,12 +42,15 @@ a:hover { text-decoration:underline; }
   <a href="/resume.html">Résumé</a>
   <a href="/#contact">Start a project</a>
 </div>
-<div class="page">
-  <span class="page-label">Legal</span>
-  <h1>Terms of Service</h1>
-  <p class="meta">Last updated: July 26, 2026 &middot; iswain.dev</p>
 
-  <p>These Terms govern your use of iswain.dev and any services engaged through this site.</p>
+<main id="main" class="frame pg">
+  <header class="pg-head">
+    <p class="pg-by">Legal</p>
+    <h1>Terms of Service</h1>
+    <p class="pg-meta">Last updated: July 26, 2026 &middot; iswain.dev</p>
+  </header>
+  <div class="prose pg-col">
+<p>These Terms govern your use of iswain.dev and any services engaged through this site.</p>
 
   <h2>1. Services</h2>
   <p>iswain.dev offers AI tools, software demos, and custom development services. Payment and project terms provided in individual proposals/contracts.</p>
@@ -93,7 +71,7 @@ a:hover { text-decoration:underline; }
   <p>Do not reverse-engineer, resell, redistribute, or use for illegal purposes. Access may be suspended for violations.</p>
 
   <h2>7. Third-Party Services</h2>
-  <p>Tools may use APIs, hosting (Render), or libraries. Not responsible for third-party outages, changes, or pricing.</p>
+  <p>Tools may use APIs, hosting, or libraries. Not responsible for third-party outages, changes, or pricing.</p>
 
   <h2>8. Changes &amp; Termination</h2>
   <p>Tools/demos may be updated or discontinued. No refunds for changes. Terms may be updated with notice.</p>
@@ -104,9 +82,10 @@ a:hover { text-decoration:underline; }
   <h2>10. Contact</h2>
   <p><a href="mailto:contact@iswain.dev">contact@iswain.dev</a></p>
 
-  <hr class="divider">
-  <p style="font-size:13px;">See also: <a href="/privacy-policy.html">Privacy Policy</a></p>
-</div>
+  <hr>
+  <p class="pg-small">See also: <a href="/privacy-policy.html">Privacy Policy</a></p>
+  </div>
+</main>
 <footer class="foot">
   <div class="frame">
     <a href="/" class="foot-logo" aria-label="ISDev, home"><img src="/brand/lockup-light.svg" width="230" height="67" alt="ISDev. Websites, social and promotion."></a>
@@ -126,6 +105,6 @@ a:hover { text-decoration:underline; }
     <p class="foot-line">ISDev is Ian Swain, Philadelphia. <a href="mailto:contact@iswain.dev">contact@iswain.dev</a></p>
   </div>
 </footer>
-<script src="/site.js?v=20261214b" defer></script><!-- look-ok: mobile menu; the page works without it -->
+<script src="/site.js?v=20261214c" defer></script><!-- look-ok: mobile menu; the page works without it -->
 </body>
 </html>

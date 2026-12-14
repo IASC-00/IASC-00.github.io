@@ -11,84 +11,11 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png">
 <link rel="apple-touch-icon" href="/brand/apple-touch-icon-180.png">
 <link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css?v=20261214b">
-<style>
-  :root {
-    --bg: #16181D; --card: #141414; --accent: #E8A33D;
-    --text: #e0e0e0; --dim: #9A9A9A; --border: rgba(255,255,255,0.1);
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: 'Bricolage Grotesque', sans-serif;
-    background: var(--bg); color: var(--text);
-    line-height: 1.6; min-height: 100vh;
-    display: flex; flex-direction: column; align-items: center;
-  }
-  .x-top-nav {
-    width: 100%; max-width: 600px;
-    display: flex; align-items: center; justify-content: space-between;
-    margin-bottom: 48px;
-  }
-  .x-top-nav a { color: var(--dim); text-decoration: none; font-size: 13px; transition: color .15s; }
-  .x-top-nav a:hover { color: #fff; }
-  .x-nav-brand { font-size: 15px; font-weight: 800; color: #fff; letter-spacing: -.02em; }
-
-  .container { max-width: 640px; width: 100%; margin: 48px auto 80px; padding: 0 20px; }
-  .header { margin-bottom: 40px; text-align: center; }
-  .header h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 8px; }
-  .header p { color: var(--dim); font-size: 15px; }
-
-  .progress-bar { height: 3px; background: var(--border); border-radius: 2px; margin-bottom: 36px; overflow: hidden; }
-  .progress-fill { height: 100%; background: var(--accent); width: 20%; transition: width 0.3s ease; }
-
-  .form-step {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 16px; padding: 32px; display: none;
-    animation: fadeIn 0.3s ease;
-  }
-  .form-step.active { display: block; }
-  @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
-
-  .step-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: var(--accent); margin-bottom: 12px; }
-  .question { font-size: 20px; font-weight: 600; margin-bottom: 24px; letter-spacing: -0.02em; }
-
-  input[type="text"], input[type="email"], textarea {
-    width: 100%; background: #1a1a1a; border: 1px solid var(--border);
-    border-radius: 8px; padding: 13px 14px; color: #fff;
-    font-family: inherit; font-size: 14px; margin-bottom: 16px;
-    outline: none; transition: border-color .2s;
-  }
-  input:focus, textarea:focus { border-color: var(--accent); }
-
-  .options { display: grid; gap: 10px; margin-bottom: 24px; }
-  .option {
-    background: #1a1a1a; border: 1px solid var(--border);
-    border-radius: 10px; padding: 16px 18px; cursor: pointer;
-    transition: all .2s; display: flex; align-items: center; gap: 12px;
-  }
-  .option:hover { border-color: rgba(232,163,61,.4); background: rgba(255,255,255,.02); }
-  .option.selected { border-color: var(--accent); background: rgba(232,163,61,.05); }
-  .option-dot { width: 12px; height: 12px; border: 2px solid var(--dim); border-radius: 50%; flex-shrink: 0; }
-  .option.selected .option-dot { border-color: var(--accent); background: var(--accent); }
-  .opt-title { font-size: 14px; font-weight: 600; color: #fff; }
-  .opt-sub { font-size: 12px; color: var(--dim); margin-top: 2px; }
-
-  .btn-row { display: flex; gap: 12px; margin-top: 20px; }
-  .btn { flex: 1; padding: 13px; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; border: none; transition: opacity .2s; font-family: inherit; }
-  .btn-next { background: var(--accent); color: #000; }
-  .btn-back { background: transparent; color: var(--dim); border: 1px solid var(--border); }
-  .btn:hover { opacity: .88; }
-  .btn:disabled { opacity: .4; cursor: not-allowed; }
-
-  .success-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 48px 32px; text-align: center; display: none; }
-  .success-card.active { display: block; }
-  .success-card h2 { font-size: 26px; font-weight: 800; margin-bottom: 12px; }
-  .success-card p { color: var(--dim); font-size: 15px; max-width: 380px; margin: 0 auto 32px; line-height: 1.65; }
-  .btn-calendly { display: inline-block; background: var(--accent); color: #000; font-weight: 700; font-size: 14px; padding: 14px 32px; border-radius: 8px; text-decoration: none; }
-</style>
-<link rel="stylesheet" href="/touch.css">
+<link rel="stylesheet" href="/site.css?v=20261214c">
+<link rel="stylesheet" href="/touch.css?v=20261214c">
 </head>
-<body class="legacy">
+<body>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="nav">
   <div class="frame nav-inner">
@@ -118,141 +45,101 @@
   <a href="/#contact">Start a project</a>
 </div>
 
-<div class="container">
-  <div class="header">
+<main id="main" class="frame pg">
+  <header class="pg-head">
+    <p class="pg-by">Start a project</p>
     <h1>Let's scope your project.</h1>
-    <p>5 questions. Takes under 2 minutes.</p>
-  </div>
+    <p class="pg-lede">Five questions. It takes under two minutes.</p>
+  </header>
 
-  <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+  <div class="pg-col">
+  <div class="pg-progress"><div id="progress"></div></div>
 
-  <form id="intake-form" action="https://formspree.io/f/mzdaldva" method="POST">
+  <form id="intake-form" class="form" action="https://formspree.io/f/mzdaldva" method="POST">
     <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
 
     <!-- Step 1 -->
     <div class="form-step active" data-step="1">
-      <div class="step-label">Step 01 / 05</div>
-      <p class="question">First, let's get the essentials.</p>
-      <input type="text" name="name" placeholder="Your name" required>
-      <input type="email" name="email" placeholder="Work email" required>
-      <input type="text" name="website" placeholder="Business website (optional)">
-      <div class="btn-row">
-        <button type="button" class="btn btn-next" onclick="nextStep(1)">Next →</button>
+      <p class="pg-step-n">Step 1 of 5</p>
+      <p class="pg-q">First, the essentials.</p>
+      <div class="form-row">
+        <div class="form-field"><label for="i-name">Your name</label><input id="i-name" type="text" name="name" autocomplete="name" required></div>
+        <div class="form-field"><label for="i-email">Email</label><input id="i-email" type="email" name="email" autocomplete="email" required></div>
+      </div>
+      <div class="form-field"><label for="i-web">Business website (optional)</label><input id="i-web" type="text" name="website" autocomplete="url"></div>
+      <div class="pg-btns">
+        <button type="button" class="btn btn-solid" onclick="nextStep(1)">Next</button>
       </div>
     </div>
 
     <!-- Step 2 -->
     <div class="form-step" data-step="2">
-      <div class="step-label">Step 02 / 05</div>
-      <p class="question">What are you looking for?</p>
-      <div class="options">
-        <div class="option" onclick="selectOption(this, 'tier', 'website')">
-          <div class="option-dot"></div>
-          <div>
-            <div class="opt-title">A website</div>
-            <div class="opt-sub">A new site, or a rebuild of the one you have</div>
-          </div>
-        </div>
-        <div class="option" onclick="selectOption(this, 'tier', 'social')">
-          <div class="option-dot"></div>
-          <div>
-            <div class="opt-title">Social media</div>
-            <div class="opt-sub">Accounts set up and kept posting on a schedule</div>
-          </div>
-        </div>
-        <div class="option" onclick="selectOption(this, 'tier', 'newsletter')">
-          <div class="option-dot"></div>
-          <div>
-            <div class="opt-title">Newsletter and email</div>
-            <div class="opt-sub">A list, a sign-up form and regular sends</div>
-          </div>
-        </div>
-        <div class="option" onclick="selectOption(this, 'tier', 'promotion')">
-          <div class="option-dot"></div>
-          <div>
-            <div class="opt-title">Promotion</div>
-            <div class="opt-sub">Getting the word out for an event, launch or opening</div>
-          </div>
-        </div>
-        <div class="option" onclick="selectOption(this, 'tier', 'site-care')">
-          <div class="option-dot"></div>
-          <div>
-            <div class="opt-title">Site care</div>
-            <div class="opt-sub">Hosting, updates, backups and small fixes for a site you already have</div>
-          </div>
-        </div>
-        <div class="option" onclick="selectOption(this, 'tier', 'not-sure')">
-          <div class="option-dot"></div>
-          <div>
-            <div class="opt-title">Not sure yet</div>
-            <div class="opt-sub">Tell me what you need and we will work it out</div>
-          </div>
-        </div>
-      </div>
+      <p class="pg-step-n">Step 2 of 5</p>
+      <p class="pg-q">What are you looking for?</p>
+      <ul class="options pg-choices">
+          <li><button type="button" class="option pg-choice" onclick="selectOption(this, 'tier', 'website')"><span class="pg-choice-mark" aria-hidden="true"></span><span><span class="pg-choice-t">A website</span><span class="pg-choice-s">A new site, or a rebuild of the one you have</span></span></button></li>
+          <li><button type="button" class="option pg-choice" onclick="selectOption(this, 'tier', 'social')"><span class="pg-choice-mark" aria-hidden="true"></span><span><span class="pg-choice-t">Social media</span><span class="pg-choice-s">Accounts set up and kept posting on a schedule</span></span></button></li>
+          <li><button type="button" class="option pg-choice" onclick="selectOption(this, 'tier', 'newsletter')"><span class="pg-choice-mark" aria-hidden="true"></span><span><span class="pg-choice-t">Newsletter and email</span><span class="pg-choice-s">A list, a sign-up form and regular sends</span></span></button></li>
+          <li><button type="button" class="option pg-choice" onclick="selectOption(this, 'tier', 'promotion')"><span class="pg-choice-mark" aria-hidden="true"></span><span><span class="pg-choice-t">Promotion</span><span class="pg-choice-s">Getting the word out for an event, launch or opening</span></span></button></li>
+          <li><button type="button" class="option pg-choice" onclick="selectOption(this, 'tier', 'site-care')"><span class="pg-choice-mark" aria-hidden="true"></span><span><span class="pg-choice-t">Site care</span><span class="pg-choice-s">Hosting, updates, backups and small fixes for a site you already have</span></span></button></li>
+          <li><button type="button" class="option pg-choice" onclick="selectOption(this, 'tier', 'not-sure')"><span class="pg-choice-mark" aria-hidden="true"></span><span><span class="pg-choice-t">Not sure yet</span><span class="pg-choice-s">Tell me what you need and we will work it out</span></span></button></li>
+      </ul>
       <input type="hidden" name="tier" id="tier-value">
       <input type="hidden" name="track" id="track-value">
-      <div class="btn-row">
-        <button type="button" class="btn btn-back" onclick="prevStep(2)">Back</button>
-        <button type="button" class="btn btn-next" onclick="nextStep(2)">Continue →</button>
+      <div class="pg-btns">
+        <button type="button" class="btn btn-line" onclick="prevStep(2)">Back</button>
+        <button type="button" class="btn btn-solid" onclick="nextStep(2)">Continue</button>
       </div>
     </div>
 
     <!-- Step 3 -->
     <div class="form-step" data-step="3">
-      <div class="step-label">Step 03 / 05</div>
-      <p class="question">What's the biggest bottleneck in your business right now?</p>
-      <textarea name="bottleneck" placeholder="e.g. We spend 3 hours a day answering the same phone questions. Guests ask about hours, menu, and reservations, so staff can't focus on anything else." required style="min-height:120px;"></textarea>
-      <div class="btn-row">
-        <button type="button" class="btn btn-back" onclick="prevStep(3)">Back</button>
-        <button type="button" class="btn btn-next" onclick="nextStep(3)">Next →</button>
+      <p class="pg-step-n">Step 3 of 5</p>
+      <label class="pg-q" for="i-need">What's the biggest thing holding the business back right now?</label>
+      <textarea id="i-need" name="bottleneck" placeholder="For example: people can't find us online, our social accounts went quiet, or nobody hears about our events until they're over." required></textarea>
+      <div class="pg-btns">
+        <button type="button" class="btn btn-line" onclick="prevStep(3)">Back</button>
+        <button type="button" class="btn btn-solid" onclick="nextStep(3)">Next</button>
       </div>
     </div>
 
     <!-- Step 4 -->
     <div class="form-step" data-step="4">
-      <div class="step-label">Step 04 / 05</div>
-      <p class="question">What tools or systems are you currently using?</p>
-      <input type="text" name="tools" placeholder="e.g. Toast POS, OpenTable, Google Sheets, Mailchimp, or 'nothing formal'">
-      <div class="btn-row">
-        <button type="button" class="btn btn-back" onclick="prevStep(4)">Back</button>
-        <button type="button" class="btn btn-next" onclick="nextStep(4)">Almost done →</button>
+      <p class="pg-step-n">Step 4 of 5</p>
+      <label class="pg-q" for="i-tools">What do you use now?</label>
+      <input id="i-tools" type="text" name="tools" placeholder="A website builder, a booking system, a spreadsheet, or nothing formal">
+      <div class="pg-btns">
+        <button type="button" class="btn btn-line" onclick="prevStep(4)">Back</button>
+        <button type="button" class="btn btn-solid" onclick="nextStep(4)">Almost done</button>
       </div>
     </div>
 
     <!-- Step 5 -->
     <div class="form-step" data-step="5">
-      <div class="step-label">Step 05 / 05</div>
-      <p class="question">When do you need this live?</p>
-      <div class="options">
-        <div class="option" onclick="selectOption(this, 'urgency', 'asap')">
-          <div class="option-dot"></div>
-          <div><div class="opt-title">As soon as possible</div><div class="opt-sub">Every day without it costs money</div></div>
-        </div>
-        <div class="option" onclick="selectOption(this, 'urgency', '30days')">
-          <div class="option-dot"></div>
-          <div><div class="opt-title">Within 30 days</div><div class="opt-sub">Ready to move quickly</div></div>
-        </div>
-        <div class="option" onclick="selectOption(this, 'urgency', 'exploring')">
-          <div class="option-dot"></div>
-          <div><div class="opt-title">Exploring options</div><div class="opt-sub">Planning ahead, no fixed date</div></div>
-        </div>
-      </div>
+      <p class="pg-step-n">Step 5 of 5</p>
+      <p class="pg-q">When do you need this live?</p>
+      <ul class="options pg-choices">
+          <li><button type="button" class="option pg-choice" onclick="selectOption(this, 'urgency', 'asap')"><span class="pg-choice-mark" aria-hidden="true"></span><span><span class="pg-choice-t">As soon as possible</span><span class="pg-choice-s">Every day without it costs money</span></span></button></li>
+          <li><button type="button" class="option pg-choice" onclick="selectOption(this, 'urgency', '30days')"><span class="pg-choice-mark" aria-hidden="true"></span><span><span class="pg-choice-t">Within 30 days</span><span class="pg-choice-s">Ready to move quickly</span></span></button></li>
+          <li><button type="button" class="option pg-choice" onclick="selectOption(this, 'urgency', 'exploring')"><span class="pg-choice-mark" aria-hidden="true"></span><span><span class="pg-choice-t">Exploring options</span><span class="pg-choice-s">Planning ahead, no fixed date</span></span></button></li>
+      </ul>
       <input type="hidden" name="urgency" id="urgency-value">
-      <div class="btn-row">
-        <button type="button" class="btn btn-back" onclick="prevStep(5)">Back</button>
-        <button type="submit" class="btn btn-next" id="submit-btn">Submit Application →</button>
+      <div class="pg-btns">
+        <button type="button" class="btn btn-line" onclick="prevStep(5)">Back</button>
+        <button type="submit" class="btn btn-solid" id="submit-btn">Send it</button>
       </div>
     </div>
 
   </form>
 
   <!-- Success state -->
-  <div class="success-card" id="success">
-    <h2>Application received.</h2>
-    <p>I'll review your bottlenecks and respond within 24 hours. If you'd like to move faster, book a 15-minute call below.</p>
-    <a href="https://calendly.com/iswain-dev" class="btn-calendly" target="_blank" rel="noopener noreferrer">Book a 15-min call →</a>
+  <div class="pg-done" id="success">
+    <h2>Received.</h2>
+    <p>I'll read your answers and reply within 24 hours. If you'd like to move faster, book a 15-minute call.</p>
+    <a href="https://calendly.com/iswain-dev" class="btn btn-solid" target="_blank" rel="noopener noreferrer">Book a 15-minute call</a>
   </div>
-</div>
+  </div>
+</main>
 
 <script>
   let currentStep = 1;
@@ -318,12 +205,12 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
         btn.disabled = false;
-        btn.textContent = 'Submit Application →';
+        btn.textContent = 'Send it';
         alert('Something went wrong. Please email contact@iswain.dev directly.');
       }
     } catch {
       btn.disabled = false;
-      btn.textContent = 'Submit Application →';
+      btn.textContent = 'Send it';
       alert('Something went wrong. Please email contact@iswain.dev directly.');
     }
   });
@@ -362,6 +249,6 @@
     <p class="foot-line">ISDev is Ian Swain, Philadelphia. <a href="mailto:contact@iswain.dev">contact@iswain.dev</a></p>
   </div>
 </footer>
-<script src="/site.js?v=20261214b" defer></script><!-- look-ok: mobile menu; the page works without it -->
+<script src="/site.js?v=20261214c" defer></script><!-- look-ok: mobile menu; the page works without it -->
 </body>
 </html>
