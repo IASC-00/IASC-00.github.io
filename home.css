@@ -66,3 +66,26 @@
   .contact-note, .contact-form-row .form { grid-column: 1 / -1; }
   .contact-note { margin-bottom: 24px; }
 }
+
+/* ── Hero: pricing line ── */
+.hero-price { font-family: var(--disp); font-size: 1.05rem; max-width: 52ch; margin-top: 14px; }
+.hero-price::before { content: ''; display: inline-block; width: 0.9em; height: 2px; background: var(--accent); vertical-align: 0.3em; margin-right: 0.6em; }
+
+/* ── Tune-up: the entry offer ── */
+.tune-lede { font-size: clamp(1.1rem, 1.4vw, 1.25rem); line-height: 1.5; max-width: 58ch; border-left: 3px solid var(--accent); padding-left: 20px; }
+.tune-more { font-family: var(--disp); font-size: 1.05rem; margin-top: 16px; }
+
+/* ── Plain answers: statement headings, service groups fold open ── */
+.faq-list { border-top: 2px solid var(--ink); }
+.faq-item { padding: 18px 0 20px; border-bottom: 1px solid var(--rule); }
+.faq-item h3, .faq-item h4 { font-size: clamp(1.15rem, 1.5vw, 1.35rem); font-weight: 600; letter-spacing: -0.01em; }
+.faq-item p { color: var(--graphite); margin-top: 6px; max-width: 60ch; }
+.faq-group { margin-top: 28px; }
+.faq-group summary { cursor: pointer; list-style: none; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 4px 0 12px; }
+.faq-group summary::-webkit-details-marker { display: none; }
+.faq-group summary h3 { font-size: clamp(1.3rem, 1.8vw, 1.6rem); font-weight: 700; font-stretch: 85%; letter-spacing: -0.02em; }
+.faq-group summary::after { content: '+'; font-family: var(--disp); font-weight: 600; font-size: 1.5rem; line-height: 1; color: var(--graphite); }
+.faq-group[open] summary::after { content: '\2013'; }
+.faq-group summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.faq-group .faq-list { border-top-width: 1px; }
+.tune-faq { margin-top: 0.6em; }

@@ -275,7 +275,7 @@ def test_services_home(page):
     page.wait_for_load_state("networkidle")
     body = page.locator("body").inner_text()
     check("tagline is the h1", lambda: "done for you" in page.locator("h1").inner_text())
-    check("mission line shown", lambda: "get found and stay busy" in body)
+    check("answer-first hero line shown", lambda: "work with clients anywhere by video call and email" in body)
     check("business email shown", lambda: "contact@iswain.dev" in body)
     check("project form linked", lambda: page.locator('a[href="/intake.html"]').count() > 0)
     check("call booking linked", lambda: page.locator('a[href="https://calendly.com/iswain-dev"]').count() > 0)
@@ -286,7 +286,7 @@ def test_services_home(page):
 def test_banned_content(page):
     """Known Fossils stays off the site; old freelance-only lines stay cut."""
     banned = ["Known Fossils", "knownfossils", "Business cybersecurity", "so you don't have to", "GitHub Pages"]
-    for path in ("/", "/career/", "/resume.html", "/work/", "/work/iswain-dev.html", "/notes/"):
+    for path in ("/", "/career/", "/resume.html", "/work/", "/work/iswain-dev.html", "/notes/", "/google-profile-tune-up/"):
         page.goto(BASE + path)
         page.wait_for_load_state("networkidle")
         html = page.content()
@@ -301,7 +301,7 @@ def test_banned_content(page):
 def test_no_sideways_scroll_on_phone(page):
     """Nothing scrolls sideways at 375px (footer links used to overflow)."""
     page.set_viewport_size({"width": 375, "height": 812})
-    for path in ("/", "/career/", "/resume.html", "/work/", "/work/operari.html", "/notes/", "/intake.html", "/privacy-policy.html"):
+    for path in ("/", "/career/", "/resume.html", "/work/", "/work/operari.html", "/notes/", "/intake.html", "/privacy-policy.html", "/google-profile-tune-up/"):
         page.goto(BASE + path)
         page.wait_for_load_state("networkidle")
 
@@ -316,7 +316,7 @@ def test_internal_links_resolve(page):
     """Every same-site link on the main pages returns 200."""
     page.set_viewport_size({"width": 1280, "height": 900})
     seen = set()
-    for path in ("/", "/career/", "/resume.html", "/work/", "/notes/"):
+    for path in ("/", "/career/", "/resume.html", "/work/", "/notes/", "/google-profile-tune-up/"):
         page.goto(BASE + path)
         page.wait_for_load_state("networkidle")
         hrefs = page.eval_on_selector_all(
@@ -352,6 +352,39 @@ def test_nav_links_visible_desktop(page):
         "hamburger hidden on desktop",
         lambda: not page.locator("#nav-hamburger").is_visible(),
     )
+
+
+def test_answer_first_faq(page):
+    """FAQ markup matches the page word for word; visible headings carry no question marks."""
+    import json
+    import re
+    page.set_viewport_size({"width": 1280, "height": 900})
+    for path in ("/", "/google-profile-tune-up/"):
+        page.goto(BASE + path)
+        page.wait_for_load_state("networkidle")
+        page.evaluate("document.querySelectorAll('details').forEach(d => d.open = true)")
+        blocks = [json.loads(t) for t in page.eval_on_selector_all(
+            'script[type="application/ld+json"]', "els => els.map(e => e.textContent)")]
+        faq = [b for b in blocks if b.get("@type") == "FAQPage"]
+        visible = re.sub(r"\s+", " ", page.locator("main").inner_text())
+
+        def one_faq(faq=faq):
+            assert len(faq) == 1, f"{len(faq)} FAQPage blocks"
+
+        def answers_visible(faq=faq, visible=visible, path=path):
+            missing = [q["name"] for q in faq[0]["mainEntity"] if q["acceptedAnswer"]["text"] not in visible]
+            assert not missing, f"{path}: {missing}"
+
+        def no_question_headings(path=path):
+            heads = page.eval_on_selector_all("h1,h2,h3,h4,h5,h6,summary", "els => els.map(e => e.innerText)")
+            bad = [h for h in heads if "?" in h]
+            assert not bad, f"{path}: {bad}"
+
+        check(f"{path} has one FAQPage block", one_faq)
+        check(f"{path} FAQ answers appear on the page", answers_visible)
+        check(f"{path} headings are statements", no_question_headings)
+    page.goto(BASE)
+    check("home links the tune-up page", lambda: page.locator('a[href="/google-profile-tune-up/"]').count() > 0)
 
 
 # ── Main ──────────────────────────────────────────────────────────────────────
@@ -390,6 +423,9 @@ if __name__ == "__main__":
 
         print("\n── Internal links ────────────────────────────")
         test_internal_links_resolve(page)
+
+        print("\n── Answer-first FAQ ──────────────────────────")
+        test_answer_first_faq(page)
 
         print("\n── Desktop Nav ───────────────────────────────")
         test_nav_links_visible_desktop(page)
