@@ -27,7 +27,7 @@
 
 <link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css?v=20261214c">
-<link rel="stylesheet" href="/home.css?v=20261214d">
+<link rel="stylesheet" href="/home.css?v=20261219b">
 <script data-goatcounter="https://stats.iswain.dev/count" async src="//stats.iswain.dev/count.js"></script><!-- look-ok: cookie-free page counts -->
 
 <script type="application/ld+json">
@@ -313,9 +313,9 @@
     <a href="/" class="nav-logo" aria-label="ISDev, home"><img src="/brand/seal-small.svg" width="38" height="38" alt=""><span>ISDev</span></a>
     <nav aria-label="Main">
       <ul class="nav-links">
+        <li><a href="/#work">Work</a></li>
         <li><a href="/#services">Services</a></li>
         <li><a href="/#how">How it works</a></li>
-        <li><a href="/#work">Work</a></li>
         <li><a href="/career/">Career</a></li>
       </ul>
     </nav>
@@ -328,9 +328,9 @@
   </div>
 </header>
 <div class="nav-mobile" id="nav-mobile">
+  <a href="/#work">Work</a>
   <a href="/#services">Services</a>
   <a href="/#how">How it works</a>
-  <a href="/#work">Work</a>
   <a href="/career/">Career</a>
   <a href="/resume.html">Résumé</a>
   <a href="/#contact">Start a project</a>
@@ -338,23 +338,103 @@
 
 <main id="main">
 
-<!-- Hero: tagline, mission, two ways in -->
-<section class="hero frame" aria-labelledby="hero-title">
-  <div class="hero-grid">
-    <div class="hero-copy">
-      <p class="hero-by">ISDev, by Ian Swain. Philadelphia and remote.</p>
-      <h1 id="hero-title">Websites, social and promotion, <span class="hl">done for you.</span></h1>
-      <p class="hero-mission">I build and look after websites, social media, newsletters and promotion for small businesses and organizations. I'm based in Philadelphia and work with clients anywhere by video call and email.</p>
-      <p class="hero-price">Every quote is custom to your job. You get a written plan and a price before anything starts.</p>
-      <div class="hero-actions">
-        <a href="/intake.html" class="btn btn-solid" data-goatcounter-click="cta-hero-start-project">Start a project</a>
-        <a href="https://calendly.com/iswain-dev" class="btn btn-line" target="_blank" rel="noopener noreferrer" data-goatcounter-click="cta-hero-book-call">Book a call</a>
-      </div>
-      <p class="hero-mail"><a href="https://calendly.com/iswain-dev" target="_blank" rel="noopener noreferrer" data-goatcounter-click="cta-hero-book-call-line">Book a short call</a>, fill in the five-question <a href="/intake.html" data-goatcounter-click="cta-hero-form-line">project form</a>, or write to <a href="mailto:contact@iswain.dev" data-goatcounter-click="cta-hero-email">contact@iswain.dev</a>. I read every message myself.</p>
+<!-- Hero: the tagline, two ways in, and real work moving beside it -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <p class="hero-by">ISDev, by Ian Swain. Philadelphia and remote.</p>
+    <h1 id="hero-title">Websites, social and promotion, <span class="hl">done for you.</span></h1>
+    <p class="hero-mission">I build and look after websites, social media, newsletters and promotion for small businesses and organizations.</p>
+    <div class="hero-actions">
+      <a href="/intake.html" class="btn btn-solid" data-goatcounter-click="cta-hero-start-project">Start a project</a>
+      <a href="https://calendly.com/iswain-dev" class="btn btn-line" target="_blank" rel="noopener noreferrer" data-goatcounter-click="cta-hero-book-call">Book a call</a>
     </div>
-    <div class="hero-seal">
-      <img src="/brand/seal.svg" width="340" height="340" alt="The ISDev seal: a ringing bell with a key for its clapper, ringed by the words ISDev, Philadelphia, web, social, promotion.">
+  </div>
+  <div class="stage">
+    <div class="screen screen-wide"><img class="pan" src="/images/work/site-desktop.webp" width="960" height="2400" alt="The knownorbits.com home page: a star map, then rows of prints and wallpapers."></div>
+    <div class="screen screen-tall"><video data-loop muted loop playsinline preload="none" width="450" height="800" poster="/images/work/shorts-phone.webp" aria-label="Clips from four short videos I made for Known Orbits"><source src="/images/work/shorts-phone.mp4" type="video/mp4"></video></div>
+    <button type="button" class="motion-btn" id="motion-btn" hidden>Pause motion</button>
+  </div>
+</section>
+
+<!-- The work, first: one full-width panel per kind -->
+<div id="work">
+<section class="panel" aria-labelledby="w-web">
+  <div class="panel-pic desk">
+    <div class="screen screen-wide"><img src="/images/work/site-shop.webp" width="1100" height="1461" loading="lazy" alt="The knownorbits.com shop page on a computer"></div>
+    <div class="screen screen-tall"><img src="/images/work/site-music.webp" width="390" height="1500" loading="lazy" alt="The knownorbits.com music page on a phone"></div>
+  </div>
+  <div class="frame panel-text">
+    <h2 id="w-web">Websites</h2>
+    <div>
+      <p>Pictured is knownorbits.com, which I designed, built and look after. Client sites are written up without names.</p>
+      <p class="panel-links"><a href="/work/client-artist-site.html">A one-page site for a local artist</a><a href="/work/client-service-business.html">A new brand and site for a local service business</a></p>
     </div>
+  </div>
+</section>
+
+<section class="panel panel-night" aria-labelledby="w-social">
+  <div class="panel-pic wall"><video data-loop muted loop playsinline preload="none" width="1848" height="640" poster="/images/work/shorts-wall.webp" aria-label="Five Known Orbits short videos playing side by side"><source src="/images/work/shorts-wall.mp4" type="video/mp4"></video></div>
+  <div class="frame panel-text">
+    <h2 id="w-social">Social and video</h2>
+    <div>
+      <p>Known Orbits is a space-science brand I launched in November 2026 and run solo: two short videos a day, with posts on five more platforms, planned two weeks ahead.</p>
+      <p class="panel-links"><a href="/career/#known-orbits">See the results</a></p>
+    </div>
+  </div>
+  <div class="frame cal">
+    <h3>One week of it, December 2026</h3>
+    <ol>
+        <li><span class="cal-day">Mon 14</span><span class="cal-slot"><img src="/images/work/cal-01.webp" width="240" height="427" loading="lazy" alt="Short: Sirius B"><span>12 PM</span></span><span class="cal-slot"><img src="/images/work/cal-02.webp" width="240" height="427" loading="lazy" alt="Short: Webb exomoons"><span>6 PM</span></span></li>
+        <li><span class="cal-day">Tue 15</span><span class="cal-slot"><img src="/images/work/cal-03.webp" width="240" height="427" loading="lazy" alt="Short: Dark energy"><span>12 PM</span></span><span class="cal-slot"><img src="/images/work/cal-04.webp" width="240" height="427" loading="lazy" alt="Short: A planet that stopped crossing its star"><span>6 PM</span></span></li>
+        <li><span class="cal-day">Wed 16</span><span class="cal-slot"><img src="/images/work/cal-05.webp" width="240" height="427" loading="lazy" alt="Short: Neptune Trojans"><span>12 PM</span></span><span class="cal-slot"><img src="/images/work/cal-06.webp" width="240" height="427" loading="lazy" alt="Short: How the Sun shines"><span>6 PM</span></span></li>
+        <li><span class="cal-day">Thu 17</span><span class="cal-slot"><img src="/images/work/cal-07.webp" width="240" height="427" loading="lazy" alt="Short: Parker Solar Probe"><span>12 PM</span></span><span class="cal-slot"><img src="/images/work/cal-08.webp" width="240" height="427" loading="lazy" alt="Short: Proxima Centauri"><span>6 PM</span></span></li>
+        <li><span class="cal-day">Fri 18</span><span class="cal-slot"><img src="/images/work/cal-09.webp" width="240" height="427" loading="lazy" alt="Short: The Moon drifting away"><span>12 PM</span></span><span class="cal-slot"><img src="/images/work/cal-10.webp" width="240" height="427" loading="lazy" alt="Short: Carina Nebula"><span>6 PM</span></span></li>
+    </ol>
+    <p class="credit">Space images: NASA, ESA, CSA, STScI, Caltech/IPAC, NOAA; ESA/Hubble and Y. Beletsky/ESO (CC BY 4.0). Cropped and edited for video.</p>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="w-promo">
+  <div class="panel-pic photo">
+    <img src="/images/work/EXAMPLE-festival.webp" width="1600" height="1200" loading="lazy" alt="Example photo: people lined up at a food truck window at a street food festival">
+    <p class="example-tag">Example only: your festival photo goes here. (Photo: Geoff Peters, CC BY 2.0)</p>
+  </div>
+  <div class="frame panel-text">
+    <h2 id="w-promo">Promotion</h2>
+    <div>
+      <p>I ran promotion for a food truck festival series from its first event in 2012 through 2015. It grew from 40 trucks to 60 per event, and from two cities to three.</p>
+      <p class="panel-links"><a href="/career/#festival">About the festivals</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec more-work" aria-labelledby="w-tools">
+  <div class="frame grid">
+    <div class="sec-head"><h2 id="w-tools">Tools</h2></div>
+    <div class="sec-body">
+      <ol class="windex">
+        <li>
+          <div class="wi-main"><h3>The hub a three-person team works out of</h3><p>Projects, tasks, contacts, invoices and documents in one place, in daily use.</p></div>
+          <span class="wi-links"><a href="/work/operari.html">How it was built</a></span>
+        </li>
+        <li>
+          <div class="wi-main"><h3>A check-up for how a business runs</h3><p>Answer sets of questions and get recommendations back in priority order.</p></div>
+          <span class="wi-links"><a href="https://audit.iswain.dev" target="_blank" rel="noopener">Try it</a><a href="/work/automation-audit.html">How it was built</a></span>
+        </li>
+      </ol>
+      <p class="more"><a href="/work/">All case studies</a><a href="/career/">Career and full portfolio</a></p>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- Who does it -->
+<section class="about" aria-labelledby="about-title">
+  <div class="about-pic"><img src="/images/work/ian-swain.webp" width="1000" height="1366" loading="lazy" alt="Ian Swain"></div>
+  <div class="about-text">
+    <h2 id="about-title">You work with me.</h2>
+    <p>I'm Ian Swain, and ISDev is just me, in Philadelphia. I take the first call, do the work and write the monthly report. When you email, I'm the one who answers.</p>
+    <p class="panel-links"><a href="/career/">My career and résumé</a></p>
   </div>
 </section>
 
@@ -363,29 +443,17 @@
   <div class="frame grid">
     <div class="sec-head">
       <h2 id="svc-title">What I do</h2>
-      <p>For small businesses and organizations. One person from the first call to the monthly report, and every quote is custom.</p>
+      <p>Every quote is custom. You get a written plan and a price before anything starts.</p>
     </div>
     <div class="sec-body">
       <ol class="svc">
-        <li><div><h3>Websites</h3><p>New sites and rebuilds for small businesses and organizations, written in plain words and quick on a phone. After launch I handle hosting, updates, backups and small fixes. Custom quote for each job.</p></div></li>
-        <li><div><h3>Social media</h3><p>Social media for small businesses and organizations: I set up the accounts, plan a content calendar, make the posts and short videos, write the captions and schedule it all. Custom quote for each job.</p></div></li>
-        <li><div><h3>Newsletters and email</h3><p>Newsletters for small businesses and organizations: the sign-up form on your site, the newsletter itself, regular sends and the landing pages they point to. Custom quote for each job.</p></div></li>
-        <li><div><h3>Promotion</h3><p>Promotion for launches, openings and events: a plan, the posts, emails and pages behind it, and the follow-through on the day. I ran promotion for a food truck festival series from its first event in 2012 through 2015. Custom quote for each job.</p></div></li>
-        <li><div><h3>Plain reporting</h3><p>Tracking set up properly on your site and accounts, and a short monthly report in plain words: what worked, what didn't move, and what to do next. Reporting comes included with ongoing work, or on its own.</p></div></li>
+        <li><div><h3>Websites</h3><p>New sites and rebuilds, then hosting, updates, backups and small fixes after launch.</p></div></li>
+        <li><div><h3>Social media</h3><p>Accounts set up, a content calendar, the posts and short videos, captions and scheduling.</p></div></li>
+        <li><div><h3>Newsletters and email</h3><p>The sign-up form, the newsletter itself, and regular sends.</p></div></li>
+        <li><div><h3>Promotion</h3><p>A plan for your launch, opening or event, with the posts, emails and pages behind it.</p></div></li>
+        <li><div><h3>Plain reporting</h3><p>A short monthly report: what worked, what didn't move, and what to do next.</p></div></li>
+        <li id="tune-up"><div><h3>Google Business Profile tune-up</h3><p>Your profile fixed line by line, and a simple way to ask for reviews and answer them. <a href="/google-profile-tune-up/" data-goatcounter-click="home-tune-up">What's included</a></p></div></li>
       </ol>
-    </div>
-  </div>
-</section>
-
-<!-- Entry offer: Google Business Profile and reviews tune-up -->
-<section class="sec tune" id="tune-up" aria-labelledby="tune-title">
-  <div class="frame grid">
-    <div class="sec-head">
-      <h2 id="tune-title">Google Business Profile and reviews tune-up</h2>
-    </div>
-    <div class="sec-body">
-      <p class="tune-lede">For local small businesses in Philadelphia and anywhere else by video call. I go through your Google Business Profile line by line, fix what's out of date, and set you up with a simple way to ask for reviews and answer them in your own voice.</p>
-      <p class="tune-more"><a href="/google-profile-tune-up/" data-goatcounter-click="home-tune-up">What the tune-up includes</a></p>
     </div>
   </div>
 </section>
@@ -405,46 +473,6 @@
   </div>
 </section>
 
-<!-- Recent work, no client names -->
-<section class="sec" id="work" aria-labelledby="work-title">
-  <div class="frame grid">
-    <div class="sec-head">
-      <h2 id="work-title">Recent work</h2>
-      <p>Client work is shown without names. The case studies say how each one was built.</p>
-    </div>
-    <div class="sec-body">
-      <ol class="windex">
-        <li>
-          <span class="wi-kind">Website</span>
-          <div class="wi-main"><h3>A one-page site for a local artist</h3><p>Designed, built and looked after for the client since launch.</p></div>
-          <span class="wi-links"><a href="/work/client-artist-site.html">How it was built</a></span>
-        </li>
-        <li>
-          <span class="wi-kind">Brand and website</span>
-          <div class="wi-main"><h3>A new brand and site for a local service business</h3><p>A brand, a site with a quote request form, and changes made in the owners' own words after launch.</p></div>
-          <span class="wi-links"><a href="/work/client-service-business.html">How it was built</a></span>
-        </li>
-        <li>
-          <span class="wi-kind">Social and video</span>
-          <div class="wi-main"><h3>A space-science brand I run solo</h3><p>Launched in November 2026: two short videos a day, a long video each week, and a post a day on five more platforms, planned two weeks ahead.</p></div>
-          <span class="wi-links"><a href="/career/#known-orbits">See the results</a></span>
-        </li>
-        <li>
-          <span class="wi-kind">Operations</span>
-          <div class="wi-main"><h3>The hub a three-person team works out of</h3><p>Projects, tasks, contacts, invoices, calendar feeds and documents in one place, in daily use.</p></div>
-          <span class="wi-links"><a href="/work/operari.html">How it was built</a></span>
-        </li>
-        <li>
-          <span class="wi-kind">Tool</span>
-          <div class="wi-main"><h3>A check-up for how a business runs</h3><p>Answer sets of questions and get recommendations back in priority order.</p></div>
-          <span class="wi-links"><a href="https://audit.iswain.dev" target="_blank" rel="noopener">Try it</a><a href="/work/automation-audit.html">How it was built</a></span>
-        </li>
-      </ol>
-      <p class="more"><a href="/work/">All case studies</a><a href="/career/">Career and full portfolio</a></p>
-    </div>
-  </div>
-</section>
-
 <!-- Plain answers: visible headings are statements; the questions live in the FAQPage data in the head -->
 <section class="sec" id="faq" aria-labelledby="faq-title">
   <div class="frame grid">
@@ -452,7 +480,7 @@
       <h2 id="faq-title">Plain answers</h2>
     </div>
     <div class="sec-body">
-      <div class="faq-list"><div class="faq-item"><h3>Who I work with</h3><p>Small businesses and organizations: shops, studios, nonprofits, local service businesses and anyone launching something new. Most clients have no one in-house for their website or social media.</p></div><div class="faq-item"><h3>Where I'm based</h3><p>Philadelphia. I meet local clients in person when that helps, and I work with clients anywhere else by video call and email.</p></div><div class="faq-item"><h3>What it costs</h3><p>Every quote is custom. After a short call or the project form, I send a written plan and a price for your job. Nothing starts until you've agreed to it.</p></div><div class="faq-item"><h3>How to get started</h3><p>Book a call at <a href="https://calendly.com/iswain-dev" target="_blank" rel="noopener noreferrer">calendly.com/iswain-dev</a>, fill in the project form at <a href="/intake.html">iswain.dev/intake.html</a>, or email <a href="mailto:contact@iswain.dev">contact@iswain.dev</a>.</p></div><div class="faq-item"><h3>One person the whole way through</h3><p>Yes. I handle the first call, the work and the monthly report myself.</p></div></div>
+      <details class="faq-group" id="faq-basics"><summary><h3>The basics</h3></summary><div class="faq-list"><div class="faq-item"><h4>Who I work with</h4><p>Small businesses and organizations: shops, studios, nonprofits, local service businesses and anyone launching something new. Most clients have no one in-house for their website or social media.</p></div><div class="faq-item"><h4>Where I'm based</h4><p>Philadelphia. I meet local clients in person when that helps, and I work with clients anywhere else by video call and email.</p></div><div class="faq-item"><h4>What it costs</h4><p>Every quote is custom. After a short call or the project form, I send a written plan and a price for your job. Nothing starts until you've agreed to it.</p></div><div class="faq-item"><h4>How to get started</h4><p>Book a call at <a href="https://calendly.com/iswain-dev" target="_blank" rel="noopener noreferrer">calendly.com/iswain-dev</a>, fill in the project form at <a href="/intake.html">iswain.dev/intake.html</a>, or email <a href="mailto:contact@iswain.dev">contact@iswain.dev</a>.</p></div><div class="faq-item"><h4>One person the whole way through</h4><p>Yes. I handle the first call, the work and the monthly report myself.</p></div></div></details>
       <details class="faq-group" id="faq-websites"><summary><h3>Websites</h3></summary><div class="faq-list"><div class="faq-item"><h4>How long a new website takes</h4><p>It depends on the size of the site and how quickly the words and photos come together. I give you a timeline with the quote, before anything starts.</p></div><div class="faq-item"><h4>Fixing or rebuilding the site you have</h4><p>Yes. I can take over an existing site, fix what's broken, or rebuild it if that makes more sense. I'll tell you which one I'd do and why.</p></div><div class="faq-item"><h4>Looking after the site after launch</h4><p>Yes. Site care covers hosting, updates, backups and small fixes, so you have one person to call when something needs changing.</p></div><div class="faq-item"><h4>Who owns the website</h4><p>You do. The domain, the site and the content are yours.</p></div></div></details>
       <details class="faq-group" id="faq-social"><summary><h3>Social media</h3></summary><div class="faq-list"><div class="faq-item"><h4>Which platforms I post to</h4><p>Whichever ones your customers use. That's usually some mix of Facebook, Instagram, LinkedIn, YouTube, TikTok and Threads. I'll suggest where to start in the plan.</p></div><div class="faq-item"><h4>Photos and videos</h4><p>I make graphics and short videos from your photos, clips and brand. If a job needs a photographer on site, I'll say so in the plan.</p></div><div class="faq-item"><h4>You approve posts before they go out</h4><p>Yes. You see the calendar ahead of time, and nothing goes out that you haven't approved.</p></div><div class="faq-item"><h4>Knowing whether it's working</h4><p>You get a short report in plain words each month: what went out, what people responded to, and what to change next.</p></div></div></details>
       <details class="faq-group" id="faq-newsletters"><summary><h3>Newsletters and email</h3></summary><div class="faq-list"><div class="faq-item"><h4>Starting without a list</h4><p>Yes. Most newsletters start from zero. The first job is a sign-up form on your site and a reason for people to join.</p></div><div class="faq-item"><h4>How often a newsletter goes out</h4><p>Often enough that people remember you, and only as often as you have something worth saying. For most small businesses that's every two to four weeks. We'll pick a pace in the plan.</p></div><div class="faq-item"><h4>Writing it yourself</h4><p>Yes. You can write it, I can write it, or we can split it. I handle the setup, design, sending and reporting either way.</p></div></div></details>
@@ -561,5 +589,6 @@
     });
   })();
 </script><!-- look-ok: contact form delivery and status line -->
+<script src="/home.js" defer></script><!-- look-ok: plays the clips on screen and runs the pause button -->
 </body>
 </html>
