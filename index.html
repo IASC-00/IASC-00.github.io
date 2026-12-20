@@ -27,7 +27,7 @@
 
 <link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css?v=20261214c">
-<link rel="stylesheet" href="/home.css?v=20261219b">
+<link rel="stylesheet" href="/home.css?v=20261219c">
 <script data-goatcounter="https://stats.iswain.dev/count" async src="//stats.iswain.dev/count.js"></script><!-- look-ok: cookie-free page counts -->
 
 <script type="application/ld+json">
@@ -350,13 +350,24 @@
     </div>
   </div>
   <div class="stage">
-    <div class="screen screen-wide"><img class="pan" src="/images/work/site-desktop.webp" width="960" height="2400" alt="The knownorbits.com home page: a star map, then rows of prints and wallpapers."></div>
+    <div class="screen screen-wide"><img class="pan" src="/images/work/site-desktop.webp" width="960" height="2250" alt="The knownorbits.com home page: a star map, then rows of prints and wallpapers."></div>
     <div class="screen screen-tall"><video data-loop muted loop playsinline preload="none" width="450" height="800" poster="/images/work/shorts-phone.webp" aria-label="Clips from four short videos I made for Known Orbits"><source src="/images/work/shorts-phone.mp4" type="video/mp4"></video></div>
-    <button type="button" class="motion-btn" id="motion-btn" hidden>Pause motion</button>
+    <button type="button" class="motion-btn" hidden>Pause motion</button>
   </div>
 </section>
 
-<!-- The work, first: one full-width panel per kind -->
+<!-- Who does it -->
+<section class="about" aria-labelledby="about-title">
+  <div class="about-pic"><img src="/images/work/ian-swain.webp" width="1000" height="1366" alt="Ian Swain"></div>
+  <div class="about-text">
+    <h2 id="about-title">You work with me.</h2>
+    <p>I'm Ian Swain, and ISDev is just me, in Philadelphia. I take the first call, do the work and write the monthly report. When you email, I'm the one who answers.</p>
+    <p>I meet local clients in person when that helps, and work with clients anywhere by video call and email.</p>
+    <p class="panel-links"><a href="/career/">My career and résumé</a></p>
+  </div>
+</section>
+
+<!-- The work: one full-width panel per kind -->
 <div id="work">
 <section class="panel" aria-labelledby="w-web">
   <div class="panel-pic desk">
@@ -373,7 +384,7 @@
 </section>
 
 <section class="panel panel-night" aria-labelledby="w-social">
-  <div class="panel-pic wall"><video data-loop muted loop playsinline preload="none" width="1848" height="640" poster="/images/work/shorts-wall.webp" aria-label="Five Known Orbits short videos playing side by side"><source src="/images/work/shorts-wall.mp4" type="video/mp4"></video></div>
+  <div class="panel-pic wall"><video data-loop muted loop playsinline preload="none" width="1848" height="640" poster="/images/work/shorts-wall.webp" aria-label="Five Known Orbits short videos playing side by side"><source src="/images/work/shorts-wall.mp4" type="video/mp4"></video><button type="button" class="motion-btn" hidden>Pause motion</button></div>
   <div class="frame panel-text">
     <h2 id="w-social">Social and video</h2>
     <div>
@@ -383,13 +394,13 @@
   </div>
   <div class="frame cal">
     <h3>One week of it, December 2026</h3>
-    <ol>
+    <div class="cal-scroll" role="region" aria-label="Posts from December 14 to 18" tabindex="0"><ol>
         <li><span class="cal-day">Mon 14</span><span class="cal-slot"><img src="/images/work/cal-01.webp" width="240" height="427" loading="lazy" alt="Short: Sirius B"><span>12 PM</span></span><span class="cal-slot"><img src="/images/work/cal-02.webp" width="240" height="427" loading="lazy" alt="Short: Webb exomoons"><span>6 PM</span></span></li>
         <li><span class="cal-day">Tue 15</span><span class="cal-slot"><img src="/images/work/cal-03.webp" width="240" height="427" loading="lazy" alt="Short: Dark energy"><span>12 PM</span></span><span class="cal-slot"><img src="/images/work/cal-04.webp" width="240" height="427" loading="lazy" alt="Short: A planet that stopped crossing its star"><span>6 PM</span></span></li>
         <li><span class="cal-day">Wed 16</span><span class="cal-slot"><img src="/images/work/cal-05.webp" width="240" height="427" loading="lazy" alt="Short: Neptune Trojans"><span>12 PM</span></span><span class="cal-slot"><img src="/images/work/cal-06.webp" width="240" height="427" loading="lazy" alt="Short: How the Sun shines"><span>6 PM</span></span></li>
         <li><span class="cal-day">Thu 17</span><span class="cal-slot"><img src="/images/work/cal-07.webp" width="240" height="427" loading="lazy" alt="Short: Parker Solar Probe"><span>12 PM</span></span><span class="cal-slot"><img src="/images/work/cal-08.webp" width="240" height="427" loading="lazy" alt="Short: Proxima Centauri"><span>6 PM</span></span></li>
         <li><span class="cal-day">Fri 18</span><span class="cal-slot"><img src="/images/work/cal-09.webp" width="240" height="427" loading="lazy" alt="Short: The Moon drifting away"><span>12 PM</span></span><span class="cal-slot"><img src="/images/work/cal-10.webp" width="240" height="427" loading="lazy" alt="Short: Carina Nebula"><span>6 PM</span></span></li>
-    </ol>
+    </ol></div>
     <p class="credit">Space images: NASA, ESA, CSA, STScI, Caltech/IPAC, NOAA; ESA/Hubble and Y. Beletsky/ESO (CC BY 4.0). Cropped and edited for video.</p>
   </div>
 </section>
@@ -408,9 +419,10 @@
   </div>
 </section>
 
-<section class="sec more-work" aria-labelledby="w-tools">
+<section class="sec" aria-labelledby="w-tools">
   <div class="frame grid">
-    <div class="sec-head"><h2 id="w-tools">Tools</h2></div>
+    <div class="sec-head"><h2 id="w-tools">Tools</h2>
+      <div class="screen tool-pic"><img src="/images/work/site-audit.webp" width="800" height="500" loading="lazy" alt="The opening screen of the business check-up tool"></div></div>
     <div class="sec-body">
       <ol class="windex">
         <li>
@@ -427,16 +439,6 @@
   </div>
 </section>
 </div>
-
-<!-- Who does it -->
-<section class="about" aria-labelledby="about-title">
-  <div class="about-pic"><img src="/images/work/ian-swain.webp" width="1000" height="1366" loading="lazy" alt="Ian Swain"></div>
-  <div class="about-text">
-    <h2 id="about-title">You work with me.</h2>
-    <p>I'm Ian Swain, and ISDev is just me, in Philadelphia. I take the first call, do the work and write the monthly report. When you email, I'm the one who answers.</p>
-    <p class="panel-links"><a href="/career/">My career and résumé</a></p>
-  </div>
-</section>
 
 <!-- What I do -->
 <section class="sec" id="services" aria-labelledby="svc-title">
@@ -589,6 +591,6 @@
     });
   })();
 </script><!-- look-ok: contact form delivery and status line -->
-<script src="/home.js" defer></script><!-- look-ok: plays the clips on screen and runs the pause button -->
+<script src="/home.js?v=20261219c" defer></script><!-- look-ok: plays the clips on screen and runs the pause button -->
 </body>
 </html>

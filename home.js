@@ -1,11 +1,11 @@
 // home.js: plays the silent clips only while they are on screen. Nothing moves for people who ask for less motion.
 (function () {
-  var btn = document.getElementById('motion-btn'), vids = document.querySelectorAll('video[data-loop]');
-  if (!btn || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var btns = document.querySelectorAll('.motion-btn'), vids = document.querySelectorAll('video[data-loop]');
+  if (!btns.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var on = true, seen = new Set();
   function sync() {
     document.documentElement.classList.toggle('motion', on);
-    btn.textContent = on ? 'Pause motion' : 'Play motion';
+    btns.forEach(function (b) { b.textContent = on ? 'Pause motion' : 'Play motion'; });
     vids.forEach(function (v) { if (on && seen.has(v)) { v.play().catch(function () {}); } else { v.pause(); } });
   }
   var io = new IntersectionObserver(function (es) {
@@ -13,7 +13,6 @@
     sync();
   }, { rootMargin: '100px' });
   vids.forEach(function (v) { io.observe(v); });
-  btn.hidden = false;
-  btn.addEventListener('click', function () { on = !on; sync(); });
+  btns.forEach(function (b) { b.hidden = false; b.addEventListener('click', function () { on = !on; sync(); }); });
   sync();
 })();

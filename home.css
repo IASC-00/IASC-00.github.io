@@ -9,7 +9,8 @@
 .screen { overflow: hidden; background: var(--night); border: 1px solid #3A3F47; }
 .screen img, .screen video { display: block; width: 100%; height: auto; }
 .screen-tall { border: 5px solid var(--paper); }
-.motion .pan { animation: pan 26s ease-in-out infinite alternate; }
+.pan { animation: pan 26s ease-in-out infinite alternate paused; }
+.motion .pan { animation-play-state: running; }
 @keyframes pan { 0%, 12% { transform: none; } 88%, 100% { transform: translateY(-62%); } }
 .motion-btn { position: absolute; right: 16px; bottom: 16px; min-height: 44px; padding: 8px 14px; font-family: var(--disp); font-size: 0.95rem; color: var(--night-tx); background: var(--night); border: 1px solid var(--night-dim); border-radius: 3px; cursor: pointer; }
 .motion-btn:hover { background: var(--accent); border-color: var(--accent); color: var(--ink); }
@@ -40,8 +41,7 @@
 
 /* ── Recent work: rows, not cards ── */
 .windex { list-style: none; border-top: 2px solid var(--ink); }
-.windex li { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) 11rem; gap: var(--col-gap); padding: 20px 0 22px; border-bottom: 1px solid var(--rule); align-items: baseline; }
-.wi-kind { font-family: var(--disp); font-size: 0.95rem; color: var(--graphite); }
+.windex li { display: grid; grid-template-columns: minmax(0, 1fr) 11rem; gap: var(--col-gap); padding: 20px 0 22px; border-bottom: 1px solid var(--rule); align-items: baseline; }
 .wi-main h3 { font-size: clamp(1.3rem, 1.8vw, 1.6rem); font-weight: 600; letter-spacing: -0.015em; line-height: 1.15; }
 .wi-main p { color: var(--graphite); margin-top: 6px; max-width: 58ch; font-size: 1.05rem; }
 .wi-links { display: flex; flex-direction: column; gap: 2px; font-family: var(--disp); font-size: 0.98rem; text-align: right; }
@@ -87,7 +87,6 @@
 .faq-group[open] summary::after { content: '\2013'; }
 .faq-group summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .faq-group .faq-list { border-top-width: 1px; }
-.tune-faq { margin-top: 0.6em; }
 
 /* ── The work: a full-width picture, then one big word and two lines ── */
 .panel { border-top: 1px solid var(--rule); }
@@ -120,13 +119,14 @@
 .credit { color: var(--night-dim); font-size: 0.95rem; margin-top: 22px; }
 
 /* ── Who does it ── */
-.about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); background: var(--ink); color: var(--night-tx); }
+.about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); background: var(--tint); }
 .about-pic img { width: 100%; height: 100%; max-height: 680px; object-fit: cover; object-position: 50% 20%; }
 .about-text { align-self: center; padding: 48px clamp(24px, 6vw, 96px); }
 .about-text h2 { font-size: clamp(2.6rem, 5.4vw, 5rem); font-stretch: 80%; font-weight: 750; line-height: 0.95; }
 .about-text > p:not(.panel-links) { font-size: clamp(1.2rem, 1.6vw, 1.45rem); line-height: 1.5; max-width: 40ch; margin-top: 24px; }
-.about :focus-visible { outline-color: var(--accent); }
-.more-work .windex li { grid-template-columns: minmax(0, 1fr) 11rem; }
+.about-text > p + p:not(.panel-links) { margin-top: 14px; }
+.tool-pic { margin-top: 24px; max-width: 360px; border-color: var(--rule); }
+#tune-up { scroll-margin-top: 88px; }
 #services { border-top: 0; }
 .sec, .contact { --sec: clamp(56px, 6.5vw, 100px); }
 .contact { padding: var(--sec) 0; }
@@ -139,9 +139,9 @@
 @media (max-width: 720px) {
   .about-pic img { max-height: 480px; }
   .wall { aspect-ratio: auto; height: 400px; }
-  .cal ol { display: flex; overflow-x: auto; gap: 14px; padding-bottom: 8px; }
-  .cal li { flex: 0 0 46vw; }
-  .more-work .windex li { grid-template-columns: 1fr; }
+  .cal-scroll { overflow-x: auto; padding-bottom: 8px; }
+  .cal ol { display: flex; gap: 14px; width: max-content; }
+  .cal li { width: 46vw; }
   .stage { height: 400px; }
   .example-tag { font-size: 0.95rem; }
 }
