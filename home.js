@@ -16,7 +16,7 @@
     },
     reviews: {
       h: "Next, make asking for reviews a habit.",
-      body: "Hand happy customers a short link at the end of the job, and answer every review, good or rough. People read your replies as closely as the stars.",
+      body: "Give every customer a short review link at the end of the job, and answer every review, good or rough. People read your replies as closely as the stars.",
       short: "a habit of asking for reviews"
     },
     social: {
@@ -43,7 +43,6 @@
   var bars = form.querySelectorAll(".meter i");
   var scene = form.querySelector(".scene");
   var pieces = scene ? scene.querySelectorAll(".pc") : [];
-  var narrow = window.matchMedia("(max-width: 720px)");
 
   function update() {
     var have = {};
@@ -56,17 +55,13 @@
     count.textContent = n;
     bars.forEach(function (bar, i) { bar.classList.toggle("on", i < n); });
     pieces.forEach(function (p) { p.classList.toggle("on", !!have[p.getAttribute("data-k")]); });
-    if (scene) {
-      scene.classList.toggle("all", n === 5);
-      // On a phone, before anything is ticked, crop the empty sky above the shop.
-      scene.setAttribute("viewBox", n === 0 && narrow.matches ? "0 150 640 250" : "0 0 640 400");
-    }
+    if (scene) scene.classList.toggle("all", n === 5);
 
     var missing = order.filter(function (k) { return !have[k]; });
     if (missing.length === 0) {
       kicker.textContent = "You have the basics";
       h.textContent = "Now keep them fresh.";
-      body.textContent = "New photos, posts on a schedule you stick to, and a quick monthly look at what's bringing people in. That's the part most businesses let slide, and it's the part I take off your plate.";
+      body.textContent = "New photos, posts on a schedule you stick to, and a quick monthly look at what's bringing people in. That's the part I take off your plate.";
       then.hidden = true;
       return;
     }
@@ -83,37 +78,69 @@
   }
 
   form.addEventListener("change", update);
-  if (narrow.addEventListener) narrow.addEventListener("change", update);
   update();
+  var note = document.getElementById("check-note");
+  if (note) note.textContent = "Tick what you have and I'll suggest a next step.";
 })();
 
 (function () {
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var io = "IntersectionObserver" in window;
 
-  // Service rows: real buttons with aria-expanded. Panels are open without JS.
-  document.querySelectorAll(".svc-btn").forEach(function (btn) {
-    var panel = document.getElementById(btn.getAttribute("aria-controls"));
+  // Service rows with an example: the button is made here, so without JS the rows stay open as
+  // plain headings. aria-expanded is set at the same moment the panel is hidden.
+  document.querySelectorAll(".svc.has-ex").forEach(function (row) {
+    var panel = row.querySelector(".svc-panel");
+    var name = row.querySelector(".svc-name");
+    var line = row.querySelector(".svc-line");
+    var h = row.querySelector(".svc-h");
+    if (!panel || !name || !h) return;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "svc-btn";
+    btn.setAttribute("aria-controls", panel.id);
+    btn.setAttribute("aria-labelledby", name.id);
+    if (line && line.id) btn.setAttribute("aria-describedby", line.id);
+    var icon = document.createElement("span");
+    icon.className = "svc-icon";
+    icon.setAttribute("aria-hidden", "true");
+    h.insertBefore(btn, name);
+    btn.appendChild(name);
+    btn.appendChild(icon);
+    btn.setAttribute("aria-expanded", "false");
     panel.hidden = true;
     btn.addEventListener("click", function () {
       var open = btn.getAttribute("aria-expanded") === "true";
       btn.setAttribute("aria-expanded", String(!open));
       panel.hidden = open;
-      btn.closest(".svc").classList.toggle("open", !open);
+      row.classList.toggle("open", !open);
     });
   });
 
-  // Work strip: Previous / Next scroll one item.
+  // Work strip: Previous / Next scroll one item; each is disabled at its end.
   var strip = document.getElementById("strip");
-  document.querySelectorAll(".strip-nav button").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var item = strip.querySelector("li");
-      var step = item ? item.getBoundingClientRect().width + 24 : 400;
-      strip.scrollBy({ left: step * Number(b.getAttribute("data-dir")), behavior: reduce ? "auto" : "smooth" });
+  var nav = document.querySelector(".strip-nav");
+  if (strip && nav) {
+    var prev = nav.querySelector('[data-dir="-1"]'), next = nav.querySelector('[data-dir="1"]');
+    var ends = function () {
+      var max = strip.scrollWidth - strip.clientWidth;
+      prev.disabled = strip.scrollLeft <= 2;
+      next.disabled = strip.scrollLeft >= max - 2;
+    };
+    nav.querySelectorAll("button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var item = strip.querySelector("li");
+        var step = item ? item.getBoundingClientRect().width + 24 : 400;
+        strip.scrollBy({ left: step * Number(b.getAttribute("data-dir")), behavior: reduce ? "auto" : "smooth" });
+      });
     });
-  });
+    strip.addEventListener("scroll", ends, { passive: true });
+    window.addEventListener("resize", ends);
+    nav.hidden = false;
+    ends();
+  }
 
-  // Heading reveal.
+  // Heading reveal (the hidden start lives under .home-ready in site.css).
   var reveals = document.querySelectorAll(".reveal");
   if (reduce || !io) {
     reveals.forEach(function (el) { el.classList.add("in"); });
@@ -122,17 +149,20 @@
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); ro.unobserve(e.target); } });
     }, { rootMargin: "0px 0px -10% 0px" });
     reveals.forEach(function (el) { ro.observe(el); });
+    // Anything already on screen shows at once.
+    reveals.forEach(function (el) { if (el.getBoundingClientRect().top < window.innerHeight * 0.9) el.classList.add("in"); });
   }
 
-  // Festival numbers count up once. Without JS or with reduced motion they show the final value.
-  var counts = document.querySelectorAll(".count");
+  // Festival numbers count up once, when seen. The final value stays in the page for screen
+  // readers (.sr-only); only the aria-hidden digits move, and only once the animation starts.
   if (!reduce && io) {
-    counts.forEach(function (el) { el.textContent = el.getAttribute("data-from"); });
     var co = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (!e.isIntersecting) return;
         co.unobserve(e.target);
-        var el = e.target, from = +el.getAttribute("data-from"), to = +el.getAttribute("data-to");
+        var el = e.target.querySelector(".count-n");
+        if (!el) return;
+        var from = +e.target.getAttribute("data-from"), to = +e.target.getAttribute("data-to");
         var dur = to - from > 5 ? 1200 : 700, t0 = null;
         function tick(t) {
           if (!t0) t0 = t;
@@ -143,33 +173,37 @@
         requestAnimationFrame(tick);
       });
     }, { threshold: 0.6 });
-    counts.forEach(function (el) { co.observe(el); });
+    document.querySelectorAll(".count").forEach(function (el) { co.observe(el); });
   }
 
-  // How it works: the line fills step by step as the section scrolls past.
+  // How it works: the line and the step numbers fill as the section scrolls past. The steps
+  // themselves never fade. Once a step is lit it stays lit.
   var wrap = document.querySelector(".steps-wrap");
   var fill = document.querySelector(".track .fill");
   var stepEls = document.querySelectorAll(".steps li");
   if (wrap && fill) {
+    var maxLit = 0;
+    var paint = function (lit) {
+      fill.style.setProperty("--p", lit / stepEls.length);
+      stepEls.forEach(function (s, i) { s.classList.toggle("lit", i < lit); });
+    };
     if (reduce) {
-      fill.style.setProperty("--p", 1);
-      stepEls.forEach(function (s) { s.classList.add("lit"); });
+      paint(stepEls.length);
     } else {
-      var maxLit = 0;
       var onScroll = function () {
         var r = wrap.getBoundingClientRect(), vh = window.innerHeight;
         var p = (vh * 0.85 - r.top) / (r.height + vh * 0.35);
         p = Math.max(0, Math.min(1, p));
-        var lit = Math.min(stepEls.length, Math.floor(p * stepEls.length + 0.0001) + (p > 0 ? 1 : 0));
-        if (p >= 1) lit = stepEls.length;
-        // The line only grows: once a step is lit it stays lit.
+        var lit = p >= 1 ? stepEls.length : Math.min(stepEls.length, Math.floor(p * stepEls.length) + (p > 0 ? 1 : 0));
         lit = Math.max(lit, maxLit); maxLit = lit;
-        fill.style.setProperty("--p", lit / stepEls.length);
-        stepEls.forEach(function (s, i) { s.classList.toggle("lit", i < lit); });
+        paint(lit);
       };
       window.addEventListener("scroll", onScroll, { passive: true });
       window.addEventListener("resize", onScroll);
       onScroll();
     }
   }
+
+  // Everything is wired: from here the starting states under .home-ready apply.
+  document.documentElement.classList.add("home-ready");
 })();

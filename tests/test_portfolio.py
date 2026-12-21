@@ -375,12 +375,22 @@ def test_answer_first_faq(page):
             missing = [q["name"] for q in faq[0]["mainEntity"] if q["acceptedAnswer"]["text"] not in visible]
             assert not missing, f"{path}: {missing}"
 
+        def names_match_headings(faq=faq, path=path):
+            # Each Question.name is the visible heading above its answer, word for word, in order.
+            heads = [re.sub(r"\s+", " ", h).strip() for h in page.eval_on_selector_all(
+                ".faq-item > h3, .faq-item > h4", "els => els.map(e => e.textContent)")]
+            names = [q["name"] for q in faq[0]["mainEntity"]]
+            assert len(heads) == len(names), f"{path}: {len(names)} names, {len(heads)} headings"
+            pairs = [(n, h) for n, h in zip(names, heads) if n != h]
+            assert not pairs, f"{path}: name/heading mismatches {pairs}"
+
         def no_question_headings(path=path):
             heads = page.eval_on_selector_all("h1,h2,h3,h4,h5,h6,summary", "els => els.map(e => e.innerText)")
             bad = [h for h in heads if "?" in h]
             assert not bad, f"{path}: {bad}"
 
         check(f"{path} has one FAQPage block", one_faq)
+        check(f"{path} FAQ names equal the visible headings, in order", names_match_headings)
         check(f"{path} FAQ answers appear on the page", answers_visible)
         check(f"{path} headings are statements", no_question_headings)
     page.goto(BASE)
