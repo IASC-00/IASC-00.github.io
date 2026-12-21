@@ -21,8 +21,15 @@ Wording is direction A's (with Ian's 21 Dec edits); design is direction B's. Ord
 5. How it works (`#how`): a marigold band; the line and the step numbers fill as you scroll.
 6. Plain answers (`#faq`): kept because the FAQPage JSON-LD must match visible text word for word.
 7. Start a project (`#contact`): an ink band with the email, the buttons and the Formspree form.
-Motion rules: `html.js` is set by one inline script in the head; without JS everything shows
-(picture whole, rows open, final numbers, steps lit). Under prefers-reduced-motion nothing moves.
+Motion rules: no inline script. home.js adds `home-ready` to <html> only after its handlers and
+observers are set up, and every hidden or animated starting state is written under `.home-ready`.
+Without home.js (or JS): headings visible, the whole picture shown, a note linking the project form
+instead of the live suggestion, service examples open under plain headings (home.js makes the
+buttons), strip Prev/Next hidden (`hidden` in HTML), final numbers, steps fully readable. Steps never
+fade (contrast on marigold); only the line and the numbers fill. Counters keep the final value in
+an `.sr-only` span; only aria-hidden digits move. The live region wraps the suggestion text only.
+Under prefers-reduced-motion nothing moves; in print everything shows.
+FAQ: each JSON-LD Question.name equals its visible heading word for word (a test checks the pairs).
 Colors on home: paper base, one marigold band, one ink band, teal (#2F6F73) only inside the picture.
 
 ## Structure (14 Dec 2026, restyled 21 Dec 2026)
@@ -32,7 +39,9 @@ Colors on home: paper base, one marigold band, one ink band, teal (#2F6F73) only
   promotion, the full portfolio index, experience. Full résumé at /resume.html + resume.pdf,
   resume-operations.pdf. Case studies at /work/ (generated, see below).
 - Every page carries the same header (seal + "ISDev", Services, How it works, Work, Career,
-  "Start a project") and footer (full lockup + every link). Menu script: /site.js.
+  "Start a project") and footer (full lockup + every link). Menu script: /site.js. Without it the
+  header links stay visible on phones; site.js adds `nav-ready`, then the menu button takes over.
+  Escape closes the menu and returns focus to the button.
 - 21 Dec 2026 restyle: every page shares the AB2 look through site.css: solid paper header 72px,
   ink links with a marigold underline on hover, 2px-border buttons (48px), Bricolage at full width
   (no condensed `font-stretch` anywhere), weight 700 headings, 19px Newsreader body, footer links
