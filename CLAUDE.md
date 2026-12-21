@@ -9,9 +9,9 @@ git add -A && git commit -m "..." && git push
 ```
 
 ## Key files
-- `index.html` — main site (all sections: Hero, Projects, Services, Skills, About, Contact)
+- `index.html` — home, the "AB2" design of 21 Dec 2026 (hero, the check, What I do, Selected work, How it works, Plain answers, Start a project); `home.css` + `home.js` home only. See AGENTS.md.
 - `site.css` — shared styles: tokens, header, footer, form fields, inner pages (`pg-*`); `home.css` home only (style.css deleted 2026-12-14)
-- `script.js` — interactions, Formspree
+- `script.js` — legacy interactions; the home contact form script is inline in index.html (Formspree, 20 s timeout)
 - `intake.html` — 7-step pre-qual form
 - `full-intake.html` — full intake after pre-qual
 - `privacy-policy.html`, `terms.html` — legal pages

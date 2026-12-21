@@ -2,14 +2,42 @@
 
 Read docs/brief_ian_2026-12-14.md first (owner's words and final picks at the bottom).
 
-## Structure (14 Dec 2026)
-- `/` (index.html) = the ISDev services business: websites, social, newsletters, promotion.
+## Home design: "AB2" (Ian approved 21 Dec 2026; replaced the Known Orbits-heavy home)
+Ian's ask: forward-looking, less Known Orbits, "more interactive and more visually stimulating".
+Wording is direction A's (with Ian's 21 Dec edits); design is direction B's. Order on the page:
+1. Hero: tagline h1, small round photo, Ian's intro line ("You handle the customers. I handle how
+   they find you: ..."), the answer-first line (Philadelphia, clients anywhere by video call and
+   email: a test pins it), one "Start a project" button.
+2. The check (`#check`): five real checkboxes (website, Google profile, reviews, social,
+   newsletter). Ticking one builds a flat SVG picture of a small shop piece by piece (browser
+   window, map pin, stars, phone, envelope) and shows the one next step I'd suggest, with
+   "Start a project" and "Book a call". Suggestions are generic good practice, not promises, and
+   the page says so. Pure front end: nothing is sent. Copy lives in home.js (`steps`).
+3. What I do (`#services`): nine rows. Rows with a real example are buttons (aria-expanded) that
+   open on a screenshot or the festival numbers; rows without one are plain. `#tune-up` is a row.
+4. Selected work (`#work`): a scroll-snap strip of real screenshots (keyboard reachable, Previous /
+   Next buttons), then the five items. Known Orbits is named once on home, in this list.
+   OPERARI is Ian's and is named and linked (operarihq.com, /work/operari.html).
+5. How it works (`#how`): a marigold band; the line and the step numbers fill as you scroll.
+6. Plain answers (`#faq`): kept because the FAQPage JSON-LD must match visible text word for word.
+7. Start a project (`#contact`): an ink band with the email, the buttons and the Formspree form.
+Motion rules: `html.js` is set by one inline script in the head; without JS everything shows
+(picture whole, rows open, final numbers, steps lit). Under prefers-reduced-motion nothing moves.
+Colors on home: paper base, one marigold band, one ink band, teal (#2F6F73) only inside the picture.
+
+## Structure (14 Dec 2026, restyled 21 Dec 2026)
+- `/` (index.html) = the ISDev services business (see Home design above). home.css + home.js are home only.
   Contact wiring: Formspree mzdaldva (no browser auto-reply: removed 2026-12-14 as a mail-relay risk), Calendly, contact@iswain.dev, /intake.html.
 - `/career/` = résumé front door (iswaindev@proton.me), Known Orbits flagship, festival
   promotion, the full portfolio index, experience. Full résumé at /resume.html + resume.pdf,
   resume-operations.pdf. Case studies at /work/ (generated, see below).
 - Every page carries the same header (seal + "ISDev", Services, How it works, Work, Career,
   "Start a project") and footer (full lockup + every link). Menu script: /site.js.
+- 21 Dec 2026 restyle: every page shares the AB2 look through site.css: solid paper header 72px,
+  ink links with a marigold underline on hover, 2px-border buttons (48px), Bricolage at full width
+  (no condensed `font-stretch` anywhere), weight 700 headings, 19px Newsreader body, footer links
+  underlined in marigold. The FAQ rows (`.faq-*`) moved from home.css to site.css (home and the
+  tune-up page use them; the tune-up page no longer loads home.css).
 - Inner pages (notes/, privacy, terms, intake, full-intake, thank-you, tools/roi-calculator) are on the
   light brand since 14 Dec 2026 (second pass): they use site.css's `pg-*` classes (reading column,
   `.prose`, rows, numbered steps, form choices) and have no page CSS of their own. Demos (demos/*.html)
@@ -35,7 +63,8 @@ Read docs/brief_ian_2026-12-14.md first (owner's words and final picks at the bo
 - Type: Bricolage Grotesque (display, wordmark at 800, self-hosted in /fonts) and Newsreader
   (reading text). No monospace labels, no all-caps eyebrows.
 - Corners 3px on buttons and fields, 0 elsewhere. No shadows, no gradients.
-- CSS cache: bump the `?v=` on every stylesheet link when CSS changes (current: 20261214c).
+- CSS cache: bump the `?v=` on every stylesheet and script link when CSS or JS changes (current: 20261221a).
+  Work pages are generated: bump it in work-templates/ and rerun build_work.py.
 - The swan logo is retired; do not use images/swan-logo.png on new pages.
 
 ## Words
