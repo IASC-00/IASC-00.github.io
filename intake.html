@@ -53,6 +53,7 @@
   </header>
 
   <div class="pg-col">
+  <noscript><p class="pg-noscript">This form needs JavaScript to move between steps. You can also write to me with the <a href="/#contact">short message form on the home page</a> or at <a href="mailto:contact@iswain.dev">contact@iswain.dev</a>.</p></noscript>
   <div class="pg-progress"><div id="progress"></div></div>
 
   <form id="intake-form" class="form" action="https://formspree.io/f/mzdaldva" method="POST">
@@ -61,7 +62,7 @@
     <!-- Step 1 -->
     <div class="form-step active" data-step="1">
       <p class="pg-step-n">Step 1 of 5</p>
-      <p class="pg-q">First, the essentials.</p>
+      <p class="pg-q" tabindex="-1">First, the essentials.</p>
       <div class="form-row">
         <div class="form-field"><label for="i-name">Your name</label><input id="i-name" type="text" name="name" autocomplete="name" required></div>
         <div class="form-field"><label for="i-email">Email</label><input id="i-email" type="email" name="email" autocomplete="email" required></div>
@@ -75,16 +76,17 @@
     <!-- Step 2 -->
     <div class="form-step" data-step="2">
       <p class="pg-step-n">Step 2 of 5</p>
-      <p class="pg-q">What are you looking for?</p>
-      <ul class="options pg-choices">
-          <li><button type="button" class="option pg-choice" onclick="selectOption(this, 'tier', 'website')"><span class="pg-choice-mark" aria-hidden="true"></span><span><span class="pg-choice-t">A website</span><span class="pg-choice-s">A new site, or a rebuild of the one you have</span></span></button></li>
-          <li><button type="button" class="option pg-choice" onclick="selectOption(this, 'tier', 'social')"><span class="pg-choice-mark" aria-hidden="true"></span><span><span class="pg-choice-t">Social media</span><span class="pg-choice-s">Accounts set up and kept posting on a schedule</span></span></button></li>
-          <li><button type="button" class="option pg-choice" onclick="selectOption(this, 'tier', 'newsletter')"><span class="pg-choice-mark" aria-hidden="true"></span><span><span class="pg-choice-t">Newsletter and email</span><span class="pg-choice-s">A list, a sign-up form and regular sends</span></span></button></li>
-          <li><button type="button" class="option pg-choice" onclick="selectOption(this, 'tier', 'promotion')"><span class="pg-choice-mark" aria-hidden="true"></span><span><span class="pg-choice-t">Promotion</span><span class="pg-choice-s">Getting the word out for an event, launch or opening</span></span></button></li>
-          <li><button type="button" class="option pg-choice" onclick="selectOption(this, 'tier', 'site-care')"><span class="pg-choice-mark" aria-hidden="true"></span><span><span class="pg-choice-t">Site care</span><span class="pg-choice-s">Hosting, updates, backups and small fixes for a site you already have</span></span></button></li>
-          <li><button type="button" class="option pg-choice" onclick="selectOption(this, 'tier', 'not-sure')"><span class="pg-choice-mark" aria-hidden="true"></span><span><span class="pg-choice-t">Not sure yet</span><span class="pg-choice-s">Tell me what you need and we will work it out</span></span></button></li>
-      </ul>
-      <input type="hidden" name="tier" id="tier-value">
+      <fieldset class="pg-radios">
+        <legend class="pg-q" tabindex="-1">What are you looking for?</legend>
+        <div class="pg-checks pg-checks-one">
+          <label><input type="radio" name="tier" value="website"><span><span class="pg-choice-t">A website</span><span class="pg-choice-s">A new site, or a rebuild of the one you have</span></span></label>
+          <label><input type="radio" name="tier" value="social"><span><span class="pg-choice-t">Social media</span><span class="pg-choice-s">Accounts set up and kept posting on a schedule</span></span></label>
+          <label><input type="radio" name="tier" value="newsletter"><span><span class="pg-choice-t">Newsletter and email</span><span class="pg-choice-s">A list, a sign-up form and regular sends</span></span></label>
+          <label><input type="radio" name="tier" value="promotion"><span><span class="pg-choice-t">Promotion</span><span class="pg-choice-s">Getting the word out for an event, launch or opening</span></span></label>
+          <label><input type="radio" name="tier" value="site-care"><span><span class="pg-choice-t">Site care</span><span class="pg-choice-s">Hosting, updates, backups and small fixes for a site you already have</span></span></label>
+          <label><input type="radio" name="tier" value="not-sure"><span><span class="pg-choice-t">Not sure yet</span><span class="pg-choice-s">Tell me what you need and we will work it out</span></span></label>
+        </div>
+      </fieldset>
       <input type="hidden" name="track" id="track-value">
       <div class="pg-btns">
         <button type="button" class="btn btn-line" onclick="prevStep(2)">Back</button>
@@ -95,7 +97,7 @@
     <!-- Step 3 -->
     <div class="form-step" data-step="3">
       <p class="pg-step-n">Step 3 of 5</p>
-      <label class="pg-q" for="i-need">What's the biggest thing holding the business back right now?</label>
+      <label class="pg-q" for="i-need" tabindex="-1">What's the biggest thing holding the business back right now?</label>
       <textarea id="i-need" name="bottleneck" placeholder="For example: people can't find us online, our social accounts went quiet, or nobody hears about our events until they're over." required></textarea>
       <div class="pg-btns">
         <button type="button" class="btn btn-line" onclick="prevStep(3)">Back</button>
@@ -106,7 +108,7 @@
     <!-- Step 4 -->
     <div class="form-step" data-step="4">
       <p class="pg-step-n">Step 4 of 5</p>
-      <label class="pg-q" for="i-tools">What do you use now?</label>
+      <label class="pg-q" for="i-tools" tabindex="-1">What do you use now?</label>
       <input id="i-tools" type="text" name="tools" placeholder="A website builder, a booking system, a spreadsheet, or nothing formal">
       <div class="pg-btns">
         <button type="button" class="btn btn-line" onclick="prevStep(4)">Back</button>
@@ -117,13 +119,14 @@
     <!-- Step 5 -->
     <div class="form-step" data-step="5">
       <p class="pg-step-n">Step 5 of 5</p>
-      <p class="pg-q">When do you need this live?</p>
-      <ul class="options pg-choices">
-          <li><button type="button" class="option pg-choice" onclick="selectOption(this, 'urgency', 'asap')"><span class="pg-choice-mark" aria-hidden="true"></span><span><span class="pg-choice-t">As soon as possible</span><span class="pg-choice-s">Every day without it costs money</span></span></button></li>
-          <li><button type="button" class="option pg-choice" onclick="selectOption(this, 'urgency', '30days')"><span class="pg-choice-mark" aria-hidden="true"></span><span><span class="pg-choice-t">Within 30 days</span><span class="pg-choice-s">Ready to move quickly</span></span></button></li>
-          <li><button type="button" class="option pg-choice" onclick="selectOption(this, 'urgency', 'exploring')"><span class="pg-choice-mark" aria-hidden="true"></span><span><span class="pg-choice-t">Exploring options</span><span class="pg-choice-s">Planning ahead, no fixed date</span></span></button></li>
-      </ul>
-      <input type="hidden" name="urgency" id="urgency-value">
+      <fieldset class="pg-radios">
+        <legend class="pg-q" tabindex="-1">When do you need this live?</legend>
+        <div class="pg-checks pg-checks-one">
+          <label><input type="radio" name="urgency" value="asap"><span><span class="pg-choice-t">As soon as possible</span><span class="pg-choice-s">I need to get started soon.</span></span></label>
+          <label><input type="radio" name="urgency" value="30days"><span><span class="pg-choice-t">Within 30 days</span><span class="pg-choice-s">Ready to move quickly</span></span></label>
+          <label><input type="radio" name="urgency" value="exploring"><span><span class="pg-choice-t">Exploring options</span><span class="pg-choice-s">Planning ahead, no fixed date</span></span></label>
+        </div>
+      </fieldset>
       <div class="pg-btns">
         <button type="button" class="btn btn-line" onclick="prevStep(5)">Back</button>
         <button type="submit" class="btn btn-solid" id="submit-btn">Send it</button>
@@ -144,7 +147,16 @@
 <script>
   let currentStep = 1;
   const totalSteps = 5;
-  const formData = {};
+
+  const lessMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  // After a step change: scroll the form into view and move focus to the new step's question.
+  function showStep(n) {
+    const step = document.querySelector(`.form-step[data-step="${n}"]`);
+    step.scrollIntoView({ block: 'start', behavior: lessMotion.matches ? 'auto' : 'smooth' });
+    const q = step.querySelector('.pg-q');
+    if (q) q.focus({ preventScroll: true });
+  }
 
   function updateProgress() {
     document.getElementById('progress').style.width = (currentStep / totalSteps * 100) + '%';
@@ -157,7 +169,7 @@
     const inputs = current.querySelectorAll('input, textarea');
     let firstBad = null;
     inputs.forEach(i => {
-      if (i.type === 'hidden' || i.name === '_gotcha') return;
+      if (i.type === 'hidden' || i.type === 'radio' || i.name === '_gotcha') return;
       const bad = (i.required && !i.value.trim()) || !i.checkValidity();
       i.style.borderColor = bad ? '#ff4d4d' : '';
       if (bad && !firstBad) firstBad = i;
@@ -168,7 +180,7 @@
     document.querySelector(`.form-step[data-step="${step + 1}"]`).classList.add('active');
     currentStep++;
     updateProgress();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    showStep(step + 1);
   }
 
   function prevStep(step) {
@@ -176,15 +188,7 @@
     document.querySelector(`.form-step[data-step="${step - 1}"]`).classList.add('active');
     currentStep--;
     updateProgress();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  function selectOption(el, group, value) {
-    el.closest('.options').querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
-    el.classList.add('selected');
-    const hidden = document.getElementById(group + '-value');
-    if (hidden) hidden.value = value;
-    formData[group] = value;
+    showStep(step - 1);
   }
 
   document.getElementById('intake-form').addEventListener('submit', async function(e) {
@@ -202,7 +206,7 @@
       if (res.ok) {
         document.getElementById('intake-form').style.display = 'none';
         document.getElementById('success').classList.add('active');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: lessMotion.matches ? 'auto' : 'smooth' });
       } else {
         btn.disabled = false;
         btn.textContent = 'Send it';
@@ -224,9 +228,8 @@
     const track = params.get('track');
     if (track) { const t = document.getElementById('track-value'); if (t) t.value = track; }
     if (tier) {
-      const match = Array.from(document.querySelectorAll('.form-step[data-step="2"] .option'))
-        .find(o => (o.getAttribute('onclick') || '').includes("'" + tier + "'"));
-      if (match) match.click();
+      const match = Array.from(document.querySelectorAll('input[name="tier"]')).find(r => r.value === tier);
+      if (match) match.checked = true;
     }
   })();
 </script><!-- look-ok: multi-step intake form and submission -->
