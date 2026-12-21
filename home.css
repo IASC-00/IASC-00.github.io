@@ -104,7 +104,7 @@
 .desk .screen-wide { left: 12%; top: 12%; width: 62%; height: 100%; }
 .desk .screen-tall { right: 11%; top: 24%; width: clamp(130px, 19%, 260px); height: 100%; border-color: var(--ink); background: var(--paper); }
 .big-type { padding-top: clamp(40px, 6vw, 96px); }
-.big-type p { font-family: var(--disp); font-size: clamp(3rem, 9vw, 8.6rem); font-stretch: 78%; font-weight: 750; letter-spacing: -0.03em; line-height: 0.92; max-width: none; }
+.big-type p { font-family: var(--disp); font-size: clamp(2.4rem, 9vw, 8.6rem); font-stretch: 78%; font-weight: 750; letter-spacing: -0.03em; line-height: 0.92; max-width: none; }
 .big-type span { display: block; text-wrap: balance; }
 .panel-night { background: var(--night); color: var(--night-tx); border-top: 0; }
 .panel-night .panel-text { padding-bottom: clamp(36px, 4vw, 56px); }
