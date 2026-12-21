@@ -62,20 +62,6 @@
     <!-- Step 1 -->
     <div class="form-step active" data-step="1">
       <p class="pg-step-n">Step 1 of 5</p>
-      <p class="pg-q" tabindex="-1">First, the essentials.</p>
-      <div class="form-row">
-        <div class="form-field"><label for="i-name">Your name</label><input id="i-name" type="text" name="name" autocomplete="name" required></div>
-        <div class="form-field"><label for="i-email">Email</label><input id="i-email" type="email" name="email" autocomplete="email" required></div>
-      </div>
-      <div class="form-field"><label for="i-web">Business website (optional)</label><input id="i-web" type="text" name="website" autocomplete="url"></div>
-      <div class="pg-btns">
-        <button type="button" class="btn btn-solid" onclick="nextStep(1)">Next</button>
-      </div>
-    </div>
-
-    <!-- Step 2 -->
-    <div class="form-step" data-step="2">
-      <p class="pg-step-n">Step 2 of 5</p>
       <fieldset class="pg-radios">
         <legend class="pg-q" tabindex="-1">What are you looking for?</legend>
         <div class="pg-checks pg-checks-one">
@@ -89,16 +75,26 @@
       </fieldset>
       <input type="hidden" name="track" id="track-value">
       <div class="pg-btns">
+        <button type="button" class="btn btn-solid" onclick="nextStep(1)">Continue</button>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="form-step" data-step="2">
+      <p class="pg-step-n">Step 2 of 5</p>
+      <label class="pg-q" for="i-need" tabindex="-1">What's the biggest thing holding the business back right now?</label>
+      <textarea id="i-need" name="bottleneck" placeholder="For example: people can't find us online, our social accounts went quiet, or nobody hears about our events until they're over." required></textarea>
+      <div class="pg-btns">
         <button type="button" class="btn btn-line" onclick="prevStep(2)">Back</button>
-        <button type="button" class="btn btn-solid" onclick="nextStep(2)">Continue</button>
+        <button type="button" class="btn btn-solid" onclick="nextStep(2)">Next</button>
       </div>
     </div>
 
     <!-- Step 3 -->
     <div class="form-step" data-step="3">
       <p class="pg-step-n">Step 3 of 5</p>
-      <label class="pg-q" for="i-need" tabindex="-1">What's the biggest thing holding the business back right now?</label>
-      <textarea id="i-need" name="bottleneck" placeholder="For example: people can't find us online, our social accounts went quiet, or nobody hears about our events until they're over." required></textarea>
+      <label class="pg-q" for="i-tools" tabindex="-1">What do you use now?</label>
+      <input id="i-tools" type="text" name="tools" placeholder="A website builder, a booking system, a spreadsheet, or nothing formal">
       <div class="pg-btns">
         <button type="button" class="btn btn-line" onclick="prevStep(3)">Back</button>
         <button type="button" class="btn btn-solid" onclick="nextStep(3)">Next</button>
@@ -108,8 +104,14 @@
     <!-- Step 4 -->
     <div class="form-step" data-step="4">
       <p class="pg-step-n">Step 4 of 5</p>
-      <label class="pg-q" for="i-tools" tabindex="-1">What do you use now?</label>
-      <input id="i-tools" type="text" name="tools" placeholder="A website builder, a booking system, a spreadsheet, or nothing formal">
+      <fieldset class="pg-radios">
+        <legend class="pg-q" tabindex="-1">When do you need this live?</legend>
+        <div class="pg-checks pg-checks-one">
+          <label><input type="radio" name="urgency" value="asap"><span><span class="pg-choice-t">As soon as possible</span><span class="pg-choice-s">I need to get started soon.</span></span></label>
+          <label><input type="radio" name="urgency" value="30days"><span><span class="pg-choice-t">Within 30 days</span><span class="pg-choice-s">Ready to move quickly</span></span></label>
+          <label><input type="radio" name="urgency" value="exploring"><span><span class="pg-choice-t">Exploring options</span><span class="pg-choice-s">Planning ahead, no fixed date</span></span></label>
+        </div>
+      </fieldset>
       <div class="pg-btns">
         <button type="button" class="btn btn-line" onclick="prevStep(4)">Back</button>
         <button type="button" class="btn btn-solid" onclick="nextStep(4)">Almost done</button>
@@ -119,14 +121,12 @@
     <!-- Step 5 -->
     <div class="form-step" data-step="5">
       <p class="pg-step-n">Step 5 of 5</p>
-      <fieldset class="pg-radios">
-        <legend class="pg-q" tabindex="-1">When do you need this live?</legend>
-        <div class="pg-checks pg-checks-one">
-          <label><input type="radio" name="urgency" value="asap"><span><span class="pg-choice-t">As soon as possible</span><span class="pg-choice-s">I need to get started soon.</span></span></label>
-          <label><input type="radio" name="urgency" value="30days"><span><span class="pg-choice-t">Within 30 days</span><span class="pg-choice-s">Ready to move quickly</span></span></label>
-          <label><input type="radio" name="urgency" value="exploring"><span><span class="pg-choice-t">Exploring options</span><span class="pg-choice-s">Planning ahead, no fixed date</span></span></label>
-        </div>
-      </fieldset>
+      <p class="pg-q" tabindex="-1">Last step: where should I reply?</p>
+      <div class="form-row">
+        <div class="form-field"><label for="i-name">Your name</label><input id="i-name" type="text" name="name" autocomplete="name" required></div>
+        <div class="form-field"><label for="i-email">Email</label><input id="i-email" type="email" name="email" autocomplete="email" required></div>
+      </div>
+      <div class="form-field"><label for="i-web">Business website (optional)</label><input id="i-web" type="text" name="website" autocomplete="url"></div>
       <div class="pg-btns">
         <button type="button" class="btn btn-line" onclick="prevStep(5)">Back</button>
         <button type="submit" class="btn btn-solid" id="submit-btn">Send it</button>
