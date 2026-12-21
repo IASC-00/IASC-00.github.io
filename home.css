@@ -48,10 +48,10 @@
 .scene.all .win { fill: var(--accent); }
 .pc, .pc .st { transform-box: fill-box; transform-origin: 50% 100%; }
 .pc .st { fill: var(--accent); stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
-.home-ready .pc { opacity: 0; transform: translateY(18px) scale(.8); transition: opacity .3s ease, transform .55s cubic-bezier(.2, .9, .25, 1.25); }
-.home-ready .pc.on { opacity: 1; transform: none; }
+.home-ready .pc { opacity: .18; filter: grayscale(1); transform: translateY(6px) scale(.96); transition: opacity .3s ease, filter .3s ease, transform .55s cubic-bezier(.2, .9, .25, 1.25); }
+.home-ready .pc.on { opacity: 1; filter: none; transform: none; }
 .home-ready .pc-stars { transform: none; }
-.home-ready .pc-stars .st { transform: scale(0) rotate(-40deg); transform-origin: 50% 50%; transition: transform .45s cubic-bezier(.2, .9, .25, 1.4); transition-delay: calc(var(--i) * 70ms); }
+.home-ready .pc-stars .st { transform: scale(.8) rotate(-20deg); transform-origin: 50% 50%; transition: transform .45s cubic-bezier(.2, .9, .25, 1.4); transition-delay: calc(var(--i) * 70ms); }
 .home-ready .pc-stars.on .st { transform: none; }
 
 /* Without home.js: the note links to the project form; no meter, no live suggestion. */
@@ -187,7 +187,7 @@ html:not(.home-ready) .meter, html:not(.home-ready) .meter-label, html:not(.home
   .home-ready .svc.open .svc-panel { animation: none; }
 }
 @media print {
-  .home-ready .pc, .home-ready .pc-stars .st { opacity: 1; transform: none; }
+  .home-ready .pc, .home-ready .pc-stars .st { opacity: 1; filter: none; transform: none; }
   .svc-panel[hidden] { display: block !important; }
   .svc-icon, .strip-nav { display: none !important; }
   .home-ready .steps .n { background: var(--ink); color: var(--accent); }
