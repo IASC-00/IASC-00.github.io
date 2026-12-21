@@ -5,8 +5,8 @@
 .hero { padding-top: clamp(28px, 4.5vw, 72px); padding-bottom: clamp(56px, 8vw, 120px); }
 .hero-role { font-family: var(--disp); font-size: clamp(1rem, 1.4vw, 1.25rem); color: var(--graphite); letter-spacing: -0.005em; }
 .hero-name {
-  font-size: calc((min(100vw, var(--max)) - 2 * var(--gx)) / 3.15);
-  font-stretch: 80%; font-weight: 700; letter-spacing: -0.012em; line-height: 0.84;
+  font-size: calc((min(100vw, var(--max)) - 2 * var(--gx)) / 4.3);
+  font-weight: 700; letter-spacing: -0.012em; line-height: 0.84;
   margin-left: -0.05em; white-space: nowrap;
 }
 .hn-line { display: inline-block; overflow: hidden; padding-bottom: 0.06em; vertical-align: bottom; }
@@ -27,7 +27,7 @@
 /* Wide screens: the name and the role line share the first screen side by side. */
 @media (min-width: 1000px) {
   .hero-top { grid-template-columns: auto minmax(260px, 1fr); column-gap: var(--col-gap); align-items: end; }
-  .hero-name { font-size: min(calc((min(100vw, var(--max)) - 2 * var(--gx) - 300px) / 3.15), 36vh); }
+  .hero-name { font-size: min(calc((min(100vw, var(--max)) - 2 * var(--gx) - 300px) / 4.3), 30vh); }
   .hero-side { padding-bottom: 0.4em; }
 }
 
@@ -47,7 +47,7 @@
 .ko-kicker, .kicker { font-family: var(--disp); font-size: 1rem; color: var(--accent); margin-bottom: 14px; }
 .kicker { color: var(--graphite); }
 .kicker::before { content: ''; display: inline-block; width: 1.6em; height: 2px; background: var(--accent); vertical-align: 0.3em; margin-right: 0.6em; }
-.ko h2 { font-size: clamp(3.6rem, 12vw, 11.5rem); font-stretch: 80%; font-weight: 700; letter-spacing: -0.015em; line-height: 0.88; color: #fff; }
+.ko h2 { font-size: clamp(3rem, 9vw, 8rem); font-weight: 700; letter-spacing: -0.015em; line-height: 0.88; color: #fff; }
 .ko-lede { font-family: var(--disp); font-size: clamp(1.25rem, 2vw, 1.75rem); line-height: 1.25; letter-spacing: -0.01em; margin-top: 22px; color: #fff; max-width: 30ch; }
 .ko-text p + p { margin-top: 14px; }
 .ko-text p:not(.ko-lede):not(.ko-kicker) { color: var(--night-dim); max-width: 46ch; }
@@ -58,13 +58,13 @@
 .ledger caption { text-align: left; font-family: var(--disp); font-size: 0.95rem; color: var(--night-dim); padding-bottom: 12px; }
 .ledger tr { border-top: 1px solid rgba(233,236,230,0.16); }
 .ledger tr:last-child { border-bottom: 1px solid rgba(233,236,230,0.16); }
-.ledger th { font-family: var(--disp); font-weight: 600; font-stretch: 80%; text-align: right; white-space: nowrap;
+.ledger th { font-family: var(--disp); font-weight: 600; text-align: right; white-space: nowrap;
   font-size: clamp(1.6rem, 2.8vw, 2.6rem); letter-spacing: -0.02em; line-height: 1; padding: 12px 22px 10px 0; width: 1%; color: #fff; }
 .ledger td { font-size: 1.05rem; color: var(--night-dim); padding: 12px 0 10px; vertical-align: middle; }
 
 /* ── Festival ── */
 .festival { padding-top: clamp(64px, 8vw, 120px); }
-.fest-big { font-family: var(--disp); font-weight: 700; font-stretch: 80%; font-size: clamp(2.6rem, 8.4vw, 8rem); line-height: 0.94; letter-spacing: -0.015em; margin-bottom: clamp(48px, 6vw, 88px); }
+.fest-big { font-family: var(--disp); font-weight: 700; font-size: clamp(2.2rem, 6.2vw, 6rem); line-height: 0.94; letter-spacing: -0.015em; margin-bottom: clamp(48px, 6vw, 88px); }
 .fest-big span { display: block; }
 .fest-big span + span { color: var(--graphite); padding-left: clamp(0px, 12vw, 180px); }
 .fest-lede { font-family: var(--disp); font-size: clamp(1.35rem, 2.1vw, 1.9rem); line-height: 1.22; letter-spacing: -0.015em; max-width: 30ch; margin-bottom: 20px; }
@@ -93,7 +93,7 @@
 /* ── Contact strip ── */
 .cv-contact-band { background: var(--tint); padding: clamp(64px, 8vw, 120px) 0; }
 .cv-contact-band h2 { font-family: var(--disp); font-weight: 500; font-size: clamp(1.05rem, 1.4vw, 1.25rem); color: var(--graphite); }
-.cv-contact-band .big { font-family: var(--disp); font-weight: 700; font-stretch: 75%; font-size: clamp(2.4rem, 7vw, 6rem); letter-spacing: -0.035em; line-height: 0.95; margin-top: 14px; overflow-wrap: anywhere; }
+.cv-contact-band .big { font-family: var(--disp); font-weight: 700; font-size: clamp(2rem, 5vw, 4.4rem); letter-spacing: -0.02em; line-height: 0.95; margin-top: 14px; overflow-wrap: anywhere; }
 .cv-contact-band ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 22px; font-family: var(--disp); font-size: clamp(1.1rem, 1.6vw, 1.35rem); }
 
 @media (max-width: 900px) {
