@@ -26,8 +26,9 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
 <link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css?v=20261214c">
-<link rel="stylesheet" href="/home.css?v=20261220d">
+<link rel="stylesheet" href="/site.css?v=20261221a">
+<link rel="stylesheet" href="/home.css?v=20261221a">
+<script>document.documentElement.classList.add('js')</script><!-- look-ok: marks that scripts run, so the home picture and rows can start closed -->
 <script data-goatcounter="https://stats.iswain.dev/count" async src="//stats.iswain.dev/count.js"></script><!-- look-ok: cookie-free page counts -->
 
 <script type="application/ld+json">
@@ -93,6 +94,13 @@
         "@type": "Offer",
         "itemOffered": {
           "@type": "Service",
+          "name": "Short videos"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
           "name": "Newsletters and email"
         }
       },
@@ -101,6 +109,20 @@
         "itemOffered": {
           "@type": "Service",
           "name": "Promotion for launches and events"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Tools and automation for small teams"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Books on Amazon: paperback and Kindle setup"
         }
       },
       {
@@ -338,121 +360,207 @@
 
 <main id="main">
 
-<!-- Hero: the tagline, two ways in, and real work moving beside it -->
-<section class="hero" aria-labelledby="hero-title">
-  <div class="hero-copy">
-    <p class="hero-by">ISDev, by Ian Swain. Philadelphia and remote.</p>
-    <h1 id="hero-title">Websites, social and promotion, <span class="hl">done for you.</span></h1>
-    <p class="hero-mission">I build and look after websites, social media, short videos, newsletters and promotion for small businesses and organizations.</p>
-    <div class="hero-actions">
-      <a href="/intake.html" class="btn btn-solid" data-goatcounter-click="cta-hero-start-project">Start a project</a>
-      <a href="https://calendly.com/iswain-dev" class="btn btn-line" target="_blank" rel="noopener noreferrer" data-goatcounter-click="cta-hero-book-call">Book a call</a>
-    </div>
-  </div>
-  <div class="stage">
-    <div class="screen screen-wide"><img class="pan" src="/images/work/site-desktop.webp" width="960" height="2250" alt="The knownorbits.com home page: a star map, then rows of prints and wallpapers."></div>
-    <div class="screen screen-tall"><video data-loop muted loop playsinline preload="none" width="450" height="800" poster="/images/work/shorts-phone.webp" aria-label="Clips from four short videos I made for Known Orbits"><source src="/images/work/shorts-phone.mp4" type="video/mp4"></video></div>
-    <button type="button" class="motion-btn" hidden>Pause motion</button>
-  </div>
-</section>
-
-<!-- Who does it -->
-<section class="about" aria-labelledby="about-title">
-  <figure class="about-pic"><img src="/images/work/ian-swain-li.webp" width="1000" height="1431" alt="Ian Swain"></figure>
-  <div class="about-text">
-    <h2 id="about-title">You work with me.</h2>
-    <p>I'm Ian Swain, and ISDev is just me, in Philadelphia. I take the first call, do the work and write the monthly report. When you email, I'm the one who answers.</p>
-    <p>I meet local clients in person when that helps, and work with clients anywhere by video call and email.</p>
-    <p class="panel-links"><a href="/career/">My career and résumé</a></p>
-  </div>
-</section>
-
-<!-- The work: one full-width panel per kind -->
-<div id="work">
-<section class="panel" aria-labelledby="w-web">
-  <div class="panel-pic desk">
-    <div class="screen screen-wide"><img src="/images/work/site-shop.webp" width="1100" height="1461" loading="lazy" alt="The knownorbits.com shop page on a computer"></div>
-    <div class="screen screen-tall"><img src="/images/work/site-music.webp" width="390" height="1500" loading="lazy" alt="The knownorbits.com music page on a phone"></div>
-  </div>
-  <div class="frame panel-text">
-    <h2 id="w-web">Websites</h2>
+<!-- Hero: the tagline, who does it, one way in -->
+<section class="hero frame" aria-labelledby="hero-title">
+  <h1 id="hero-title">Websites, social and promotion, done for you.</h1>
+  <div class="intro">
+    <img src="/images/work/ian-swain-li.webp" width="64" height="64" alt="">
     <div>
-      <p>Pictured is knownorbits.com, which I designed, built and look after. Client sites are written up without names.</p>
-      <p class="panel-links"><a href="/work/client-artist-site.html">A one-page site for a local artist</a><a href="/work/client-service-business.html">A new brand and site for a local service business</a></p>
+      <p class="who">Ian Swain<span>Philadelphia</span></p>
+      <p>You handle the customers. I handle how they find you: the website, the posts, the videos, the newsletter and the promotion.</p>
+      <p class="where">Based in Philadelphia. I work with clients anywhere by video call and email.</p>
+      <p class="hero-cta"><a href="/intake.html" class="btn btn-solid" data-goatcounter-click="cta-hero-start-project">Start a project</a></p>
     </div>
   </div>
 </section>
 
-<section class="panel panel-night" aria-labelledby="w-social">
-  <div class="panel-pic wall"><video data-loop muted loop playsinline preload="none" width="1848" height="640" poster="/images/work/shorts-wall.webp" aria-label="Five Known Orbits short videos playing side by side"><source src="/images/work/shorts-wall.mp4" type="video/mp4"></video><button type="button" class="motion-btn" hidden>Pause motion</button></div>
-  <div class="frame panel-text">
-    <h2 id="w-social">Social and video</h2>
-    <div>
-      <p>Known Orbits is a space-science brand I launched in November 2026 and run solo: two short videos a day, with posts on five more platforms, planned two weeks ahead.</p>
-      <p class="panel-links"><a href="/career/#known-orbits">See the results</a></p>
+<!-- The check: tick what you have, the picture builds, one next step -->
+<section class="checksec frame" aria-labelledby="check-title">
+  <h2 class="check-title reveal" id="check-title">Tick what you already have. I'll show you what I'd do next.</h2>
+  <form class="check" id="check" aria-labelledby="check-h" onsubmit="return false">
+    <fieldset>
+      <legend id="check-h">What you have now</legend>
+      <p class="hint" id="check-hint">Tick any that apply. Nothing is sent anywhere.</p>
+      <ul class="opts">
+          <li><label><input type="checkbox" name="have" value="website" aria-describedby="check-hint"><span class="opt"><span class="opt-name">A website</span><span class="opt-note">Even a single page counts</span></span></label></li>
+          <li><label><input type="checkbox" name="have" value="google"><span class="opt"><span class="opt-name">A Google business profile</span><span class="opt-note">The listing that shows on Maps and in search</span></span></label></li>
+          <li><label><input type="checkbox" name="have" value="reviews"><span class="opt"><span class="opt-name">Reviews from customers</span><span class="opt-note">On Google, Yelp, Facebook or anywhere else</span></span></label></li>
+          <li><label><input type="checkbox" name="have" value="social"><span class="opt"><span class="opt-name">Social accounts you post on</span><span class="opt-note">At least once a month</span></span></label></li>
+          <li><label><input type="checkbox" name="have" value="newsletter"><span class="opt"><span class="opt-name">A newsletter or email list</span><span class="opt-note">Any size, even a handful of people</span></span></label></li>
+      </ul>
+      <p class="meter-label"><span id="count">0</span> of 5 in place</p>
+      <div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    </fieldset>
+    <div class="side">
+      <div class="scene-wrap">
+        <svg class="scene" viewBox="0 0 640 400" aria-hidden="true" focusable="false">
+          <g class="base">
+            <line x1="16" y1="362" x2="624" y2="362" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+            <rect x="232" y="202" width="180" height="160" fill="var(--white)" stroke="var(--ink)" stroke-width="3"/>
+            <rect x="232" y="202" width="30" height="24" fill="var(--accent)"/><path d="M232 226 a15 13 0 0 0 30 0z" fill="var(--accent)" stroke="var(--ink)" stroke-width="3"/><rect x="262" y="202" width="30" height="24" fill="var(--white)"/><path d="M262 226 a15 13 0 0 0 30 0z" fill="var(--white)" stroke="var(--ink)" stroke-width="3"/><rect x="292" y="202" width="30" height="24" fill="var(--accent)"/><path d="M292 226 a15 13 0 0 0 30 0z" fill="var(--accent)" stroke="var(--ink)" stroke-width="3"/><rect x="322" y="202" width="30" height="24" fill="var(--white)"/><path d="M322 226 a15 13 0 0 0 30 0z" fill="var(--white)" stroke="var(--ink)" stroke-width="3"/><rect x="352" y="202" width="30" height="24" fill="var(--accent)"/><path d="M352 226 a15 13 0 0 0 30 0z" fill="var(--accent)" stroke="var(--ink)" stroke-width="3"/><rect x="382" y="202" width="30" height="24" fill="var(--white)"/><path d="M382 226 a15 13 0 0 0 30 0z" fill="var(--white)" stroke="var(--ink)" stroke-width="3"/>
+            <rect x="232" y="202" width="180" height="24" fill="none" stroke="var(--ink)" stroke-width="3"/>
+            <rect x="270" y="166" width="104" height="30" fill="var(--ink)"/>
+            <text x="322" y="186" text-anchor="middle" class="sign">Your shop</text>
+            <rect class="win" x="252" y="262" width="72" height="62" fill="var(--tint)" stroke="var(--ink)" stroke-width="3"/>
+            <line x1="288" y1="262" x2="288" y2="324" stroke="var(--ink)" stroke-width="3"/>
+            <rect x="342" y="270" width="46" height="92" fill="var(--teal)" stroke="var(--ink)" stroke-width="3"/>
+            <circle cx="378" cy="318" r="4" fill="var(--accent)"/>
+            <path d="M214 362 l6 -26 h20 l6 26z" fill="var(--teal)" stroke="var(--ink)" stroke-width="3"/>
+            <path d="M230 336 c-12 -10 -10 -26 0 -32 c10 6 12 22 0 32z" fill="var(--accent)" stroke="var(--ink)" stroke-width="3"/>
+          </g>
+          <g class="pc" data-k="website">
+            <path class="link" d="M200 160 C 230 175 240 185 250 200"/>
+            <rect x="34" y="40" width="176" height="124" fill="var(--white)" stroke="var(--ink)" stroke-width="3"/>
+            <rect x="34" y="40" width="176" height="22" fill="var(--ink)"/>
+            <circle cx="48" cy="51" r="4" fill="var(--accent)"/><circle cx="62" cy="51" r="4" fill="var(--white)"/><circle cx="76" cy="51" r="4" fill="var(--white)"/>
+            <rect x="48" y="76" width="72" height="48" fill="var(--accent)"/>
+            <rect x="132" y="78" width="62" height="7" fill="var(--ink)"/><rect x="132" y="94" width="50" height="6" fill="var(--graphite)"/><rect x="132" y="106" width="56" height="6" fill="var(--graphite)"/>
+            <rect x="48" y="136" width="40" height="14" fill="var(--teal)"/>
+            <text x="122" y="186" text-anchor="middle" class="lab">Website</text>
+          </g>
+          <g class="pc" data-k="google">
+            <path class="link" d="M470 190 C 450 200 430 210 414 222"/>
+            <rect x="446" y="94" width="160" height="104" fill="var(--tint)" stroke="var(--ink)" stroke-width="3"/>
+            <path d="M446 150 C 490 140 520 170 606 156 M500 94 L 520 198" fill="none" stroke="var(--teal)" stroke-width="7"/>
+            <path d="M526 160 C 506 132 496 118 496 104 A30 30 0 1 1 556 104 C556 118 546 132 526 160Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="3"/>
+            <circle cx="526" cy="104" r="10" fill="var(--ink)"/>
+            <text x="526" y="220" text-anchor="middle" class="lab">Google profile</text>
+          </g>
+          <g class="pc pc-stars" data-k="reviews">
+            <polygon class="st" style="--i:0" points="262.0,115.0 265.3,123.5 274.4,124.0 267.3,129.7 269.6,138.5 262.0,133.6 254.4,138.5 256.7,129.7 249.6,124.0 258.7,123.5"/><polygon class="st" style="--i:1" points="291.0,115.0 294.3,123.5 303.4,124.0 296.3,129.7 298.6,138.5 291.0,133.6 283.4,138.5 285.7,129.7 278.6,124.0 287.7,123.5"/><polygon class="st" style="--i:2" points="320.0,115.0 323.3,123.5 332.4,124.0 325.3,129.7 327.6,138.5 320.0,133.6 312.4,138.5 314.7,129.7 307.6,124.0 316.7,123.5"/><polygon class="st" style="--i:3" points="349.0,115.0 352.3,123.5 361.4,124.0 354.3,129.7 356.6,138.5 349.0,133.6 341.4,138.5 343.7,129.7 336.6,124.0 345.7,123.5"/><polygon class="st" style="--i:4" points="378.0,115.0 381.3,123.5 390.4,124.0 383.3,129.7 385.6,138.5 378.0,133.6 370.4,138.5 372.7,129.7 365.6,124.0 374.7,123.5"/>
+            <text x="320" y="100" text-anchor="middle" class="lab">Reviews</text>
+          </g>
+          <g class="pc" data-k="social">
+            <rect x="470" y="236" width="92" height="150" rx="14" fill="var(--ink)"/>
+            <rect x="478" y="254" width="76" height="114" fill="var(--white)"/>
+            <rect x="484" y="262" width="64" height="48" fill="var(--teal)"/>
+            <circle cx="530" cy="276" r="8" fill="var(--accent)"/>
+            <path d="M484 310 l20 -18 l14 12 l10 -8 l20 14z" fill="var(--ink)"/>
+            <rect x="484" y="318" width="50" height="6" fill="var(--ink)"/><rect x="484" y="330" width="38" height="5" fill="var(--graphite)"/>
+            <path d="M494 352 c-6 -6 -12 -1 -8 4 l8 8 l8 -8 c4 -5 -2 -10 -8 -4z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/>
+            <text x="596" y="250" text-anchor="middle" class="lab">Social</text>
+          </g>
+          <g class="pc" data-k="newsletter">
+            <path class="link" d="M30 300 h-0 M18 268 h34 M10 286 h30 M24 304 h26"/>
+            <rect x="62" y="248" width="134" height="88" fill="var(--white)" stroke="var(--ink)" stroke-width="3"/>
+            <path d="M62 248 L129 296 L196 248" fill="none" stroke="var(--ink)" stroke-width="3"/>
+            <rect x="166" y="256" width="20" height="24" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/>
+            <text x="129" y="356" text-anchor="middle" class="lab">Newsletter</text>
+          </g>
+        </svg>
+      </div>
+      <div class="result" aria-live="polite" aria-atomic="true">
+        <p class="result-kicker" id="kicker">Where I'd start</p>
+        <h3 class="result-h" id="result-h">First, a website that's yours.</h3>
+        <p class="result-body" id="result-body">A few pages: what you do, where you are, how to reach you. Social apps change their rules. Your own site doesn't, and everything else can point back to it.</p>
+        <p class="result-then" id="result-then">After that: a Google business profile, so people find you on the map.</p>
+        <div class="actions">
+          <a href="/intake.html" class="btn btn-solid" data-goatcounter-click="cta-check-start-project">Start a project</a>
+          <a href="https://calendly.com/iswain-dev" class="btn btn-line" target="_blank" rel="noopener noreferrer" data-goatcounter-click="cta-check-book-call">Book a call</a>
+        </div>
+        <p class="fine">This is general good practice, not a promise. Every business is different, so the real plan comes after we talk.</p>
+      </div>
     </div>
-  </div>
-  <div class="frame cal">
-    <h3>One week of it, December 2026</h3>
-    <div class="cal-scroll" role="region" aria-label="Posts from December 14 to 18" tabindex="0"><ol>
-        <li><span class="cal-day">Mon 14</span><span class="cal-slot"><img src="/images/work/cal-01.webp" width="240" height="427" loading="lazy" alt="Short: Sirius B"><span>12 PM</span></span><span class="cal-slot"><img src="/images/work/cal-02.webp" width="240" height="427" loading="lazy" alt="Short: Webb exomoons"><span>6 PM</span></span></li>
-        <li><span class="cal-day">Tue 15</span><span class="cal-slot"><img src="/images/work/cal-03.webp" width="240" height="427" loading="lazy" alt="Short: Dark energy"><span>12 PM</span></span><span class="cal-slot"><img src="/images/work/cal-04.webp" width="240" height="427" loading="lazy" alt="Short: A planet that stopped crossing its star"><span>6 PM</span></span></li>
-        <li><span class="cal-day">Wed 16</span><span class="cal-slot"><img src="/images/work/cal-05.webp" width="240" height="427" loading="lazy" alt="Short: Neptune Trojans"><span>12 PM</span></span><span class="cal-slot"><img src="/images/work/cal-06.webp" width="240" height="427" loading="lazy" alt="Short: How the Sun shines"><span>6 PM</span></span></li>
-        <li><span class="cal-day">Thu 17</span><span class="cal-slot"><img src="/images/work/cal-07.webp" width="240" height="427" loading="lazy" alt="Short: Parker Solar Probe"><span>12 PM</span></span><span class="cal-slot"><img src="/images/work/cal-08.webp" width="240" height="427" loading="lazy" alt="Short: Proxima Centauri"><span>6 PM</span></span></li>
-        <li><span class="cal-day">Fri 18</span><span class="cal-slot"><img src="/images/work/cal-09.webp" width="240" height="427" loading="lazy" alt="Short: The Moon drifting away"><span>12 PM</span></span><span class="cal-slot"><img src="/images/work/cal-10.webp" width="240" height="427" loading="lazy" alt="Short: Carina Nebula"><span>6 PM</span></span></li>
-    </ol></div>
-    <p class="credit">Space images: NASA, ESA, CSA, STScI, Caltech/IPAC, NOAA; ESA/Hubble and Y. Beletsky/ESO (CC BY 4.0). Cropped and edited for video.</p>
-  </div>
+  </form>
 </section>
 
-<section class="panel" aria-labelledby="w-promo">
-  <div class="frame big-type">
-    <p><span><span class="num">40</span> trucks became <span class="num">60</span>.</span> <span>Two cities became three.</span></p>
-  </div>
-  <div class="frame panel-text">
-    <h2 id="w-promo">Promotion</h2>
-    <div>
-      <p>I ran promotion for a food truck festival series from its first event in 2012 through 2015.</p>
-      <p class="panel-links"><a href="/career/#festival">About the festivals</a></p>
-    </div>
-  </div>
-</section>
-
-<p class="frame more work-more"><a href="https://audit.iswain.dev" target="_blank" rel="noopener">Try the business check-up</a><a href="/work/">All case studies</a><a href="/career/">Career and full portfolio</a></p>
-</div>
-
-<!-- What I do -->
+<!-- What I do: rows that open on an example -->
 <section class="sec" id="services" aria-labelledby="svc-title">
   <div class="frame grid">
     <div class="sec-head">
-      <h2 id="svc-title">What I do</h2>
-      <p>Every quote is custom. You get a written plan and a price before anything starts.</p>
+      <h2 id="svc-title" class="reveal">What I do</h2>
+      <p>For shops, studios, nonprofits, local service businesses and anyone launching something new. Most have no one in-house for the website or social media. That is the gap I fill.</p>
+      <p class="sec-tip">Open a row to see an example.</p>
+    </div>
+    <div class="sec-body svcs">
+      <div class="svc">
+        <h3><button type="button" class="svc-btn" aria-expanded="false" aria-controls="svc-websites"><span class="svc-name">Websites</span><span class="svc-line">Fast, simple sites you own, on your own domain, with a shop if you sell. I build them, host them and keep them current.</span><span class="svc-icon" aria-hidden="true"></span></button></h3>
+        <div class="svc-panel" id="svc-websites"><figure class=""><img src="/images/sites/upwield.webp" width="960" height="600" loading="lazy" alt="The upwield.com home page"><figcaption>upwield.com. I designed it, built it and keep it running.</figcaption></figure></div>
+      </div>
+      <div class="svc">
+        <h3><button type="button" class="svc-btn" aria-expanded="false" aria-controls="svc-social"><span class="svc-name">Social media</span><span class="svc-line">I set up the accounts, plan the posts and keep them going out on schedule.</span><span class="svc-icon" aria-hidden="true"></span></button></h3>
+        <div class="svc-panel" id="svc-social"><figure class=""><img src="/images/work/social-planner.webp" width="960" height="600" loading="lazy" alt="A planning screen with brand settings and a post calendar"><figcaption>A planning tool I built: set the brand voice once, then fill the calendar.</figcaption></figure></div>
+      </div>
+      <div class="svc">
+        <h3><button type="button" class="svc-btn" aria-expanded="false" aria-controls="svc-video"><span class="svc-name">Short videos</span><span class="svc-line">Vertical clips made for the feeds people already scroll, with original music when it fits.</span><span class="svc-icon" aria-hidden="true"></span></button></h3>
+        <div class="svc-panel" id="svc-video"><figure class="tall"><img src="/images/known-orbits/short-supermoon-540.webp" width="540" height="960" loading="lazy" alt="A short video about the December supermoon"><figcaption>One of my own shorts. Two go out every day.</figcaption></figure></div>
+      </div>
+      <div class="svc">
+        <div class="svc-row"><h3 class="svc-name">Newsletters</h3><p class="svc-line">A list you own and a regular note that gives people a reason to come back.</p></div>
+      </div>
+      <div class="svc">
+        <h3><button type="button" class="svc-btn" aria-expanded="false" aria-controls="svc-promo"><span class="svc-name">Promotion</span><span class="svc-line">Events, launches and openings, down to the sponsors and vendors. Getting the word out and the people in.</span><span class="svc-icon" aria-hidden="true"></span></button></h3>
+        <div class="svc-panel" id="svc-promo"><div class="svc-figs"><p class="figs"><span><b>40</b> trucks became <b class="count" data-from="40" data-to="60">60</b>.</span><span><b>2</b> cities became <b class="count" data-from="2" data-to="3">3</b>.</span></p><p class="svc-cap">Promotion for a food truck festival series, 2012 to 2015.</p></div></div>
+      </div>
+      <div class="svc">
+        <h3><button type="button" class="svc-btn" aria-expanded="false" aria-controls="svc-tools"><span class="svc-name">Tools and automation</span><span class="svc-line">Custom tools for small teams, and the weekly busywork handed off: reports, invoices, inbox sorting. OPERARI, the operations hub I built, is one.</span><span class="svc-icon" aria-hidden="true"></span></button></h3>
+        <div class="svc-panel" id="svc-tools"><figure><img src="/images/sites/operarihq.webp" width="960" height="600" loading="lazy" alt="The operarihq.com home page"><figcaption>OPERARI, the operations hub I built. <a href="/work/operari.html">How I built it</a></figcaption></figure></div>
+      </div>
+      <div class="svc">
+        <div class="svc-row"><h3 class="svc-name">Books on Amazon</h3><p class="svc-line">Your book on Amazon in paperback and Kindle: the files, the cover, the listing and the setup.</p></div>
+      </div>
+      <div class="svc">
+        <div class="svc-row"><h3 class="svc-name">Plain reporting</h3><p class="svc-line">A short monthly report: what worked, what didn't move, and what to do next.</p></div>
+      </div>
+      <div class="svc" id="tune-up">
+        <div class="svc-row"><h3 class="svc-name">Google Business Profile tune-up</h3><p class="svc-line">Your profile fixed line by line, and a simple way to ask for reviews and answer them. <a href="/google-profile-tune-up/" data-goatcounter-click="home-tune-up">What's included</a></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Selected work: a strip of real screenshots, then the list -->
+<section class="sec" id="work" aria-labelledby="work-title">
+  <div class="frame grid">
+    <div class="sec-head">
+      <h2 id="work-title" class="reveal">Selected work</h2>
+      <p>Client names stay private. The work is real.</p>
+      <p class="more"><a href="/work/">All case studies</a><a href="/career/">Career and full portfolio</a></p>
     </div>
     <div class="sec-body">
-      <ol class="svc">
-        <li><div><h3>Websites</h3><p>New sites and rebuilds, then hosting, updates, backups and small fixes after launch.</p></div></li>
-        <li><div><h3>Social media</h3><p>Accounts set up, a content calendar, the posts and short videos, captions and scheduling.</p></div></li>
-        <li><div><h3>Newsletters and email</h3><p>The sign-up form, the newsletter itself, and regular sends.</p></div></li>
-        <li><div><h3>Promotion</h3><p>A plan for your launch, opening or event, with the posts, emails and pages behind it.</p></div></li>
-        <li><div><h3>Plain reporting</h3><p>A short monthly report: what worked, what didn't move, and what to do next.</p></div></li>
-        <li id="tune-up"><div><h3>Google Business Profile tune-up</h3><p>Your profile fixed line by line, and a simple way to ask for reviews and answer them. <a href="/google-profile-tune-up/" data-goatcounter-click="home-tune-up">What's included</a></p></div></li>
+      <div class="strip-head">
+        <h3 class="strip-title">Built and running</h3>
+        <div class="strip-nav">
+          <button type="button" class="btn btn-line btn-sm" data-dir="-1" aria-controls="strip">Previous</button>
+          <button type="button" class="btn btn-line btn-sm" data-dir="1" aria-controls="strip">Next</button>
+        </div>
+      </div>
+      <div class="strip" id="strip" tabindex="0" role="region" aria-label="Screenshots of things I built. Scroll sideways or use the arrow keys.">
+        <ul>
+          <li><figure><img src="/images/sites/operarihq.webp" width="960" height="600" loading="lazy" alt="The operarihq.com home page"><figcaption><a href="/work/operari.html">OPERARI, an operations hub I built</a></figcaption></figure></li>
+          <li><figure><img src="/images/intro/app-decipher.webp" width="960" height="600" loading="lazy" alt="The Decipher home screen: pick a mode and a language, then read code"><figcaption><a href="/work/decipher.html">Decipher, a code reading game</a></figcaption></figure></li>
+          <li><figure><img src="/images/intro/app-rag.webp" width="960" height="600" loading="lazy" alt="A question answered from a bakery's documents, with the source file named"><figcaption><a href="/work/rag-assistant.html">Answers from your own documents</a></figcaption></figure></li>
+          <li><figure><img src="/images/sites/demo-maintenance-intake.webp" width="960" height="600" loading="lazy" alt="A maintenance request form for tenants"><figcaption><a href="/demos/maintenance-intake.html">Maintenance request form for property managers</a></figcaption></figure></li>
+          <li><figure><img src="/images/sites/demo-security-lab.webp" width="960" height="600" loading="lazy" alt="A security self-check with four sections of questions"><figcaption><a href="/demos/security-lab.html">Security self-check</a></figcaption></figure></li>
+        </ul>
+      </div>
+      <ol class="work-list">
+        <li><span class="when">2026, live</span><div><h3>Website for a local artist</h3><p>A working artist had no site of their own. Everything lived on social platforms. I designed and built a one-page site around the music, put it on their own hosting, and keep a copy so it can be rebuilt any time.</p><p class="item-links"><a href="/work/client-artist-site.html">The full write-up</a></p></div></li>
+        <li><span class="when">2026, live</span><div><h3>Brand and website for a local service business</h3><p>A new business starting from nothing. I made the colors, type and imagery first, then the site and a quote request form. When the owners came back with changes after launch, I made them.</p><p class="item-links"><a href="/work/client-service-business.html">The full write-up</a></p></div></li>
+        <li><span class="when">2012 to 2015</span><div><h3>Food truck festival promotion</h3><p>I ran promotion for a festival series from its first event.</p><p class="figs"><span><b>40</b> trucks became <b class="count" data-from="40" data-to="60">60</b>.</span><span><b>2</b> cities became <b class="count" data-from="2" data-to="3">3</b>.</span></p><p class="item-links"><a href="/career/#festival">About the festivals</a></p></div></li>
+        <li><span class="when">My own space-science brand</span><div><h3>Known Orbits</h3><p>A website, a shop and two short videos a day, posted on schedule. I run all of it myself.</p><p class="item-links"><a href="/career/#known-orbits">See the results</a></p></div></li>
+        <li><span class="when">2026 to now</span><div><h3>OPERARI, an operations hub I built</h3><p>Projects, tasks, contacts, invoices and calendars in one private place a three-person team works out of every day.</p><p class="item-links"><a href="https://operarihq.com" target="_blank" rel="noopener noreferrer">operarihq.com</a><a href="/work/operari.html">How I built it</a></p></div></li>
       </ol>
     </div>
   </div>
 </section>
 
-<!-- How it works -->
-<section class="sec" id="how" aria-labelledby="how-title">
+<!-- How it works: a marigold band; the line fills as you scroll -->
+<section class="howband" id="how" aria-labelledby="how-title">
   <div class="frame">
     <div class="how-head">
-      <h2 id="how-title">How it works</h2>
-      <p>Three steps, and you always know which one we are on.</p>
+      <h2 id="how-title" class="reveal">How it works</h2>
+      <p>One person the whole way through. I take the first call, do the work and send the report.</p>
     </div>
-    <ol class="steps">
-      <li><span class="step-n num" aria-hidden="true">1</span><h3>Tell me where you are</h3><p>Fill in the project form, write to me or book a short call. Tell me what you have now and what you want it to do.</p></li>
-      <li><span class="step-n num" aria-hidden="true">2</span><h3>Get a plan and a quote</h3><p>I write back with what I would do, in what order, and a quote for your job. No packages to squeeze into.</p></li>
-      <li><span class="step-n num" aria-hidden="true">3</span><h3>I do the work and keep it going</h3><p>I build it, set it up, keep it posting on schedule and send you a short report, so you always know what is working.</p></li>
-    </ol>
+    <div class="steps-wrap">
+      <div class="track" aria-hidden="true"><i class="fill"></i></div>
+      <ol class="steps">
+        <li><span class="n" aria-hidden="true">1</span><h3>We talk</h3><p>A short call or the project form. You tell me what the business needs.</p></li>
+        <li><span class="n" aria-hidden="true">2</span><h3>I send a plan</h3><p>A written plan and a price for your job. Nothing starts until you agree to it.</p></li>
+        <li><span class="n" aria-hidden="true">3</span><h3>I build it</h3><p>The site, the accounts, the newsletter. You see it before anyone else does.</p></li>
+        <li><span class="n" aria-hidden="true">4</span><h3>I keep it going</h3><p>Posts go out on schedule. Each month I tell you plainly what is working.</p></li>
+      </ol>
+    </div>
   </div>
 </section>
 
@@ -473,15 +581,15 @@
   </div>
 </section>
 
-<!-- Start a project -->
+<!-- Start a project: the ink band -->
 <section class="contact" id="contact" aria-labelledby="contact-title">
   <div class="frame">
-    <h2 id="contact-title" class="contact-kicker">Start a project</h2>
-    <p class="contact-lede">Tell me what you need. I read every message myself and reply by email.</p>
+    <h2 id="contact-title" class="reveal">Start a project.</h2>
+    <p class="contact-lede">Tell me about the business and what you want people to do.</p>
     <p class="contact-big"><a href="mailto:contact@iswain.dev" data-goatcounter-click="cta-email">contact@iswain.dev</a></p>
     <div class="contact-ways">
-      <a href="/intake.html" class="btn btn-solid" data-goatcounter-click="cta-contact-start-project">Fill in the project form</a>
-      <a href="https://calendly.com/iswain-dev" class="btn btn-line" target="_blank" rel="noopener noreferrer" data-goatcounter-click="cta-contact-book-call">Book a call</a>
+      <a href="/intake.html" class="btn btn-mari" data-goatcounter-click="cta-contact-start-project">Start a project</a>
+      <a href="https://calendly.com/iswain-dev" class="btn btn-line-dark" target="_blank" rel="noopener noreferrer" data-goatcounter-click="cta-contact-book-call">Book a call</a>
     </div>
   </div>
   <div class="frame grid contact-form-row">
@@ -542,7 +650,7 @@
     <p class="foot-line">ISDev is Ian Swain, Philadelphia. <a href="mailto:contact@iswain.dev">contact@iswain.dev</a></p>
   </div>
 </footer>
-<script src="/site.js?v=20261214c" defer></script><!-- look-ok: mobile menu; the page works without it -->
+<script src="/site.js?v=20261221a" defer></script><!-- look-ok: mobile menu; the page works without it -->
 
 <!-- Contact form: Formspree (notifies Ian). No browser-side auto-reply: it could be used to send mail to any address. -->
 <script>
@@ -578,6 +686,6 @@
     });
   })();
 </script><!-- look-ok: contact form delivery and status line -->
-<script src="/home.js?v=20261220a" defer></script><!-- look-ok: plays the clips on screen and runs the pause button -->
+<script src="/home.js?v=20261221a" defer></script><!-- look-ok: the check, the picture, the rows that open, the strip buttons, the counters and the steps line -->
 </body>
 </html>
