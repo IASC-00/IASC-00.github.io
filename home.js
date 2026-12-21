@@ -1,8 +1,10 @@
-// home.js: plays the silent clips only while they are on screen. Nothing moves for people who ask for less motion.
+// home.js: plays the silent clips only while they are on screen. For people who ask for less motion, nothing moves until they press Play.
 (function () {
   var btns = document.querySelectorAll('.motion-btn'), vids = document.querySelectorAll('video[data-loop]');
-  if (!btns.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var on = true, seen = new Set();
+  if (!btns.length || !('IntersectionObserver' in window)) return;
+  // Less motion asked for: start paused, but the button still lets a visitor play the clips.
+  var mq = matchMedia('(prefers-reduced-motion: reduce)'), on = !mq.matches, seen = new Set();
+  if (mq.addEventListener) mq.addEventListener('change', function (e) { if (e.matches) { on = false; sync(); } });
   function sync() {
     document.documentElement.classList.toggle('motion', on);
     btns.forEach(function (b) { b.textContent = on ? 'Pause motion' : 'Play motion'; });

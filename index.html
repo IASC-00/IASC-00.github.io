@@ -27,7 +27,7 @@
 
 <link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css?v=20261214c">
-<link rel="stylesheet" href="/home.css?v=20261220b">
+<link rel="stylesheet" href="/home.css?v=20261220c">
 <script data-goatcounter="https://stats.iswain.dev/count" async src="//stats.iswain.dev/count.js"></script><!-- look-ok: cookie-free page counts -->
 
 <script type="application/ld+json">
@@ -313,9 +313,9 @@
     <a href="/" class="nav-logo" aria-label="ISDev, home"><img src="/brand/seal-small.svg" width="38" height="38" alt=""><span>ISDev</span></a>
     <nav aria-label="Main">
       <ul class="nav-links">
-        <li><a href="/#work">Work</a></li>
         <li><a href="/#services">Services</a></li>
         <li><a href="/#how">How it works</a></li>
+        <li><a href="/#work">Work</a></li>
         <li><a href="/career/">Career</a></li>
       </ul>
     </nav>
@@ -328,9 +328,9 @@
   </div>
 </header>
 <div class="nav-mobile" id="nav-mobile">
-  <a href="/#work">Work</a>
   <a href="/#services">Services</a>
   <a href="/#how">How it works</a>
+  <a href="/#work">Work</a>
   <a href="/career/">Career</a>
   <a href="/resume.html">Résumé</a>
   <a href="/#contact">Start a project</a>
@@ -343,7 +343,7 @@
   <div class="hero-copy">
     <p class="hero-by">ISDev, by Ian Swain. Philadelphia and remote.</p>
     <h1 id="hero-title">Websites, social and promotion, <span class="hl">done for you.</span></h1>
-    <p class="hero-mission">I build and look after websites, social media, newsletters and promotion for small businesses and organizations.</p>
+    <p class="hero-mission">I build and look after websites, social media, short videos, newsletters and promotion for small businesses and organizations.</p>
     <div class="hero-actions">
       <a href="/intake.html" class="btn btn-solid" data-goatcounter-click="cta-hero-start-project">Start a project</a>
       <a href="https://calendly.com/iswain-dev" class="btn btn-line" target="_blank" rel="noopener noreferrer" data-goatcounter-click="cta-hero-book-call">Book a call</a>
@@ -407,7 +407,7 @@
 
 <section class="panel" aria-labelledby="w-promo">
   <div class="frame big-type">
-    <p><span>40 trucks became 60.</span> <span>Two cities became three.</span></p>
+    <p><span><span class="num">40</span> trucks became <span class="num">60</span>.</span> <span>Two cities became three.</span></p>
   </div>
   <div class="frame panel-text">
     <h2 id="w-promo">Promotion</h2>
@@ -418,25 +418,7 @@
   </div>
 </section>
 
-<section class="sec" aria-labelledby="w-tools">
-  <div class="frame grid">
-    <div class="sec-head"><h2 id="w-tools">Tools</h2>
-      <div class="screen tool-pic"><img src="/images/work/site-audit.webp" width="800" height="500" loading="lazy" alt="The opening screen of the business check-up tool"></div></div>
-    <div class="sec-body">
-      <ol class="windex">
-        <li>
-          <div class="wi-main"><h3>The hub a three-person team works out of</h3><p>Projects, tasks, contacts, invoices and documents in one place, in daily use.</p></div>
-          <span class="wi-links"><a href="/work/operari.html">How it was built</a></span>
-        </li>
-        <li>
-          <div class="wi-main"><h3>A check-up for how a business runs</h3><p>Answer sets of questions and get recommendations back in priority order.</p></div>
-          <span class="wi-links"><a href="https://audit.iswain.dev" target="_blank" rel="noopener">Try it</a><a href="/work/automation-audit.html">How it was built</a></span>
-        </li>
-      </ol>
-      <p class="more"><a href="/work/">All case studies</a><a href="/career/">Career and full portfolio</a></p>
-    </div>
-  </div>
-</section>
+<p class="frame more work-more"><a href="https://audit.iswain.dev" target="_blank" rel="noopener">Try the business check-up</a><a href="/work/">All case studies</a><a href="/career/">Career and full portfolio</a></p>
 </div>
 
 <!-- What I do -->
@@ -570,12 +552,17 @@
     var status = form.querySelector('.form-status');
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (window.goatcounter && window.goatcounter.count) {
-        window.goatcounter.count({ path: 'event-contact-submit', title: 'Contact form submit', event: true });
-      }
+      try {
+        if (window.goatcounter && window.goatcounter.count) {
+          window.goatcounter.count({ path: 'event-contact-submit', title: 'Contact form submit', event: true });
+        }
+      } catch (err) {}
       var btn = form.querySelector('.form-submit');
       btn.disabled = true; btn.textContent = 'Sending';
-      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+      // Give up after 20 seconds so the button never stays stuck on "Sending".
+      var ctl = window.AbortController ? new AbortController() : null;
+      var timer = ctl ? setTimeout(function () { ctl.abort(); }, 20000) : null;
+      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' }, signal: ctl ? ctl.signal : undefined })
         .then(function (res) {
           // Formspree answers 4xx (spam flag, quota) without throwing; only a 2xx counts as sent.
           if (!res.ok) throw new Error('formspree ' + res.status);
@@ -586,10 +573,11 @@
         .catch(function () {
           btn.disabled = false; btn.textContent = 'Send message';
           status.textContent = 'That did not send. Please email contact@iswain.dev directly.';
-        });
+        })
+        .then(function () { if (timer) clearTimeout(timer); });
     });
   })();
 </script><!-- look-ok: contact form delivery and status line -->
-<script src="/home.js?v=20261219c" defer></script><!-- look-ok: plays the clips on screen and runs the pause button -->
+<script src="/home.js?v=20261220a" defer></script><!-- look-ok: plays the clips on screen and runs the pause button -->
 </body>
 </html>
